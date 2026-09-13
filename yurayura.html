@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#fff3e8">
+  <title>ゆらゆら おへやチャレンジ｜げーむのおへや</title>
+  <link rel="stylesheet" href="assets/kit.css">
+  <style>
+    :root {
+      --safe-top: max(10px, env(safe-area-inset-top));
+      --safe-right: max(10px, env(safe-area-inset-right));
+      --safe-bottom: max(10px, env(safe-area-inset-bottom));
+      --safe-left: max(10px, env(safe-area-inset-left));
+      --room-x: 0px;
+      --room-tilt: 0deg;
+      --girl-x: 50%;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; margin: 0; overflow: hidden;
+      color: #654b45; background: #fff3e8; touch-action: none; user-select: none;
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+    #game { position: fixed; inset: 0; overflow: hidden; }
+
+    .home-button {
+      position: fixed; top: var(--safe-top); left: var(--safe-left); z-index: 90;
+      width: clamp(52px, 9vh, 72px); aspect-ratio: 1; padding: 0;
+      border: 5px solid #fff; border-radius: 50%; overflow: hidden;
+      background: rgba(255,255,255,.94); box-shadow: 0 5px 14px rgba(104,72,55,.22);
+    }
+    .home-button img { width: 100%; height: 100%; object-fit: cover; }
+
+    .overlay {
+      position: absolute; inset: 0; z-index: 70; display: grid; place-items: center;
+      padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + 12px)
+        calc(var(--safe-bottom) + 12px) calc(var(--safe-left) + 12px);
+      background: linear-gradient(155deg, rgba(255,249,241,.95), rgba(255,228,235,.94));
+      text-align: center;
+    }
+    .panel { width: min(92vw, 620px); }
+    .title-icon {
+      width: min(34vh, 260px); aspect-ratio: 1; object-fit: cover;
+      border: 7px solid #fff; border-radius: 31%;
+      box-shadow: 0 15px 34px rgba(142,88,91,.22);
+      animation: title-float 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes title-float { to { transform: translateY(-7px) rotate(1.5deg); } }
+    h1, h2, p { margin: 0; }
+    h1 { max-width: 100%; margin: 8px 0 12px; color: #c35f78; font-size: clamp(1.4rem, 4vh, 2.25rem); text-shadow: 0 3px 0 #fff; }
+    h2 { color: #397763; font-size: clamp(1.8rem, 6vh, 3rem); text-shadow: 0 3px 0 #fff; }
+    .main-button, .sub-button {
+      display: inline-flex; align-items: center; justify-content: center; width: min(300px, 76vw); min-width: 0; min-height: 60px; padding: 10px 24px;
+      border: 5px solid #fff; border-radius: 999px; cursor: pointer;
+      font: 1000 clamp(1.25rem, 4.5vh, 1.85rem)/1 inherit;
+    }
+    .main-button { color: #fff; background: #27b987; box-shadow: 0 8px 0 #158861, 0 13px 22px rgba(52,114,87,.2); }
+    .sub-button { color: #6d5550; background: rgba(255,255,255,.92); box-shadow: 0 7px 0 #e8c8bc; }
+    .main-button:active, .sub-button:active { transform: translateY(5px); box-shadow: 0 2px 0 rgba(80,72,65,.25); }
+    .play-triangle {
+      display: inline-block; width: 0; height: 0; margin-right: 10px; vertical-align: -3px;
+      border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 21px solid currentColor;
+    }
+
+    #stage-select .panel { width: min(94vw, 780px); }
+    #stage-select h2 { margin-bottom: 14px; }
+    .stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2.2vw, 16px); }
+    .stage-card {
+      position: relative; min-height: min(45vw, 260px); padding: 0; overflow: hidden;
+      border: 6px solid #fff; border-radius: 28px; background: #fff;
+      box-shadow: 0 8px 0 #e4c1b4, 0 13px 25px rgba(111,72,65,.18); cursor: pointer;
+    }
+    .stage-card::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: url('yurayura_rooms_v1.jpg'); background-repeat: no-repeat;
+      background-size: 300% 100%;
+    }
+    .stage-card[data-theme="toy"]::before { background-position: 0 center; }
+    .stage-card[data-theme="sweets"]::before { background-position: 50% center; }
+    .stage-card[data-theme="animal"]::before { background-position: 100% center; }
+    .stage-card::after {
+      content: ''; position: absolute; left: 50%; bottom: 8%; width: 54px; aspect-ratio: 1;
+      transform: translateX(-50%); border: 6px solid #fff; border-radius: 50%;
+      background: #25bc84; box-shadow: 0 5px 12px rgba(29,104,76,.24);
+    }
+    .stage-card .mini-play {
+      position: absolute; left: 50%; bottom: calc(8% + 14px); z-index: 2; width: 0; height: 0;
+      transform: translateX(-40%); border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-left: 18px solid #fff;
+    }
+
+    #play-screen { position: absolute; inset: 0; z-index: 10; overflow: hidden; background: #f6debf; }
+    #room {
+      position: absolute; inset: -3%; overflow: hidden;
+      transform: translate3d(var(--room-x), 0, 0) rotate(var(--room-tilt));
+      transform-origin: center 72%; transition: filter .25s ease;
+    }
+    #room-bg {
+      position: absolute; inset: 0; background-image: url('yurayura_rooms_v1.jpg');
+      background-repeat: no-repeat; background-size: 300% 100%; background-position: 0 center;
+    }
+    #room.theme-toy #room-bg { background-position: 0 center; }
+    #room.theme-sweets #room-bg { background-position: 50% center; }
+    #room.theme-animal #room-bg { background-position: 100% center; }
+    #floor-glow {
+      position: absolute; left: 50%; bottom: 10%; width: min(54vw, 340px); height: 16%;
+      transform: translateX(-50%); border-radius: 50%; opacity: 0;
+      background: radial-gradient(ellipse, rgba(118,232,179,.62), rgba(118,232,179,0) 70%);
+      transition: opacity .25s ease;
+    }
+
+    #girl {
+      position: absolute; left: var(--girl-x); bottom: 9%; z-index: 18;
+      width: clamp(132px, 38vw, 230px); aspect-ratio: .477 / 1;
+      transform: translateX(-50%); transform-origin: 50% 88%;
+      background: url('yurayura_girl_motion_v1.png') 0 center / 600% 100% no-repeat;
+      filter: drop-shadow(0 8px 6px rgba(96,56,41,.19));
+      pointer-events: none;
+    }
+    #girl.frame-0 { background-position: 0 center; }
+    #girl.frame-1 { background-position: 20% center; }
+    #girl.frame-2 { background-position: 40% center; }
+    #girl.frame-3 { background-position: 60% center; }
+    #girl.frame-4 { background-position: 80% center; }
+    #girl.frame-5 { background-position: 100% center; }
+    #girl.dragging { filter: drop-shadow(0 9px 7px rgba(96,56,41,.22)) drop-shadow(0 0 13px #fff3a4); }
+    #girl.celebrate { animation: girl-celebrate .7s ease-in-out infinite alternate; }
+    @keyframes girl-celebrate { to { transform: translateX(-50%) translateY(-10px) scale(1.04); } }
+
+    #top-progress {
+      position: absolute; top: var(--safe-top); left: 50%; z-index: 45; display: flex; gap: 9px;
+      transform: translateX(-50%); padding: 8px 13px; border: 4px solid #fff; border-radius: 999px;
+      background: rgba(255,255,255,.76); box-shadow: 0 5px 13px rgba(93,69,55,.15); pointer-events: none;
+    }
+    .progress-dot { width: 17px; aspect-ratio: 1; border: 3px solid #fff; border-radius: 50%; background: #c9d9d2; }
+    .progress-dot.now { background: #ffd55f; box-shadow: 0 0 0 4px rgba(255,213,95,.35); }
+    .progress-dot.done { background: #31bd85; }
+
+    #picture-guide {
+      position: absolute; left: 50%; bottom: calc(var(--safe-bottom) + 12px); z-index: 44;
+      width: min(68vw, 360px); height: 70px; transform: translateX(-50%);
+      border: 5px solid #fff; border-radius: 999px; background: rgba(255,255,255,.86);
+      box-shadow: 0 7px 18px rgba(90,62,49,.17); pointer-events: none;
+    }
+    .hand-dot { position: absolute; top: 50%; left: 50%; width: 34px; aspect-ratio: 1; transform: translate(-50%,-50%); border: 6px solid #f6a3b6; border-radius: 50%; background: #fff; }
+    .guide-arrows::before, .guide-arrows::after {
+      content: ''; position: absolute; top: 50%; width: 52px; height: 12px; border-radius: 999px; background: #55c9a5;
+    }
+    .guide-arrows::before { left: 15%; transform: translateY(-50%); }
+    .guide-arrows::after { right: 15%; transform: translateY(-50%); }
+    #picture-guide.vertical .guide-arrows::before { left: 50%; top: 13%; width: 12px; height: 42px; transform: translateX(-50%); }
+    #picture-guide.vertical .guide-arrows::after { left: 50%; right: auto; top: auto; bottom: 13%; width: 12px; height: 42px; transform: translateX(-50%); }
+    #picture-guide.tap { width: 86px; }
+    #picture-guide.tap .guide-arrows { display: none; }
+    #picture-guide.tap .hand-dot { animation: tap-cue .8s ease-in-out infinite alternate; }
+    @keyframes tap-cue { to { transform: translate(-50%,-50%) scale(.72); box-shadow: 0 0 0 13px rgba(246,163,182,.22); } }
+
+    #balance-meter {
+      position: absolute; left: 50%; bottom: calc(var(--safe-bottom) + 91px); z-index: 40;
+      width: min(72vw, 410px); height: 24px; transform: translateX(-50%);
+      border: 5px solid #fff; border-radius: 999px; background: rgba(255,255,255,.66); box-shadow: 0 5px 12px rgba(77,61,49,.14);
+    }
+    #balance-safe { position: absolute; left: 38%; top: 2px; bottom: 2px; width: 24%; border-radius: 999px; background: rgba(72,199,144,.7); }
+    #balance-ball { position: absolute; top: 50%; left: 50%; width: 28px; aspect-ratio: 1; transform: translate(-50%,-50%); border: 5px solid #fff; border-radius: 50%; background: #f8b94e; box-shadow: 0 3px 7px rgba(97,63,37,.22); }
+
+    #catch-layer { position: absolute; inset: 0; z-index: 35; pointer-events: none; }
+    .falling-item {
+      position: absolute; top: -24%; width: clamp(105px, 29vw, 185px); aspect-ratio: 1;
+      padding: 0; border: 0; background-color: transparent; background-image: url('shop_items_toy_atlas_768.png');
+      background-size: 300% 200%; background-repeat: no-repeat;
+      filter: drop-shadow(0 8px 7px rgba(95,64,44,.22)); pointer-events: auto; touch-action: none;
+      animation: item-fall var(--fall-time, 2.8s) linear forwards;
+    }
+    .falling-item.item-0 { background-position: 0 0; }
+    .falling-item.item-1 { background-position: 50% 0; }
+    .falling-item.item-2 { background-position: 100% 0; }
+    .falling-item.item-3 { background-position: 0 100%; }
+    .falling-item.item-4 { background-position: 50% 100%; }
+    .falling-item.item-5 { background-position: 100% 100%; }
+    @keyframes item-fall { to { top: 75%; transform: rotate(10deg); } }
+    .falling-item.caught { animation: caught .5s cubic-bezier(.2,1.2,.5,1) forwards; pointer-events: none; }
+    @keyframes caught { to { top: 57%; left: calc(var(--girl-x) - 12vw); transform: scale(.3) rotate(-8deg); opacity: 0; } }
+    .helper {
+      position: absolute; bottom: 9%; width: clamp(92px, 25vw, 150px); aspect-ratio: 1.2;
+      background: url('forestflight_friends_v2.png') 0 center / 300% 100% no-repeat;
+      filter: drop-shadow(0 7px 6px rgba(75,56,42,.18)); animation: helper-pop .7s cubic-bezier(.2,1.35,.5,1) both;
+    }
+    .helper.left { left: 2%; background-position: 0 center; }
+    .helper.right { right: 2%; background-position: 100% center; }
+    @keyframes helper-pop { from { transform: translateY(80%) scale(.5); opacity: 0; } 65% { transform: translateY(-6%) scale(1.05); } }
+
+    #table-target {
+      position: absolute; right: 5%; bottom: 12%; z-index: 16; width: 44%; height: 39%;
+      border: 8px solid rgba(255,244,124,.92); border-radius: 32%; opacity: 0; pointer-events: none;
+      box-shadow: 0 0 0 10px rgba(255,255,255,.44), 0 0 34px #ffe779;
+      transition: opacity .25s ease; animation: target-pulse 1s ease-in-out infinite alternate;
+    }
+    @keyframes target-pulse { to { transform: scale(1.035); filter: brightness(1.12); } }
+    #play-screen.safety-phase #table-target { opacity: 1; }
+    #play-screen.safety-phase #floor-glow { opacity: 1; }
+    #shield-mark {
+      position: absolute; right: 8%; bottom: 48%; z-index: 24; width: 74px; aspect-ratio: 1;
+      border: 7px solid #fff; border-radius: 50%; background: #44c58e; box-shadow: 0 8px 18px rgba(45,116,85,.22);
+      opacity: 0; pointer-events: none;
+    }
+    #shield-mark::before {
+      content: ''; position: absolute; left: 28%; top: 16%; width: 35%; height: 52%;
+      border-right: 9px solid #fff; border-bottom: 9px solid #fff; transform: rotate(45deg);
+    }
+    #shield-mark.show { opacity: 1; animation: mark-pop .45s cubic-bezier(.2,1.5,.5,1); }
+    @keyframes mark-pop { from { transform: scale(.2); } }
+
+    #phase-mark {
+      position: absolute; inset: 0; z-index: 60; display: grid; place-items: center;
+      background: rgba(255,255,255,.3); pointer-events: none;
+    }
+    #phase-mark::before {
+      content: ''; width: min(29vw, 150px); aspect-ratio: 1; border: 10px solid #fff; border-radius: 50%;
+      background: #35bd87; box-shadow: 0 0 0 14px rgba(255,225,97,.58), 0 14px 30px rgba(49,103,77,.23);
+    }
+    #phase-mark::after {
+      content: ''; position: absolute; width: min(9vw, 48px); height: min(16vw, 82px);
+      border-right: 15px solid #fff; border-bottom: 15px solid #fff; transform: translateY(-8%) rotate(45deg);
+    }
+
+    #result .result-animals { display: flex; justify-content: center; align-items: end; gap: 4px; margin: 12px auto 16px; }
+    .result-friend { width: min(24vw, 145px); aspect-ratio: 1.2; background: url('forestflight_friends_v2.png') 0 center / 300% 100% no-repeat; filter: drop-shadow(0 7px 6px rgba(67,62,43,.16)); }
+    .result-friend:nth-child(2) { background-position: 50% center; transform: translateY(-9px); }
+    .result-friend:nth-child(3) { background-position: 100% center; }
+    .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    @media (orientation: landscape) {
+      #stage-select .panel { width: min(80vw, 820px); }
+      .stage-card { min-height: min(35vh, 240px); }
+      #girl { width: clamp(120px, 27vh, 215px); bottom: 5%; }
+      #picture-guide { width: min(40vw, 330px); height: 58px; }
+      #balance-meter { bottom: calc(var(--safe-bottom) + 78px); width: min(48vw, 390px); }
+      #table-target { right: 5%; bottom: 7%; width: 40%; height: 45%; }
+      .falling-item { width: clamp(90px, 27vh, 160px); }
+    }
+    @media (max-width: 520px) {
+      .stage-grid { grid-template-columns: repeat(3, 1fr); }
+      .stage-card { min-height: min(48vw, 205px); border-width: 4px; border-radius: 20px; }
+      .stage-card::after { width: 45px; }
+      .stage-card .mini-play { bottom: calc(8% + 11px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .title-icon, #girl.celebrate, #table-target, #picture-guide.tap .hand-dot { animation-duration: 2.4s; }
+    }
+  </style>
+</head>
+<body>
+  <main id="game">
+    <a class="home-button" href="index.html" aria-label="ゲームをえらぶ">
+      <img src="ui_home_v2_256.png" alt="">
+    </a>
+
+    <section id="title-screen" class="overlay">
+      <div class="panel">
+        <img class="title-icon" src="icon_yurayura.png" alt="">
+        <h1>ゆらゆら<br>おへやチャレンジ</h1>
+        <button id="open-stages" class="main-button" type="button"><span class="play-triangle" aria-hidden="true"></span>はじめる</button>
+      </div>
+    </section>
+
+    <section id="stage-select" class="overlay" hidden>
+      <div class="panel">
+        <h2>おへやを えらんでね</h2>
+        <div class="stage-grid">
+          <button class="stage-card" type="button" data-theme="toy" aria-label="おもちゃのおへや"><span class="mini-play" aria-hidden="true"></span></button>
+          <button class="stage-card" type="button" data-theme="sweets" aria-label="おかしのおへや"><span class="mini-play" aria-hidden="true"></span></button>
+          <button class="stage-card" type="button" data-theme="animal" aria-label="どうぶつのおへや"><span class="mini-play" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="play-screen" hidden>
+      <div id="room" class="theme-toy">
+        <div id="room-bg"></div>
+        <div id="floor-glow"></div>
+      </div>
+      <div id="top-progress" aria-hidden="true">
+        <span class="progress-dot now"></span><span class="progress-dot"></span><span class="progress-dot"></span>
+      </div>
+      <div id="table-target" aria-hidden="true"></div>
+      <div id="shield-mark" aria-hidden="true"></div>
+      <div id="catch-layer"></div>
+      <div id="girl" class="frame-0" aria-hidden="true"></div>
+      <div id="balance-meter" aria-hidden="true"><span id="balance-safe"></span><span id="balance-ball"></span></div>
+      <div id="picture-guide" aria-hidden="true"><span class="guide-arrows"></span><span class="hand-dot"></span></div>
+      <div id="phase-mark" hidden aria-hidden="true"></div>
+    </section>
+
+    <section id="result" class="overlay" hidden aria-live="polite">
+      <div class="panel">
+        <h2>じょうずに まもれたね！</h2>
+        <div class="result-animals" aria-hidden="true">
+          <span class="result-friend"></span><span class="result-friend"></span><span class="result-friend"></span>
+        </div>
+        <div class="result-actions">
+          <button id="again-button" class="main-button" type="button">もういっかい</button>
+          <button id="stages-button" class="sub-button" type="button">おへやを えらぶ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="yurayura.js?v=137"></script>
+</body>
+</html>

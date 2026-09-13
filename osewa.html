@@ -717,6 +717,25 @@ body.checkout-open > .gp-home { display: none !important; }
   box-shadow: 0 8px 18px rgba(92,55,28,.18);
 }
 
+/* 店員へお金を渡す女の子を、会計操作を隠さない手前側へ置く。 */
+#checkout-girl {
+  position: absolute;
+  left: 30%;
+  bottom: -29%;
+  z-index: 2;
+  width: clamp(112px, 34vw, 180px);
+  max-height: 96%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  filter: drop-shadow(0 8px 7px rgba(83,50,31,.25));
+  pointer-events: none;
+}
+#checkout-girl.celebrate { animation: checkout-girl-celebrate .48s ease-in-out 3 alternate; }
+@keyframes checkout-girl-celebrate {
+  to { transform: translateX(-50%) translateY(-11px) rotate(2deg); }
+}
+
 #checkout-sample-wrap {
   position: absolute;
   top: 7%;
@@ -873,6 +892,7 @@ body.checkout-open > .gp-home { display: none !important; }
   }
   #checkout-sample-wrap { top: 5%; left: 4%; width: 116px; height: 82px; }
   #checkout-tray-target { left: 54%; top: 72%; }
+  #checkout-girl { left: 27%; bottom: -8%; width: min(22vw, 176px); max-height: 92%; }
   #checkout-choice-panel {
     top: 0;
     left: 48%;
@@ -1494,6 +1514,7 @@ body.park-game-open > .gp-home { display: none !important; }
     <div id="osewa-checkout" aria-hidden="true">
       <button id="checkout-back-btn" type="button" aria-label="おかいものにもどる">←</button>
       <div id="osewa-checkout-scene">
+        <img id="checkout-girl" src="osewa_checkout_girl_back_v1.png" alt="" aria-hidden="true">
         <div id="checkout-sample-wrap" aria-label="おなじおかねをえらんでね">
           <span id="checkout-sample" class="money-art pink-note"><img src="ui_mood_heart_128.png" alt=""></span>
         </div>
@@ -2365,6 +2386,7 @@ function openCheckout() {
     choice.disabled = false;
   });
   document.getElementById('checkout-success').classList.remove('show');
+  document.getElementById('checkout-girl').classList.remove('celebrate');
   document.getElementById('osewa-checkout').classList.add('active');
   document.getElementById('osewa-checkout').setAttribute('aria-hidden', 'false');
   document.body.classList.add('checkout-open');
@@ -2378,6 +2400,7 @@ function closeCheckout(resumeShopping) {
   document.getElementById('osewa-checkout').classList.remove('active');
   document.getElementById('osewa-checkout').setAttribute('aria-hidden', 'true');
   document.body.classList.remove('checkout-open');
+  document.getElementById('checkout-girl').classList.remove('celebrate');
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   if (resumeShopping) showSpeech('おかいものを つづけよう！');
 }
@@ -2441,6 +2464,7 @@ function chooseCheckoutPayment(choice) {
   checkoutLocked = true;
   document.querySelectorAll('.checkout-money-choice').forEach(function(button) { button.disabled = true; });
   flyPaymentToRegister(choice);
+  document.getElementById('checkout-girl').classList.add('celebrate');
   playSparkle();
   speakCheckout('せいかい！ ありがとう！');
   setTimeout(function() {
@@ -2660,6 +2684,19 @@ document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
 
 checkImages();
 updateMood();
+
+// ローカル画面確認時だけ、商品を1つ入れた状態のレジを直接表示する。
+var checkoutPreview = new URLSearchParams(location.search).get('preview');
+if ((location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+  && (checkoutPreview === 'checkout' || checkoutPreview === 'checkout-success')) {
+  enterGame(false);
+  basketCount = 1;
+  updateCheckoutButton();
+  openCheckout();
+  if (checkoutPreview === 'checkout-success') {
+    chooseCheckoutPayment(document.querySelector('[data-payment="' + checkoutTargetPayment + '"]'));
+  }
+}
 </script>
 </body>
 </html>

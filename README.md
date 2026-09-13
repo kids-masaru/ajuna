@@ -31,6 +31,7 @@
 | osewa.html | おせわごっこ |
 | toyfreeze.html | おもちゃは うごかない！ |
 | forestflight.html | もりのこま そらのたび |
+| yurayura.html | ゆらゆら おへやチャレンジ |
 | slide.html | すべりだいめいろ（おせわごっこ内） |
 | swing.html | ブランコ（おせわごっこ内） |
 

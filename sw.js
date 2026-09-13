@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ajuna-v136';
+const CACHE_NAME = 'ajuna-v137';
 
 // ローカルファイル（インストール時にまとめてキャッシュ）
 const LOCAL_FILES = [
@@ -80,6 +80,11 @@ const LOCAL_FILES = [
   './forestflight_spin_horizontal_v3.png',
   './forestflight_effects_v2.png',
   './icon_forestflight.png',
+  './yurayura.html',
+  './yurayura.js',
+  './yurayura_rooms_v1.jpg',
+  './yurayura_girl_motion_v1.png',
+  './icon_yurayura.png',
   './slide.html',
   './slide_girl.png',
   './slide_park_bg_v2.png',
@@ -115,6 +120,7 @@ const LOCAL_FILES = [
   './ui_sparkle_128.png',
   './ui_sleep_star_128.png',
   './osewa_title_girl_512.png',
+  './osewa_checkout_girl_back_v1.png',
   './swing.html',
   './swing_bg.png',
   './swing_girl.png',
