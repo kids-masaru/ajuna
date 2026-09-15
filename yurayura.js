@@ -44,7 +44,12 @@
         var AudioCtor = window.AudioContext || window.webkitAudioContext;
         if (AudioCtor) audioContext = new AudioCtor();
       }
-      if (audioContext && audioContext.state === 'suspended') audioContext.resume().catch(function () {});
+      if (audioContext && audioContext.state === 'suspended') {
+        audioContext.resume().catch(function (error) {
+          // 音の再開に失敗しても、画面の動きと操作だけで遊びを続ける。
+          console.warn('ゲームの効果音を再開できませんでした。', error);
+        });
+      }
     } catch (error) {
       // 音が使えない端末でも、光と動きだけで最後まで遊べるようにする。
       console.warn('ゲームの効果音を準備できませんでした。', error);
@@ -89,8 +94,10 @@
     }
   }
 
-  function setGirlFrame(frame) {
-    girl.className = 'frame-' + frame;
+  // 動作ごとの4コマ素材を切り替え、手足が欠けない連続モーションとして見せる。
+  function setGirlMotion(motion, frame, animate) {
+    girl.className = 'motion-' + motion + ' frame-' + frame;
+    if (animate) girl.classList.add('sprite-animate');
     if (pointerId !== null) girl.classList.add('dragging');
   }
 
@@ -145,7 +152,7 @@
     phase = 0;
     phaseStartedAt = performance.now();
     setProgress(0);
-    setGirlFrame(0);
+    setGirlMotion('balance', 0, true);
     guide.className = '';
     guide.hidden = false;
     meter.hidden = false;
@@ -166,7 +173,6 @@
     document.documentElement.style.setProperty('--room-x', (wobble * 1.6) + 'px');
     document.documentElement.style.setProperty('--room-tilt', (wobble * 0.16) + 'deg');
     balanceBall.style.left = Math.max(4, Math.min(96, 50 + error)) + '%';
-    setGirlFrame(tilt < 0 ? 0 : 1);
     girl.style.transform = 'translateX(-50%) rotate(' + tilt + 'deg)';
     if (elapsed >= 7) {
       phase = -1;
@@ -189,7 +195,7 @@
     document.documentElement.style.setProperty('--girl-x', '50%');
     document.documentElement.style.setProperty('--room-x', '0px');
     document.documentElement.style.setProperty('--room-tilt', '0deg');
-    setGirlFrame(2);
+    setGirlMotion('catch', 0, true);
     speak('おもちゃを タッチして うけとめよう');
     spawnFallingItem(0);
   }
@@ -222,7 +228,7 @@
     item.dataset.finished = 'yes';
     if (caught) {
       item.classList.add('caught');
-      setGirlFrame(2);
+      setGirlMotion('catch', 2, true);
       playTone(740, 0.15, 'sine', 0.07);
       playTone(980, 0.2, 'sine', 0.06, 0.09);
     } else {
@@ -249,7 +255,7 @@
     playScreen.classList.add('safety-phase');
     playerX = 33;
     document.documentElement.style.setProperty('--girl-x', playerX + '%');
-    setGirlFrame(3);
+    setGirlMotion('safety', 0, true);
     speak('ひくくなって、つくえのしたへ。あたまを まもろう');
   }
 
@@ -260,7 +266,7 @@
     guide.hidden = true;
     document.documentElement.style.setProperty('--girl-x', '69%');
     girl.style.bottom = '11%';
-    setGirlFrame(4);
+    setGirlMotion('safety', 3, false);
     shieldMark.classList.add('show');
     speak('そのまま まってね。あたまを まもれて じょうずだよ');
     playTone(620, 0.18, 'sine', 0.065);
@@ -314,7 +320,7 @@
     playerX = Math.max(18, Math.min(82, pointerPercentX(event)));
     girl.classList.add('dragging');
     getAudioContext();
-    if (phase === 2) setGirlFrame(3);
+    if (phase === 2) setGirlMotion('safety', 0, true);
   });
 
   playScreen.addEventListener('pointermove', function (event) {

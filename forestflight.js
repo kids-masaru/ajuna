@@ -78,13 +78,8 @@
   async function forceLandscape() {
     document.body.classList.add('forced-landscape');
     prepareAudio();
-    try {
-      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-        await document.documentElement.requestFullscreen();
-      }
-    } catch (error) {
-      console.warn('全画面表示を開始できないため、画面内で横向きにします。', error);
-    }
+    // Androidの全画面終了案内が操作を長時間ふさぐため、全画面APIは使わない。
+    // 向き固定が使えないブラウザでも、forced-landscapeのCSS回転で直ちに遊べる。
     try {
       if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
     } catch (error) {
@@ -138,8 +133,9 @@
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
     state.ratio = Math.min(window.devicePixelRatio || 1, 2);
-    state.width = Math.max(1, rect.width);
-    state.height = Math.max(1, rect.height);
+    // CSSで90度回転した時も、描画座標は回転前の横長サイズを使う。
+    state.width = Math.max(1, canvas.clientWidth || rect.width);
+    state.height = Math.max(1, canvas.clientHeight || rect.height);
     canvas.width = Math.round(state.width * state.ratio);
     canvas.height = Math.round(state.height * state.ratio);
     context.setTransform(state.ratio, 0, 0, state.ratio, 0, 0);
@@ -766,6 +762,15 @@
 
   function pointerPosition(event) {
     const rect = canvas.getBoundingClientRect();
+    const cssRotated = document.body.classList.contains('forced-landscape')
+      && window.matchMedia('(orientation: portrait)').matches;
+    if (cssRotated) {
+      // 時計回りに90度回した画面座標を、横長ゲーム内の座標へ戻す。
+      return {
+        x: (event.clientY - rect.top) * state.width / rect.height,
+        y: (rect.right - event.clientX) * state.height / rect.width
+      };
+    }
     return {
       x: (event.clientX - rect.left) * state.width / rect.width,
       y: (event.clientY - rect.top) * state.height / rect.height
