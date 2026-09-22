@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ajuna-v139';
+const CACHE_NAME = 'ajuna-v140';
 
 // ローカルファイル（インストール時にまとめてキャッシュ）
 const LOCAL_FILES = [
@@ -84,8 +84,11 @@ const LOCAL_FILES = [
   './yurayura.js',
   './yurayura_rooms_v1.jpg',
   './yurayura_girl_balance_v2.png',
-  './yurayura_girl_catch_v2.png',
+  './yurayura_girl_fall_v1.png',
+  './yurayura_girl_catch_move_v1.png',
+  './yurayura_girl_worried_v1.png',
   './yurayura_girl_safety_v4.png',
+  './yurayura_soft_blocks_v1.png',
   './icon_yurayura.png',
   './slide.html',
   './slide_girl.png',

@@ -21,11 +21,18 @@
   var playerX = 50;
   var targetX = 50;
   var phaseStartedAt = 0;
+  var lastFrameAt = 0;
   var animationId = 0;
   var timers = [];
   var audioContext = null;
-  var safetyLocked = false;
   var pausedAt = 0;
+  var balanceStrength = 0.82;
+  var balanceTouched = false;
+  var balanceFailures = 0;
+  var activeCatch = null;
+  var catchFailures = 0;
+  var catchGirlPose = -1;
+  var safetyLocked = false;
 
   function schedule(callback, delay) {
     var timer = window.setTimeout(callback, delay);
@@ -94,10 +101,10 @@
     }
   }
 
-  // 動作ごとの4コマ素材を切り替え、手足が欠けない連続モーションとして見せる。
-  function setGirlMotion(motion, frame, animate) {
+  // 動作ごとの4コマ素材を切り替え、場面に不要な姿勢を混ぜない。
+  function setGirlMotion(motion, frame, animationClass) {
     girl.className = 'motion-' + motion + ' frame-' + frame;
-    if (animate) girl.classList.add('sprite-animate');
+    if (animationClass) girl.classList.add(animationClass);
     if (pointerId !== null) girl.classList.add('dragging');
   }
 
@@ -108,19 +115,30 @@
     });
   }
 
-  function showMark(next) {
+  function showMark(next, retry, duration) {
+    phaseMark.className = retry ? 'retry' : '';
     phaseMark.hidden = false;
-    playTone(660, 0.16, 'sine', 0.07);
-    playTone(880, 0.22, 'sine', 0.07, 0.1);
+    if (retry) {
+      playTone(360, 0.17, 'triangle', 0.055);
+    } else {
+      playTone(660, 0.16, 'sine', 0.07);
+      playTone(880, 0.22, 'sine', 0.07, 0.1);
+    }
     schedule(function () {
       phaseMark.hidden = true;
+      phaseMark.className = '';
       next();
-    }, 720);
+    }, duration || 720);
   }
 
   function resetInput() {
     pointerId = null;
     girl.classList.remove('dragging');
+  }
+
+  function setPlayerX(value) {
+    playerX = Math.max(18, Math.min(82, value));
+    document.documentElement.style.setProperty('--girl-x', playerX + '%');
   }
 
   function beginGame(selectedTheme) {
@@ -130,8 +148,12 @@
     phase = 0;
     playerX = 50;
     targetX = 50;
+    balanceFailures = 0;
+    catchFailures = 0;
+    activeCatch = null;
     safetyLocked = false;
     pausedAt = 0;
+    lastFrameAt = 0;
     resetInput();
     catchLayer.replaceChildren();
     shieldMark.classList.remove('show');
@@ -139,6 +161,8 @@
     document.documentElement.style.setProperty('--girl-x', '50%');
     document.documentElement.style.setProperty('--room-x', '0px');
     document.documentElement.style.setProperty('--room-tilt', '0deg');
+    girl.style.bottom = '';
+    girl.style.transform = '';
     titleScreen.hidden = true;
     stageSelect.hidden = true;
     resultScreen.hidden = true;
@@ -147,116 +171,226 @@
     startBalance();
   }
 
-  // 場面1: 指で左右へ支え、揺れの中心へ女の子を戻す。
+  // 場面1: 触らないと安定度が下がり、転んでから同じ場面をやり直す。
   function startBalance() {
     phase = 0;
     phaseStartedAt = performance.now();
+    lastFrameAt = 0;
+    balanceStrength = balanceFailures >= 2 ? 1 : 0.82;
+    balanceTouched = false;
+    setPlayerX(50);
     setProgress(0);
-    setGirlMotion('balance', 0, true);
+    setGirlMotion('balance', 0, 'sprite-animate');
     guide.className = '';
     guide.hidden = false;
     meter.hidden = false;
-    speak('ゆらゆらするよ。ゆびで やさしく ささえてね');
+    balanceBall.style.backgroundColor = '#f8b94e';
+    speak('ゆらゆらするよ。ゆびで まんなかに ささえてね');
     animationId = window.requestAnimationFrame(updateBalance);
   }
 
   function updateBalance(now) {
     if (phase !== 0) return;
     var elapsed = (now - phaseStartedAt) / 1000;
-    var wobble = Math.sin(elapsed * 3.2) * 5.4 + Math.sin(elapsed * 5.7) * 1.8;
-    targetX = 50 - wobble * 1.45;
-    if (pointerId === null) playerX += (targetX - playerX) * 0.035;
-    playerX = Math.max(18, Math.min(82, playerX));
+    var delta = lastFrameAt ? Math.min(0.05, (now - lastFrameAt) / 1000) : 0;
+    var helpScale = balanceFailures >= 2 ? 0.82 : 1;
+    var wobble = (Math.sin(elapsed * 3.05) * 6.1 + Math.sin(elapsed * 5.4) * 2.1) * helpScale;
+    targetX = 50 - wobble * 1.65;
     var error = playerX - targetX;
-    var tilt = Math.max(-3.2, Math.min(3.2, wobble * 0.42 + error * 0.035));
-    document.documentElement.style.setProperty('--girl-x', playerX + '%');
-    document.documentElement.style.setProperty('--room-x', (wobble * 1.6) + 'px');
-    document.documentElement.style.setProperty('--room-tilt', (wobble * 0.16) + 'deg');
-    balanceBall.style.left = Math.max(4, Math.min(96, 50 + error)) + '%';
+
+    if (elapsed > 0.7) {
+      if (pointerId !== null && Math.abs(error) <= 13.5) {
+        balanceStrength += delta * 0.34;
+      } else {
+        balanceStrength -= delta * (pointerId === null ? 0.38 : 0.62);
+      }
+    }
+    balanceStrength = Math.max(0, Math.min(1, balanceStrength));
+
+    var tilt = Math.max(-8, Math.min(8, wobble * 0.52 + error * 0.13));
+    document.documentElement.style.setProperty('--room-x', (wobble * 1.5) + 'px');
+    document.documentElement.style.setProperty('--room-tilt', (wobble * 0.15) + 'deg');
+    balanceBall.style.left = Math.max(4, Math.min(96, 50 + error * 1.35)) + '%';
+    balanceBall.style.backgroundColor = balanceStrength < 0.27 ? '#f08b73' : '#f8b94e';
     girl.style.transform = 'translateX(-50%) rotate(' + tilt + 'deg)';
-    if (elapsed >= 7) {
+
+    if (balanceStrength <= 0 && elapsed > 1.2) {
+      failBalance();
+      return;
+    }
+    var goalTime = balanceFailures >= 2 ? 5.5 : 6.4;
+    if (elapsed >= goalTime && balanceTouched) {
       phase = -1;
       resetInput();
       girl.style.transform = '';
-      showMark(startCatch);
+      document.documentElement.style.setProperty('--room-x', '0px');
+      document.documentElement.style.setProperty('--room-tilt', '0deg');
+      showMark(startCatch, false, 760);
       return;
     }
+    lastFrameAt = now;
     animationId = window.requestAnimationFrame(updateBalance);
   }
 
-  // 場面2: 取り逃しても仲間が受け止め、必ず次へ進める。
+  function failBalance() {
+    if (phase !== 0) return;
+    phase = -1;
+    balanceFailures += 1;
+    window.cancelAnimationFrame(animationId);
+    resetInput();
+    girl.style.transform = '';
+    document.documentElement.style.setProperty('--room-x', '0px');
+    document.documentElement.style.setProperty('--room-tilt', '0deg');
+    setGirlMotion('fall', 0, 'sprite-once');
+    speak('だいじょうぶ。もういっかい ささえてみよう');
+    schedule(function () { showMark(startBalance, true, 720); }, 760);
+  }
+
+  function setCatchPose(frame) {
+    if (catchGirlPose === frame) return;
+    catchGirlPose = frame;
+    setGirlMotion('catch', frame, null);
+  }
+
+  // 場面2: 落下物ではなく女の子を動かし、光る落下地点で受け止める。
   function startCatch() {
     phase = 1;
     setProgress(1);
     meter.hidden = true;
-    guide.className = 'tap';
+    guide.className = 'catch-guide';
     guide.hidden = false;
-    playerX = 50;
-    document.documentElement.style.setProperty('--girl-x', '50%');
+    setPlayerX(50);
     document.documentElement.style.setProperty('--room-x', '0px');
     document.documentElement.style.setProperty('--room-tilt', '0deg');
-    setGirlMotion('catch', 0, true);
-    speak('おもちゃを タッチして うけとめよう');
+    catchGirlPose = -1;
+    setCatchPose(0);
+    speak('ひかる ところへ うごいて、おもちゃを うけとめよう');
     spawnFallingItem(0);
+  }
+
+  function catchSequence() {
+    if (theme === 'sweets') return [{ blocks: true }, { atlas: 3 }, { atlas: 2 }];
+    if (theme === 'animal') return [{ blocks: true }, { atlas: 4 }, { atlas: 0 }];
+    return [{ blocks: true }, { atlas: 0 }, { atlas: 4 }];
+  }
+
+  function catchPositions() {
+    if (theme === 'sweets') return [68, 27, 57];
+    if (theme === 'animal') return [35, 70, 23];
+    return [24, 71, 43];
   }
 
   function spawnFallingItem(index) {
     if (phase !== 1) return;
     if (index >= 3) {
-      showMark(startSafety);
+      showMark(startSafety, false, 760);
       return;
     }
-    var item = document.createElement('button');
-    var itemKind = (index * 2 + (theme === 'sweets' ? 1 : theme === 'animal' ? 2 : 0)) % 6;
-    item.type = 'button';
-    item.className = 'falling-item item-' + itemKind;
-    item.style.left = (14 + ((index * 29 + (theme === 'animal' ? 11 : 0)) % 58)) + '%';
-    item.style.setProperty('--fall-time', (2.65 + index * 0.12) + 's');
-    item.setAttribute('aria-label', 'おもちゃを うけとめる');
-    item.addEventListener('pointerdown', function (event) {
-      event.preventDefault();
-      catchItem(item, true, index);
-    }, { once: true });
-    item.addEventListener('animationend', function (event) {
-      if (event.animationName === 'item-fall') catchItem(item, false, index);
-    }, { once: true });
+    // 次のおもちゃが落ちる前に、キャッチ後の喜び姿勢を待ち姿勢へ戻す。
+    setCatchPose(0);
+    catchLayer.replaceChildren();
+    var definition = catchSequence()[index];
+    var left = catchPositions()[index];
+    var target = document.createElement('span');
+    var item = document.createElement('span');
+    target.className = 'catch-target';
+    target.style.left = left + '%';
+    item.className = 'falling-item';
+    if (definition.blocks) {
+      item.classList.add('blocks');
+    } else {
+      item.classList.add('item-' + definition.atlas);
+    }
+    item.style.left = left + '%';
+    item.style.top = '-22%';
+    item.setAttribute('aria-hidden', 'true');
+    catchLayer.appendChild(target);
     catchLayer.appendChild(item);
+    activeCatch = {
+      index: index,
+      item: item,
+      target: target,
+      left: left,
+      startedAt: performance.now(),
+      duration: 3500 + Math.min(2, catchFailures) * 450
+    };
+    lastFrameAt = 0;
+    animationId = window.requestAnimationFrame(updateCatch);
   }
 
-  function catchItem(item, caught, index) {
-    if (item.dataset.finished === 'yes' || phase !== 1) return;
-    item.dataset.finished = 'yes';
+  function updateCatch(now) {
+    if (phase !== 1 || !activeCatch) return;
+    var progress = Math.min(1, (now - activeCatch.startedAt) / activeCatch.duration);
+    var top = -22 + progress * 94;
+    var distance = Math.abs(playerX - activeCatch.left);
+    activeCatch.item.style.top = top + '%';
+    activeCatch.item.style.transform = 'translateX(-50%) rotate(' + (progress * 14 - 5) + 'deg)';
+
+    if (pointerId !== null && distance < 18 && progress > 0.43) setCatchPose(2);
+    else if (pointerId !== null) setCatchPose(1);
+    else setCatchPose(0);
+
+    if (progress >= 0.63 && progress <= 0.96 && distance <= 14.5) {
+      finishCatch(true);
+      return;
+    }
+    if (progress >= 1) {
+      finishCatch(false);
+      return;
+    }
+    animationId = window.requestAnimationFrame(updateCatch);
+  }
+
+  function finishCatch(caught) {
+    if (!activeCatch || phase !== 1) return;
+    var current = activeCatch;
+    activeCatch = null;
+    resetInput();
+    current.target.remove();
     if (caught) {
-      item.classList.add('caught');
-      setGirlMotion('catch', 2, true);
+      catchFailures = 0;
+      current.item.style.left = playerX + '%';
+      current.item.classList.add('caught');
+      setCatchPose(3);
       playTone(740, 0.15, 'sine', 0.07);
       playTone(980, 0.2, 'sine', 0.06, 0.09);
-    } else {
-      item.remove();
-      var helper = document.createElement('span');
-      helper.className = 'helper ' + (index % 2 ? 'right' : 'left');
-      catchLayer.appendChild(helper);
-      playTone(520, 0.19, 'triangle', 0.055);
-      speak('だいじょうぶ。おともだちが うけとめたよ');
-      schedule(function () { helper.remove(); }, 900);
+      speak('キャッチできたね');
+      schedule(function () {
+        current.item.remove();
+        spawnFallingItem(current.index + 1);
+      }, 780);
+      return;
     }
-    schedule(function () {
-      item.remove();
-      spawnFallingItem(index + 1);
-    }, caught ? 680 : 940);
+    catchFailures += 1;
+    current.item.classList.add('missed');
+    setCatchPose(0);
+    speak('おちる ところへ いって、もういっかい');
+    showMark(function () {
+      current.item.remove();
+      spawnFallingItem(current.index);
+    }, true, 720);
   }
 
-  // 場面3: 光る机の下へ動かすと、低い姿勢で頭を守る。
+  function showWorriedIdle() {
+    setGirlMotion('worried', 0, 'worried-idle');
+  }
+
+  function showWorriedWalk() {
+    setGirlMotion('worried', 2, 'worried-walk');
+  }
+
+  // 場面3: 移動前は不安な姿勢、机の下へ着いてから初めて頭を守る。
   function startSafety() {
     phase = 2;
+    safetyLocked = false;
     setProgress(2);
     guide.className = '';
     guide.hidden = false;
     playScreen.classList.add('safety-phase');
-    playerX = 33;
-    document.documentElement.style.setProperty('--girl-x', playerX + '%');
-    setGirlMotion('safety', 0, true);
-    speak('ひくくなって、つくえのしたへ。あたまを まもろう');
+    setPlayerX(28);
+    girl.style.bottom = '';
+    showWorriedIdle();
+    speak('ちょっと こわいね。ゆびで つくえのしたへ いこう');
   }
 
   function lockSafetyPose() {
@@ -264,28 +398,34 @@
     safetyLocked = true;
     resetInput();
     guide.hidden = true;
-    document.documentElement.style.setProperty('--girl-x', '69%');
+    // 横幅の狭い端末でも、頭を守る姿勢の手足が右端で切れない位置に収める。
+    setPlayerX(62);
     girl.style.bottom = '11%';
-    setGirlMotion('safety', 3, false);
-    shieldMark.classList.add('show');
-    speak('そのまま まってね。あたまを まもれて じょうずだよ');
+    setGirlMotion('safety', 2, null);
+    speak('あんぜんな ところに ついたよ');
     playTone(620, 0.18, 'sine', 0.065);
-    phaseStartedAt = performance.now();
-    animationId = window.requestAnimationFrame(updateSafetyWait);
+    schedule(function () {
+      if (phase !== 2 || !safetyLocked) return;
+      setGirlMotion('safety', 3, null);
+      shieldMark.classList.add('show');
+      speak('あたまを まもれたね。よかったね');
+      phaseStartedAt = performance.now();
+      animationId = window.requestAnimationFrame(updateSafetyWait);
+    }, 430);
   }
 
   function updateSafetyWait(now) {
     if (phase !== 2 || !safetyLocked) return;
     var elapsed = (now - phaseStartedAt) / 1000;
-    var strength = Math.max(0, 1 - elapsed / 3.4);
-    var wobble = Math.sin(elapsed * 7.2) * 3.4 * strength;
+    var strength = Math.max(0, 1 - elapsed / 3.1);
+    var wobble = Math.sin(elapsed * 7.2) * 3.1 * strength;
     document.documentElement.style.setProperty('--room-x', wobble + 'px');
     document.documentElement.style.setProperty('--room-tilt', (wobble * 0.06) + 'deg');
-    if (elapsed >= 3.5) {
+    if (elapsed >= 3.2) {
       phase = -1;
       document.documentElement.style.setProperty('--room-x', '0px');
       document.documentElement.style.setProperty('--room-tilt', '0deg');
-      showMark(finishGame);
+      showMark(finishGame, false, 760);
       return;
     }
     animationId = window.requestAnimationFrame(updateSafetyWait);
@@ -308,7 +448,7 @@
   }
 
   playScreen.addEventListener('pointerdown', function (event) {
-    if (phase !== 0 && phase !== 2) return;
+    if ((phase !== 0 && phase !== 1 && phase !== 2) || safetyLocked || pointerId !== null) return;
     event.preventDefault();
     pointerId = event.pointerId;
     try {
@@ -317,28 +457,36 @@
       // 指の捕捉に非対応でも、画面内の移動イベントだけで操作を続ける。
       console.warn('指の動きを画面内に保持できませんでした。', error);
     }
-    playerX = Math.max(18, Math.min(82, pointerPercentX(event)));
+    setPlayerX(pointerPercentX(event));
     girl.classList.add('dragging');
     getAudioContext();
-    if (phase === 2) setGirlMotion('safety', 0, true);
+    if (phase === 0) balanceTouched = true;
+    if (phase === 1) setCatchPose(1);
+    if (phase === 2) showWorriedWalk();
   });
 
   playScreen.addEventListener('pointermove', function (event) {
     if (pointerId !== event.pointerId || safetyLocked) return;
     event.preventDefault();
-    playerX = Math.max(18, Math.min(82, pointerPercentX(event)));
-    document.documentElement.style.setProperty('--girl-x', playerX + '%');
+    setPlayerX(pointerPercentX(event));
+    if (phase === 0) balanceTouched = true;
     if (phase === 2 && playerX >= 61) lockSafetyPose();
   });
 
   function releasePointer(event) {
     if (pointerId !== event.pointerId) return;
     resetInput();
+    if (phase === 1 && activeCatch) setCatchPose(0);
+    if (phase === 2 && !safetyLocked) showWorriedIdle();
   }
 
   playScreen.addEventListener('pointerup', releasePointer);
   playScreen.addEventListener('pointercancel', releasePointer);
-  playScreen.addEventListener('lostpointercapture', function () { resetInput(); });
+  playScreen.addEventListener('lostpointercapture', function () {
+    resetInput();
+    if (phase === 1 && activeCatch) setCatchPose(0);
+    if (phase === 2 && !safetyLocked) showWorriedIdle();
+  });
 
   document.getElementById('open-stages').addEventListener('click', function () {
     getAudioContext();
@@ -367,12 +515,16 @@
       return;
     }
     if (!pausedAt) return;
-    // 中断していた時間を進行時間へ含めず、戻った直後に場面が飛ばないようにする。
-    phaseStartedAt += performance.now() - pausedAt;
+    var pausedDuration = performance.now() - pausedAt;
+    phaseStartedAt += pausedDuration;
+    if (activeCatch) activeCatch.startedAt += pausedDuration;
     pausedAt = 0;
+    lastFrameAt = 0;
     if (phase === 0) animationId = window.requestAnimationFrame(updateBalance);
-    if (phase === 2 && safetyLocked) animationId = window.requestAnimationFrame(updateSafetyWait);
-    if (phase === 0 || phase === 2) speak('つづきから あそべるよ');
+    if (phase === 1 && activeCatch) animationId = window.requestAnimationFrame(updateCatch);
+    if (phase === 2 && safetyLocked && phaseStartedAt) animationId = window.requestAnimationFrame(updateSafetyWait);
+    if (phase === 2 && !safetyLocked) showWorriedIdle();
+    if (phase === 0 || phase === 1 || phase === 2) speak('つづきから あそべるよ');
   });
 
   // ローカル画面確認だけで各場面を直接表示できるようにする。本番URLでは動作しない。
@@ -387,6 +539,11 @@
     if (previewPhase !== 'balance' && previewPhase !== 'select') {
       window.cancelAnimationFrame(animationId);
       phase = -1;
+      if (previewPhase === 'fall') {
+        setGirlMotion('fall', 0, 'sprite-once');
+        phaseMark.className = 'retry';
+        phaseMark.hidden = false;
+      }
       if (previewPhase === 'catch') startCatch();
       if (previewPhase === 'safety') startSafety();
       if (previewPhase === 'protected') {
