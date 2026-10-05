@@ -1,198 +1,126 @@
+// 既存端末に保存済みの画像・音声を再ダウンロードしないため、キャッシュ名はv140を引き継ぐ。
 const CACHE_NAME = 'ajuna-v140';
 
-// ローカルファイル（インストール時にまとめてキャッシュ）
-const LOCAL_FILES = [
-  './',
+// 初回起動ではホーム画面に必要な最小限のファイルだけ保存する。
+// 各ゲームの重い画像・音声は、そのゲームを開いたときにだけ保存する。
+const SHELL_FILES = [
   './index.html',
+  './manifest.json',
   './assets/kit.css',
   './assets/landscape-prompt.css',
-  './eawase.html',
-  './hiragana.html',
-  './kaimono.html',
-  './karuta.html',
-  './kazukazoe.html',
-  './oekaki.html',
-  './piano.html',
-  './puzzle.html',
-  './snow.html',
-  './tebiki.html',
-  './woodPuzzle.html',
-  './manifest.json',
   './icon.png',
   './ui_home_v2_256.png',
-  './icon_oekaki.png',
-  './icon_piano.png',
-  './icon_snow.png',
-  './icon_karuta.png',
-  './karuta_animals_atlas.png',
-  './karuta_vehicles_atlas.png',
-  './karuta_produce_atlas.png',
-  './karuta_nature_atlas.png',
-  './karuta_things_atlas.png',
-  './karuta_sun.png',
-  './karuta_glasses.png',
-  './icon_puzzle.png',
-  './icon_kaimono.png',
-  './kaimono_items_greengrocer_atlas.png',
-  './kaimono_items_fish_atlas.png',
-  './kaimono_items_sweets_atlas.png',
-  './kaimono_items_bakery_atlas.png',
-  './kaimono_items_toys_atlas.png',
-  './kaimono_items_flowers_atlas.png',
-  './kaimono_items_convenience_atlas.png',
-  './kaimono_shop_scenes_v2.png',
-  './kaimono_checkout_scene_v3.png',
-  './ui_shopping_basket_v2.png',
-  './icon_hiragana.png',
-  './icon_eawase.png',
-  './icon_woodpuzzle.png',
-  './icon_kazukazoe.png',
-  './kazukazoe_items_atlas.png',
-  './snow_followers_v2.png',
-  './icon_carrace.png',
-  './icon_graingame.png',
-  './icon_yukinokuni.png',
-  './icon_programming.png',
-  './icon_sushi.png',
-  './icon_kart.png',
-  './icon_waniwani.png',
-  './icon_fishing.png',
-  './icon_osewa.png',
-  './toyfreeze.html',
-  './toyfreeze_room.png',
-  './toyfreeze_characters.png',
-  './toyfreeze_stage_scenes_v2.png',
-  './toyfreeze_friends_v2.png',
-  './toyfreeze_mint_robot_walk_v3.png',
-  './toyfreeze_blue_robot_walk_v3.png',
-  './toyfreeze_bunny_walk_v3.png',
-  './toyfreeze_car_roll_v3.png',
-  './toyfreeze_dino_walk_v3.png',
-  './toyfreeze_girl_turn_v3.png',
-  './icon_toyfreeze.png',
-  './forestflight.html',
-  './forestflight.js',
-  './forestflight_scenes.png',
-  './forestflight_characters.png',
-  './forestflight_friends_v2.png',
-  './forestflight_girl_motion_v2.png',
-  './forestflight_spin_v2.png',
-  './forestflight_spin_horizontal_v3.png',
-  './forestflight_effects_v2.png',
-  './icon_forestflight.png',
-  './yurayura.html',
-  './yurayura.js',
-  './yurayura_rooms_v1.jpg',
-  './yurayura_girl_balance_v2.png',
-  './yurayura_girl_fall_v1.png',
-  './yurayura_girl_catch_move_v1.png',
-  './yurayura_girl_worried_v1.png',
-  './yurayura_girl_safety_v4.png',
-  './yurayura_soft_blocks_v1.png',
-  './icon_yurayura.png',
-  './slide.html',
-  './slide_girl.png',
-  './slide_park_bg_v2.png',
-  './osewa.html',
-  './osewa_room.png',
-  './osewa_park.png',
-  './osewa_shop.png',
-  './osewa_shop_bakery.png',
-  './osewa_shop_toy.png',
-  './osewa_shop_candy.png',
-  './osewa_shop_flower.png',
-  './shop_icon_bakery.png',
-  './shop_icon_toy.png',
-  './shop_icon_candy.png',
-  './shop_icon_flower.png',
-  './park_swing_icon_v2_512.png',
-  './park_slide_icon_512.png',
-  './ui_menu_clothes_256.png',
-  './ui_menu_hair_256.png',
-  './ui_menu_shoes_256.png',
-  './ui_menu_food_256.png',
-  './ui_menu_bath_256.png',
-  './ui_menu_sleep_256.png',
-  './ui_location_room_256.png',
-  './ui_location_park_256.png',
-  './ui_location_shop_256.png',
-  './shop_items_bakery_atlas_768.png',
-  './shop_items_toy_atlas_768.png',
-  './shop_items_candy_atlas_768.png',
-  './shop_items_flower_atlas_768.png',
-  './ui_shop_basket_256.png',
-  './ui_mood_heart_128.png',
-  './ui_sparkle_128.png',
-  './ui_sleep_star_128.png',
-  './osewa_title_girl_512.png',
-  './osewa_checkout_girl_back_v1.png',
-  './swing.html',
-  './swing_bg.png',
-  './swing_girl.png',
-  './doll_base.png',
-  './doll_hair_1.png',
-  './doll_hair_2.png',
-  './doll_hair_3.png',
-  './doll_cloth_1.png',
-  './doll_cloth_2.png',
-  './doll_cloth_3.png',
-  './doll_cloth_4.png',
-  './doll_cloth_5.png',
-  './doll_food_1.png',
-  './doll_food_2.png',
-  './doll_food_3.png',
-  './doll_food_4.png',
-  './doll_pinkshoes.png',
-  './doll_sneakers.png',
-  './doll_boots.png',
-  './doll_bath_v2_512.png',
-  './doll_sleep_v2_512.png',
-  './eawase.mp3',
-  './kaimono_bgm.mp3',
-  './carrace.html',
-  './carraceBGM.mp3',
-  './graingame.html',
-  './graingameBGM.mp3',
-  './crane_atlas.png',
-  './yukinokuni.html',
-  './suno.mp3',
-  './yuki_atlas.png',
-  './programming.html',
-  './sushi.html',
-  './sushi_parts.png',
-  './sushi_lane.png',
-  './waniwani.html',
-  './wani_head.png',
-  './fishing.html',
-  './fish_atlas.png',
-  './kart.html',
-  './kart_sprites.png',
-  './kart_cat_front.png',
-  './kart_cat_back.png',
-  './kart_dog_front.png',
-  './kart_dog_back.png',
-  './kart_panda_front.png',
-  './kart_panda_back.png',
-  './kart_tiger_front.png',
-  './kart_tiger_back.png',
-  './kart_rabbit_front.png',
-  './kart_rabbit_back.png',
-  './item_mushroom.png',
-  './item_fire.png',
-  './kart_fox_front.png',
-  './kart_fox_back.png',
 ];
 
-// インストール時：1つ失敗しても他はキャッシュする
+// 中身が変わらない素材の判定。読み込み方（destination）で判別できない場合に備えて拡張子でも確認する。
+const STATIC_DESTINATIONS =new Set(['image', 'audio', 'video', 'font']);
+const STATIC_FILE_PATTERN = /\.(?:avif|gif|jpe?g|png|svg|webp|mp3|m4a|ogg|wav|mp4|webm|woff2?|ttf|otf)$/i;
+
+// 音声・動画の途中取得（206）は不完全なデータで、保存すると次回の再生が壊れるため除外する。
+function canCache(response) {
+  return response && response.status !== 206 && (response.ok || response.type === 'opaque');
+}
+
+async function saveResponse(request, response) {
+  if (!canCache(response)) return;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(request, response.clone());
+  } catch (error) {
+    // 端末の容量不足などで保存できなくても、ネットワーク上のゲームは続けられるようにする。
+    console.warn(`キャッシュに保存できませんでした: ${request.url || request}`, error);
+  }
+}
+
+function offlineResponse() {
+  return new Response('', { status: 503, statusText: 'Offline' });
+}
+
+// 保存済みのファイル全体から、ブラウザが求めた範囲だけを切り出して返す。
+// BGMなどの音声は「途中取得（Range）」で読み込まれるため、全体を1回保存しておき端末内で切り出す。
+async function partialResponse(response, rangeHeader) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
+  // 解釈できない指定のときは、全体をそのまま返して再生を止めない。
+  if (!match || (match[1] === '' && match[2] === '')) return response;
+
+  const blob = await response.blob();
+  const size = blob.size;
+  let start;
+  let end;
+  if (match[1] === '') {
+    // 「bytes=-500」は末尾から500バイトを意味する。
+    start = Math.max(size - Number(match[2]), 0);
+    end = size - 1;
+  } else {
+    start = Number(match[1]);
+    end = match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1);
+  }
+
+  if (start > end || start >= size) {
+    return new Response('', { status: 416, statusText: 'Range Not Satisfiable', headers: { 'Content-Range': `bytes */${size}` } });
+  }
+
+  const headers = new Headers(response.headers);
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(blob.slice(start, end + 1, blob.type), { status: 206, statusText: 'Partial Content', headers });
+}
+
+// 画像・音声は保存済みのデータを即座に返し、初回だけダウンロードする。
+async function cacheFirst(request) {
+  const rangeHeader = request.headers.get('range');
+
+  try {
+    const cached = await caches.match(request.url);
+    if (cached) return rangeHeader ? await partialResponse(cached, rangeHeader) : cached;
+
+    if (rangeHeader) {
+      // 途中取得の応答（206）は保存できないため、初回だけファイル全体を取得して保存する。
+      const fullResponse = await fetch(request.url);
+      if (!canCache(fullResponse)) return fullResponse;
+      await saveResponse(request.url, fullResponse);
+      return await partialResponse(fullResponse, rangeHeader);
+    }
+
+    const response = await fetch(request);
+    await saveResponse(request, response);
+    return response;
+  } catch (error) {
+    console.warn(`静的ファイルを読み込めませんでした: ${request.url}`, error);
+    return offlineResponse();
+  }
+}
+
+// HTML・JavaScript・CSSは最新版を優先し、通信できないときだけ保存版を使う。
+async function networkFirst(request, isSameOrigin) {
+  try {
+    // 自サイトのファイルだけブラウザの保存を使わず最新版を確認する。外部CDNは従来どおり通常の取得にする。
+    const response = isSameOrigin ? await fetch(request, { cache: 'no-cache' }) : await fetch(request);
+    await saveResponse(request, response);
+    return response;
+  } catch (error) {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+
+    if (request.mode === 'navigate') {
+      const home = await caches.match('./index.html');
+      if (home) return home;
+    }
+
+    console.warn(`最新ファイルを確認できませんでした: ${request.url}`, error);
+    return offlineResponse();
+  }
+}
+
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache =>
       Promise.allSettled(
-        LOCAL_FILES.map(url =>
+        SHELL_FILES.map(url =>
           cache.add(url).catch(error => {
-            // 1ファイルの失敗でインストール全体を止めず、原因だけ確認できるようにする。
-            console.warn(`キャッシュできませんでした: ${url}`, error);
+            // 1ファイルの失敗でService Worker全体の更新を止めない。
+            console.warn(`起動ファイルを保存できませんでした: ${url}`, error);
           })
         )
       )
@@ -200,49 +128,31 @@ self.addEventListener('install', event => {
   );
 });
 
-// アクティベート時：古いキャッシュを削除
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+        keys
+          .filter(key => key.startsWith('ajuna-') && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
 });
 
-// フェッチ時：ネットワーク優先（HTTPキャッシュをバイパス）
 self.addEventListener('fetch', event => {
-  const url = new URL(event.request.url);
-  const isExternal = url.origin !== self.location.origin;
+  const request = event.request;
+  if (request.method !== 'GET') return;
 
-  if (isExternal) {
-    event.respondWith(
-      fetch(event.request).then(response => {
-        if (response.ok || response.type === 'opaque') {
-          const clone = response.clone();
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put(event.request, clone))
-            .catch(error => console.warn('外部ファイルをキャッシュできませんでした。', error));
-        }
-        return response;
-      }).catch(() => {
-        return caches.match(event.request).then(cached => {
-          if (cached) return cached;
-          return new Response('', { status: 503, statusText: 'Offline' });
-        });
-      })
-    );
-  } else {
-    // ローカルリソース：HTTPキャッシュをバイパスして常にサーバーから取得
-    event.respondWith(
-      fetch(event.request, { cache: 'no-cache' }).then(response => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME)
-          .then(cache => cache.put(event.request, clone))
-          .catch(error => console.warn('ローカルファイルをキャッシュできませんでした。', error));
-        return response;
-      }).catch(() => caches.match(event.request))
-    );
+  const url = new URL(request.url);
+  const isSameOrigin = url.origin === self.location.origin;
+  const isStaticFile = STATIC_DESTINATIONS.has(request.destination)
+    || STATIC_FILE_PATTERN.test(url.pathname);
+
+  if (isSameOrigin && isStaticFile) {
+    event.respondWith(cacheFirst(request));
+    return;
   }
+
+  event.respondWith(networkFirst(request, isSameOrigin));
 });
