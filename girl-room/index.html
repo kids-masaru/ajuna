@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#f9b7cf">
+  <meta name="description" content="女の子といっしょに、おせわやおでかけを楽しむ子ども向けゲーム">
+  <title>いっしょにあそぼ！ わたしのおへや</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <main id="game" aria-live="polite">
+    <section id="title-screen" class="screen screen--room is-active" aria-label="タイトル">
+      <div class="title-cloud" aria-hidden="true"></div>
+      <div class="title-copy">
+        <p class="title-kicker">いっしょに あそぼ！</p>
+        <h1>わたしの おへや</h1>
+      </div>
+      <div class="girl-sprite girl-sprite--front title-girl" aria-hidden="true"></div>
+      <button id="start-button" class="big-picture-button big-picture-button--start" type="button" aria-label="はじめる">
+        <span class="play-mark" aria-hidden="true"></span>
+        <span>はじめる</span>
+      </button>
+    </section>
+
+    <section id="room-screen" class="screen screen--room" aria-label="おへや">
+      <header class="top-controls">
+        <button id="room-home-button" class="round-button home-mark" type="button" aria-label="タイトルにもどる"></button>
+        <button id="sound-button" class="round-button sound-mark" type="button" aria-label="おとをけす" aria-pressed="false"></button>
+      </header>
+
+      <nav class="place-nav" aria-label="あそぶばしょ">
+        <button class="place-card place-card--room" type="button" data-menu="care" aria-label="おへやでおせわ">
+          <span class="place-picture place-picture--room" aria-hidden="true"></span>
+          <span>おへや</span>
+        </button>
+        <button class="place-card place-card--outing" type="button" data-menu="outing" aria-label="おでかけ">
+          <span class="place-picture place-picture--outing" aria-hidden="true"></span>
+          <span>おでかけ</span>
+        </button>
+        <button class="place-card place-card--play" type="button" data-menu="play" aria-label="ゲームであそぶ">
+          <span class="place-picture place-picture--play" aria-hidden="true"></span>
+          <span>あそぶ</span>
+        </button>
+        <button class="place-card place-card--store" type="button" data-menu="shopkeeper" aria-label="おみせやさんごっこ">
+          <span class="place-picture place-picture--store" aria-hidden="true"></span>
+          <span>おみせやさん</span>
+        </button>
+      </nav>
+
+      <button id="girl-button" class="girl-touch" type="button" aria-label="女の子とあそぶ">
+        <span class="girl-sprite girl-sprite--front room-girl shoes-0" aria-hidden="true">
+          <span class="shoe-layer"><i></i><i></i></span>
+        </span>
+      </button>
+      <div id="reaction-mark" class="reaction-mark" hidden aria-hidden="true"></div>
+      <div class="room-floor-glow" aria-hidden="true"></div>
+
+      <section id="choice-panel" class="choice-panel" hidden aria-label="あそびをえらぶ">
+        <div class="choice-panel__card">
+          <button id="choice-close" class="round-button back-mark" type="button" aria-label="おへやにもどる"></button>
+          <div id="choice-grid" class="choice-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="activity-screen" class="screen activity-screen" aria-label="おせわあそび">
+      <header class="top-controls">
+        <button id="activity-back-button" class="round-button back-mark" type="button" aria-label="おへやにもどる"></button>
+        <button id="activity-sound-button" class="round-button sound-mark" type="button" aria-label="おとをけす" aria-pressed="false"></button>
+      </header>
+
+      <div class="activity-board">
+        <div id="activity-badge" class="activity-badge" aria-hidden="true"></div>
+        <div id="care-progress" class="care-progress" hidden aria-label="できたかず">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div id="activity-stage" class="activity-stage">
+          <div id="activity-character" class="activity-character shoes-0" aria-hidden="true">
+            <span class="shoe-layer"><i></i><i></i></span>
+          </div>
+          <div id="food-target" class="food-target" hidden aria-hidden="true"></div>
+          <div id="food-fly" class="food-fly" hidden aria-hidden="true"></div>
+          <button id="bath-sponge" class="bath-sponge" type="button" hidden aria-label="スポンジであらう"></button>
+          <div id="sleep-stars" class="sleep-stars" hidden aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div id="activity-options" class="activity-options" aria-label="えらぶ"></div>
+        <button id="activity-done-button" class="activity-done-button" type="button" hidden aria-label="できた">
+          <span class="check-mark" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <section id="success-panel" class="success-panel" hidden aria-label="できた">
+        <div class="success-panel__card">
+          <div class="success-sun" aria-hidden="true"><span class="check-mark"></span></div>
+          <div class="success-actions">
+            <button id="success-room-button" class="success-action success-action--room" type="button" aria-label="おへやにもどる"></button>
+            <button id="success-retry-button" class="success-action success-action--retry" type="button" aria-label="もういちど"></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="shopping-screen" class="screen shopping-screen" aria-label="おかいもの">
+      <header class="top-controls">
+        <button id="shopping-back-button" class="round-button back-mark" type="button" aria-label="ひとつまえにもどる"></button>
+        <button id="shopping-sound-button" class="round-button sound-mark" type="button" aria-label="おとをけす" aria-pressed="false"></button>
+      </header>
+
+      <section id="shop-picker" class="shop-picker" aria-label="おみせをえらぶ">
+        <div class="shop-picker__cloud" aria-hidden="true">
+          <span class="shop-picker__basket"></span>
+          <span class="shop-picker__arrow"></span>
+        </div>
+        <div class="shop-picker__grid">
+          <button class="shop-card shop-card--bakery" type="button" data-shop="bakery" aria-label="パンやさん">
+            <span class="shop-card__picture shop-picture--bakery" aria-hidden="true"></span>
+          </button>
+          <button class="shop-card shop-card--toy" type="button" data-shop="toy" aria-label="おもちゃやさん">
+            <span class="shop-card__picture shop-picture--toy" aria-hidden="true"></span>
+          </button>
+          <button class="shop-card shop-card--candy" type="button" data-shop="candy" aria-label="おかしやさん">
+            <span class="shop-card__picture shop-picture--candy" aria-hidden="true"></span>
+          </button>
+          <button class="shop-card shop-card--flower" type="button" data-shop="flower" aria-label="おはなやさん">
+            <span class="shop-card__picture shop-picture--flower" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <section id="shop-scene" class="shop-scene" hidden aria-label="おみせのなか">
+        <div id="shop-products" class="shop-products" aria-label="しょうひん"></div>
+        <div class="shopping-tray" aria-label="かご">
+          <div id="basket-items" class="basket-items" aria-live="polite"></div>
+          <div class="shopping-basket" aria-hidden="true"><span></span></div>
+          <button id="checkout-button" class="checkout-button" type="button" aria-label="レジへいく" disabled>
+            <span class="register-picture" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div id="checkout-exit" class="checkout-exit" hidden aria-hidden="true">
+          <span class="checkout-exit__bag"></span>
+        </div>
+      </section>
+
+      <section id="checkout-panel" class="checkout-panel" hidden aria-label="おかいけい">
+        <div class="checkout-card">
+          <div id="checkout-girl" class="checkout-girl" aria-hidden="true"></div>
+          <div class="checkout-counter" aria-hidden="true">
+            <span class="checkout-bag"></span>
+            <span id="payment-sample" class="payment-token payment-token--circle"></span>
+          </div>
+          <div id="payment-options" class="payment-options" aria-label="おなじおかねをえらぶ">
+            <button type="button" data-token="circle" aria-label="まるのおかね"><span class="payment-token payment-token--circle" aria-hidden="true"></span></button>
+            <button type="button" data-token="star" aria-label="ほしのおかね"><span class="payment-token payment-token--star" aria-hidden="true"></span></button>
+            <button type="button" data-token="heart" aria-label="ハートのおかね"><span class="payment-token payment-token--heart" aria-hidden="true"></span></button>
+          </div>
+          <div id="checkout-success" class="checkout-success" hidden aria-hidden="true">
+            <span class="checkout-success__bag"></span>
+            <span class="check-mark"></span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <template id="choice-template">
+    <button class="choice-card" type="button">
+      <span class="choice-card__picture" aria-hidden="true"></span>
+      <span class="choice-card__label"></span>
+    </button>
+  </template>
+
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
