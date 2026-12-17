@@ -913,3 +913,149 @@ button:focus-visible { outline: 5px solid #53bce8; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
+
+/* 一枚の立ち絵を画面間で共用し、人物の縦横比と足元の位置をそろえる。 */
+#title-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fff1e4 0%, rgba(255,241,228,.83) 10%, transparent 31%);
+}
+.title-copy { top: calc(var(--safe-top) + clamp(28px, 6vh, 60px)); width: 96%; }
+.title-copy h1 { font-size: clamp(32px, 10vw, 56px); color: #824654; line-height: 1.15; letter-spacing: .055em; }
+.title-copy p { margin: 10px 0 0; color: #895459; font-size: clamp(15px, 4.5vw, 23px); letter-spacing: .08em; }
+.title-copy h1, .title-copy p { text-shadow: 0 2px 3px #fff9; }
+.title-girl, .girl-touch { width: min(62vw, 275px, 26vh); bottom: calc(var(--safe-bottom) + 98px); }
+.title-girl, .room-girl, .activity-character.is-outfit { aspect-ratio: 5 / 8; background-repeat: no-repeat; background-size: 200% 100%; background-position: left top; }
+.title-girl { background-image: url("../assets/character/outfits/look-long-0-v3.webp"); }
+.title-girl > .shoe-art { background-image: inherit; }
+.shoe-art { position: absolute; inset: 0; pointer-events: none; background-position: right top; background-size: 200% 100%; background-repeat: no-repeat; filter: var(--shoe-filter, none); }
+.activity-character:not(.is-outfit) .shoe-art { display: none; }
+.room-floor-glow { display: none; }
+.activity-stage { container-type: size; min-height: 0; }
+.activity-character.is-outfit { width: min(84cqw, 56cqh, 273px); height: auto; }
+.activity-character.is-care { aspect-ratio: 470 / 528; height: auto; width: min(92cqw, 83cqh); background-size: contain; background-position: center bottom; }
+.activity-character.care-1 { aspect-ratio: 386 / 528; width: min(81cqw, 68cqh); }
+.activity-character.care-2 { aspect-ratio: 490 / 470; width: min(92cqw, 97cqh); }
+.mode-food .food-target { top: 37%; left: 55%; width: min(32%, 90px); height: auto; aspect-ratio: 1; pointer-events: none; }
+.activity-board > .activity-badge { border-width: 4px; background-color: #fff; background-position: center; background-size: 80% auto; background-repeat: no-repeat; }
+.activity-screen[class*="mode-"] .activity-board > .activity-badge { background-color: #fff; background-position: center; background-size: 80% auto; background-repeat: no-repeat; }
+.activity-badge::before, .activity-badge::after { display: none; }
+.activity-option { overflow: hidden; }
+.activity-option__picture.look-preview { inset: 3px; background-position: left center; background-size: 200% auto; background-repeat: no-repeat; }
+.activity-option__picture.hair-preview { background: center / contain no-repeat; }
+.activity-options.is-five .look-preview { background-position: left 35%; }
+.mode-dress .activity-options { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.shoe-preview, .food-preview { background: center / contain no-repeat; }
+.food-drag-item { background-position: center; background-size: contain; background-repeat: no-repeat; }
+
+.place-picture { background: center / contain no-repeat; }
+.place-picture::before, .place-picture::after { display: none; }
+.place-picture--room { background-image: url("../../ui_location_room_256.png"); }
+.place-picture--outing { background-image: url("../../ui_shop_basket_256.png"); }
+.place-picture--play { background-image: url("../../park_swing_icon_v2_512.png"); }
+.place-picture--store { background-image: url("../../ui_location_shop_256.png"); }
+.care-shortcuts {
+  position: absolute; z-index: 9; bottom: var(--safe-bottom); left: 50%; transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; width: min(calc(100% - 20px), 520px);
+  padding: 7px; border: 2px solid #fff; border-radius: 20px; background: rgba(255,250,241,.94);
+  box-shadow: 0 5px 16px #67443229;
+}
+.care-shortcuts button, .adventure-tile { border: 2px solid #eedccd; border-radius: 13px; background: #fff9f0; padding: 3px; }
+.care-shortcuts button { min-height: 49px; }
+.care-shortcuts img { display: block; width: 100%; max-height: 52px; object-fit: contain; }
+.choice-panel__card { height: auto; max-height: 100%; padding: 77px 12px 15px; border-width: 4px; border-radius: 24px; }
+.choice-card { display: grid; justify-items: center; place-content: center; min-height: 0; aspect-ratio: 1.18; border-width: 3px; border-radius: 19px; background: #fffaf4; box-shadow: 0 4px 0 #e7cfbd; }
+.choice-card__picture { width: min(24vw, 106px); height: min(24vw, 106px); object-fit: contain; margin: 0 0 4px; border: 0; border-radius: 0; box-shadow: none; background: none; }
+.choice-card__label { font-size: clamp(13px, 4vw, 19px); }
+.round-button.back-mark {
+  background: #fff9f2 url("../assets/icons/return-arrow.svg") center / 70% auto no-repeat;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 10px #643d5024;
+}
+.back-mark::before { display: none; }
+.sound-mark::before { left: 14px; top: 18px; width: 25px; height: 24px; border-radius: 0; box-shadow: none; clip-path: polygon(0 30%,38% 30%,78% 0,78% 100%,38% 70%,0 70%); }
+.sound-mark::after { left: 35px; top: 16px; height: 28px; border-width: 3px; }
+.sound-mark.is-muted::after { left: 33px; top: 14px; width: 4px; height: 35px; }
+
+.shop-picker { display: grid; align-items: center; padding-top: calc(var(--safe-top) + 75px); }
+.shop-card { min-height: 0; aspect-ratio: 1; border-width: 4px; border-radius: 23px; background: #fff8eb; }
+.shop-card__picture { inset: 7%; border-radius: 14px; background: center / contain no-repeat; }
+.shop-picker__grid { justify-self: center; width: min(100%, 520px); }
+.shop-card { box-shadow: 0 4px 10px #643d5024; }
+.shop-picker { background: linear-gradient(180deg, #fff5e4, #f9e4e5); }
+.shop-card__picture::before, .shop-card__picture::after { display: none; }
+.shop-picture--bakery { background-image: url("../../shop_icon_bakery.png"); }
+.shop-picture--toy { background-image: url("../../shop_icon_toy.png"); }
+.shop-picture--candy { background-image: url("../../shop_icon_candy.png"); }
+.shop-picture--flower { background-image: url("../../shop_icon_flower.png"); }
+.shop-scene { background-size: 100% 100%; }
+.shop-products { top: 35.2%; left: 14.7%; width: 70.6%; height: 29%; column-gap: 3%; row-gap: 3%; }
+.shop-product { display: grid; place-items: center; container-type: size; background: transparent; }
+.shop-product::after { display: none; }
+.shop-item-art { display: block; width: min(95%, 91cqh, 104px); aspect-ratio: 1; background-repeat: no-repeat; background-size: 300% 200%; filter: drop-shadow(0 4px 2px #56312637); pointer-events: none; }
+.shop-scene .shop-product { touch-action: none; }
+.shop-drag-preview { position: fixed; z-index: 27; width: 78px; transform: translate(-50%, -50%); }
+.shop-girl { position: absolute; left: 1%; bottom: 13%; width: min(27%, 145px, 12vh); aspect-ratio: 5 / 8; background-size: 200% 100%; background-repeat: no-repeat; filter: drop-shadow(0 4px 4px #5d3b3728); pointer-events: none; }
+.shop-scene.is-leaving .shop-girl, .shop-scene.is-leaving .shopping-tray { visibility: hidden; }
+.shopping-basket { border: 0; background: url("../../ui_shop_basket_256.png") bottom center / contain no-repeat; height: 100%; }
+.shopping-basket::before, .shopping-basket span { display: none; }
+.basket-item { width: 35px; flex: 0 0 35px; margin: 0 -3px; transform: none; }
+.basket-items { bottom: 34%; height: auto; }
+.checkout-panel { padding: calc(var(--safe-top) + 8px) 12px calc(var(--safe-bottom) + 5px); }
+.checkout-card { width: min(100%, 500px); height: min(86dvh, 700px); border-radius: 25px; border-width: 4px; background: #f5d4aa; }
+.checkout-picture { position: absolute; inset: 0 0 23%; background: #f8ddad url("../../kaimono_checkout_scene_v3.png") 63% center / cover no-repeat; overflow: hidden; }
+.checkout-girl { left: 5%; bottom: 1%; width: min(49%, 205px); height: 57%; object-fit: contain; object-position: bottom; aspect-ratio: auto; }
+.checkout-counter { inset: auto 8% 32% auto; width: 82px; height: 78px; border: 2px solid #fff; border-radius: 15px; background: #fff6e2; box-shadow: 0 4px 12px #70483044; }
+.checkout-counter > .payment-token { position: absolute; top: 50%; left: 50%; bottom: auto; right: auto; transform: translate(-50%, -50%); }
+.checkout-back { z-index: 9; width: 58px; height: 58px; top: 9px; left: 9px; }
+.checkout-back::before { left: 15px; top: 15px; }
+.payment-options { left: 2%; right: 2%; bottom: 2%; height: 23%; grid-template-rows: minmax(0,1fr); align-items: end; padding: 15% 10% 4%; gap: 8px; background: #c86c89 url("../assets/icons/wallet-v2.webp") center / 100% 100% no-repeat; border-radius: 18px; }
+.payment-options button { min-width: 0; width: 100%; max-height: 100%; aspect-ratio: 1.18; padding: 0; border-width: 2px; border-radius: 13px; background: rgba(255,249,238,.94); }
+.payment-options .payment-token { width: min(74%, 56px); height: auto; aspect-ratio: 1; }
+.payment-token--star { background: #dca33f url("../../ui_sparkle_128.png") center / 74% auto no-repeat; clip-path: none; border-radius: 50%; }
+.payment-token--heart { background: #f59db8 url("../../ui_mood_heart_128.png") center / 60% auto no-repeat; clip-path: none; border-radius: 7px; aspect-ratio: 1.38; height: auto; }
+.payment-token--circle { background: radial-gradient(circle, #c2ead9 0 22%, transparent 23%), repeating-linear-gradient(135deg, #68a894 0 6px,#79b8a4 6px 10px); border-radius: 7px; aspect-ratio: 1.38; height: auto; }
+.checkout-panel .payment-options { background-color: transparent; }
+.register-picture, .checkout-success__bag, .checkout-exit__bag, .clerk-bag {
+  border: 0; border-radius: 0; box-shadow: none;
+  aspect-ratio: 1; height: auto;
+  background: url("../assets/icons/shop-props-v2.webp") left center / 300% 100% no-repeat;
+}
+.register-picture { width: min(76%, 74px); transform: translate(-50%, -50%); }
+.checkout-exit { width: min(35%, 31vh, 200px); }
+.checkout-success__bag, .checkout-exit__bag, .clerk-bag { background-position: 50% center; }
+.register-picture::before, .register-picture::after, .checkout-success__bag::before, .checkout-exit__bag::before { display: none; }
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .title-copy { left: 70%; width: 53%; top: 22%; }
+  .title-copy h1 { font-size: clamp(25px, 6vw, 48px); }
+  .title-girl, .girl-touch { left: 29%; bottom: 8px; width: min(36vw, 49vh); }
+  .care-shortcuts { left: auto; right: 12px; transform: none; width: min(52vw, 400px); }
+  .choice-card__picture { width: 58px; height: 58px; }
+  .choice-card { aspect-ratio: auto; padding: 5px; }
+  .activity-character.is-outfit { width: min(82cqw, 54cqh, 273px); }
+  .activity-board { padding-right: 162px; }
+  .activity-options, .activity-options.is-three, .activity-options.is-five, .activity-options.is-one {
+    top: 85px; right: 10px; bottom: 78px; width: 140px; height: auto;
+    grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: minmax(42px,1fr); gap: 5px;
+    padding: 0; align-content: stretch;
+  }
+  .activity-option { min-height: 0; border-radius: 14px; }
+  .activity-options.is-one { grid-template-columns: 1fr; }
+  .activity-done-button { right: 47px; bottom: 13px; width: 56px; height: 56px; border-width: 4px; }
+  .activity-badge { top: 9px; right: 53px; width: 55px; height: 55px; }
+  .care-progress { top: 65px; right: 36px; }
+  .shop-scene { width: min(43%, 330px); margin: 0 auto; }
+  .shop-products { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr)); }
+  .shopping-tray { top: auto; bottom: 8px; height: 21%; left: 4%; right: 4%; width: auto; }
+  .shopping-basket { width: 42%; bottom: 0; }
+  .basket-items { left: 8%; bottom: 42%; width: 43%; }
+  .basket-item { width: 26px; flex-basis: 26px; margin: 0 -3px; }
+  .checkout-button { top: 50%; right: 4%; width: 30%; height: 92%; aspect-ratio: auto; }
+  .register-picture { scale: .68; }
+  .checkout-card { width: min(92%, 690px); height: 100%; }
+  .checkout-picture { inset: 0 32% 0 0; background-position: 62%; }
+  .payment-options { left: 67%; height: 61%; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); align-items: center; padding: 6% 3% 3%; }
+  .checkout-counter { top: 7%; bottom: auto; right: 9%; width: 66px; height: 62px; }
+}

@@ -33,6 +33,29 @@
   var catchFailures = 0;
   var catchGirlPose = -1;
   var safetyLocked = false;
+  var roomEntry = new URLSearchParams(location.search);
+  var fromGirlRoom = roomEntry.get('from') === 'girl-room' && parent !== window;
+  var roomMuted = fromGirlRoom && roomEntry.get('quiet') === '1';
+  if (fromGirlRoom) {
+    var home = document.getElementById('yurayura-home');
+    // 絵の入口を押して来たときは、タイトルを繰り返さず部屋を選べるようにする。
+    titleScreen.hidden = true;
+    stageSelect.hidden = false;
+    home.setAttribute('aria-label', 'おへやにもどる');
+    home.addEventListener('click', function (event) {
+      event.preventDefault();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      window.parent.postMessage('close-wobble', location.origin);
+    });
+    window.addEventListener('message', function (event) {
+      if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'girl-room-sound') return;
+      roomMuted = Boolean(event.data.muted);
+      if (roomMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (!audioContext) return;
+      if (roomMuted) audioContext.suspend().catch(function () {});
+      else audioContext.resume().catch(function () {});
+    });
+  }
 
   function schedule(callback, delay) {
     var timer = window.setTimeout(callback, delay);
@@ -46,6 +69,7 @@
   }
 
   function getAudioContext() {
+    if (roomMuted) return null;
     try {
       if (!audioContext) {
         var AudioCtor = window.AudioContext || window.webkitAudioContext;
@@ -88,7 +112,7 @@
   }
 
   function speak(message) {
-    if (!('speechSynthesis' in window)) return;
+    if (roomMuted || !('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
       var voice = new SpeechSynthesisUtterance(message);

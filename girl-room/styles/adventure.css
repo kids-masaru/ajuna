@@ -1,0 +1,68 @@
+.adventure-screen { background: #fff0e6; }
+.adventure-stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+.adventure-stage--park { background: #d5edc3 url("../assets/backgrounds/park-v2.webp") center / cover no-repeat; }
+.adventure-stage--clerk-picker { background: linear-gradient(135deg, #fff7eb, #f9e1e4); }
+.adventure-game-frame { display: block; width: 100%; height: 100%; border: 0; background: #fff9ef; }
+.adventure-screen:has(.adventure-game-frame) .top-controls { z-index: 1; top: auto; bottom: var(--safe-bottom); left: auto; }
+.adventure-screen:has(.adventure-game-frame) #adventure-back { display: none; }
+.adventure-screen:has(.adventure-game-frame) #adventure-sound { scale: .8; transform-origin: bottom right; }
+.adventure-tile-grid {
+  position: absolute; top: calc(var(--safe-top) + 84px); bottom: var(--safe-bottom);
+  left: 50%; transform: translateX(-50%); width: min(92%, 540px);
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
+  align-content: center; overflow: auto; padding: 5px;
+}
+.adventure-tile {
+  display: grid; place-items: center; align-content: center; gap: 3px; min-width: 0;
+  padding: 7px; box-shadow: 0 5px 10px #58372830; color: #6a4339;
+  font-size: clamp(12px, 4vw, 17px); font-weight: 800; touch-action: manipulation;
+}
+.adventure-tile:active { transform: scale(.96); }
+.adventure-tile img { width: 100%; height: min(34vw, 150px); object-fit: contain; }
+.park-tiles { align-content: end; bottom: calc(var(--safe-bottom) + 10vh); }
+
+.adventure-stars { position: absolute; z-index: 4; top: calc(var(--safe-top) + 14px); left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px 8px; background: #fff9; border-radius: 30px; pointer-events: none; }
+.adventure-stars img { display: block; width: min(9vw, 36px); height: auto; opacity: .43; filter: grayscale(1); }
+.adventure-stars .is-earned { opacity: 1; filter: none; }
+
+.clerk-board { position: absolute; inset: 0; background-position: center; background-size: 100% 100%; background-repeat: no-repeat; }
+.clerk-order { position: absolute; z-index: 5; left: 50%; top: 16%; transform: translateX(-50%); width: max(86px, 22%); aspect-ratio: 1.25; display: grid; place-items: center; container-type: size; background: #fffaf1; border: 3px solid #fff; border-radius: 14px; box-shadow: 0 5px 10px #63462d38; }
+.clerk-order::after { content: ""; position: absolute; bottom: -9px; left: 36%; width: 14px; height: 14px; transform: rotate(45deg); background: #fffaf1; }
+.clerk-products { position: absolute; top: 35.2%; left: 14.7%; width: 70.6%; height: 29%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr)); gap: 3%; z-index: 4; }
+.clerk-actions { position: absolute; left: 9%; right: 9%; top: 36%; min-height: 27%; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.clerk-step { position: relative; width: min(95%, 180px); height: max(90px, 16vh); container-type: size; }
+.clerk-money { width: min(32%, 92px); min-height: 73px; }
+.clerk-money .payment-token { width: min(100%, 54px); }
+.clerk-customer { position: absolute; right: 7%; bottom: 7%; pointer-events: none; width: min(26vw, 16vh, 122px); aspect-ratio: 30 / 31; background: url("../assets/character/motion/shop-customers-v2.webp") left center / 300% 100% no-repeat; }
+.clerk-customer.customer-1 { background-position-x: 50%; }
+.clerk-customer.customer-2 { background-position-x: 100%; }
+.clerk-customer.is-happy { animation: happy-hop .55s ease both; }
+.clerk-girl {
+  position: absolute; left: 8%; bottom: 4%; width: min(31%, 12vh); aspect-ratio: 5 / 8; pointer-events: none;
+  background: url("../assets/character/outfits/look-long-0-v3.webp") left top / 200% 100% no-repeat;
+  filter: drop-shadow(0 4px 5px #593a343c);
+}
+.clerk-girl .shoe-art { background-image: inherit; }
+.clerk-girl.is-happy { animation: happy-hop .55s ease both; }
+.clerk-bag { width: 72px; }
+.clerk-wrong { animation: payment-wrong .35s ease; }
+.clerk-hint { outline: 4px solid #ffd362; box-shadow: 0 0 15px #ffe091; }
+
+.adventure-stage--clear { display: grid; place-items: center; background: radial-gradient(circle at 50% 20%, #fff8e3, #ffdbcd); }
+.adventure-clear-card { display: grid; justify-items: center; gap: 24px; width: min(85%,430px); }
+.adventure-seal { width: 118px; height: 118px; display: grid; place-items: center; border-radius: 50%; border: 5px solid #fff; background: #65ac8d; box-shadow: 0 5px 15px #47634a47; }
+.adventure-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; width: 100%; }
+.adventure-return { background: #fff7e9; }
+.adventure-return img { width: 90%; height: 80%; object-fit: contain; }
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .adventure-tile-grid { top: var(--safe-top); bottom: var(--safe-bottom); width: min(75%, 630px); }
+  .park-tiles { align-content: center; }
+  .clerk-tiles { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .adventure-tile img { height: min(35vh, 132px); }
+  .clerk-board { width: min(64%, 380px); margin: auto; }
+  .clerk-order { top: 19%; width: 15%; min-width: 48px; }
+  .clerk-actions { top: 38%; }
+  .adventure-stars { top: var(--safe-top); }
+  .adventure-stars img { width: 27px; }
+}

@@ -12,6 +12,7 @@
   var choiceClose = document.getElementById('choice-close');
   var choiceGrid = document.getElementById('choice-grid');
   var choiceTemplate = document.getElementById('choice-template');
+  var careShortcuts = document.getElementById('care-shortcuts');
   var roomGirl = document.querySelector('.room-girl');
   var activityScreen = document.getElementById('activity-screen');
   var activityBackButton = document.getElementById('activity-back-button');
@@ -34,20 +35,24 @@
   var shopPicker = document.getElementById('shop-picker');
   var shopScene = document.getElementById('shop-scene');
   var shopProducts = document.getElementById('shop-products');
+  var shopGirl = document.getElementById('shop-girl');
+  var shoppingBasket = document.getElementById('shopping-basket');
   var basketItems = document.getElementById('basket-items');
   var checkoutButton = document.getElementById('checkout-button');
   var checkoutPanel = document.getElementById('checkout-panel');
-  var checkoutGirl = document.getElementById('checkout-girl');
+  var checkoutBackButton = document.getElementById('checkout-back-button');
   var paymentSample = document.getElementById('payment-sample');
   var paymentOptions = document.getElementById('payment-options');
   var checkoutSuccess = document.getElementById('checkout-success');
   var checkoutExit = document.getElementById('checkout-exit');
+  var adventureSound = document.getElementById('adventure-sound');
   var audioContext = null;
   var reactionTimer = 0;
   var activityTimer = 0;
   var foodTimer = 0;
   var checkoutTimer = 0;
   var checkoutExitTimer = 0;
+  var checkoutBusy = false;
   var transitionLocked = false;
   var activityBusy = false;
   var spongeDragging = false;
@@ -58,12 +63,13 @@
   var foodDragPointerId = null;
   var foodDragData = null;
 
-  var HAIR_ASSETS = [
-    './assets/character/hair/girl-outfits-long-5-v1.png',
-    './assets/character/hair/girl-outfits-braids-5-v1.png',
-    './assets/character/hair/girl-outfits-halfup-5-v1.png'
-  ];
-  var CARE_ASSET = './assets/character/care/girl-care-poses-v1.png';
+  var HAIR_STYLES = ['long', 'braids', 'halfup'];
+  var SHOE_FILTERS = ['none', 'hue-rotate(78deg)', 'hue-rotate(-66deg)'];
+  var CARE_ASSETS = {
+    food: './assets/character/care/eating-v2.webp',
+    bath: './assets/character/care/bath-v2.webp',
+    sleep: './assets/character/care/sleep-v2.webp'
+  };
 
   // 保存機能は使わず、開いている間だけ状態を保持する。
   var state = {
@@ -105,24 +111,54 @@
     ]
   };
 
+  var choiceImages = {
+    dress: '../ui_menu_clothes_256.png',
+    hair: '../ui_menu_hair_256.png',
+    shoes: '../ui_menu_shoes_256.png',
+    food: '../ui_menu_food_256.png',
+    bath: '../ui_menu_bath_256.png',
+    sleep: '../ui_menu_sleep_256.png',
+    shopping: '../ui_shop_basket_256.png',
+    park: '../ui_location_park_256.png',
+    wobble: '../thumb_yurayura.png',
+    swing: '../park_swing_icon_v2_512.png',
+    slide: '../park_slide_icon_512.png',
+    'bakery-clerk': '../shop_icon_bakery.png',
+    'toy-clerk': '../shop_icon_toy.png',
+    'candy-clerk': '../shop_icon_candy.png',
+    'flower-clerk': '../shop_icon_flower.png'
+  };
+
   var shopDefinitions = {
     bakery: {
       background: './assets/backgrounds/shops/shop-bakery-768-v1.webp',
-      products: ['bread', 'croissant', 'cupcake', 'milk', 'donut', 'sandwich']
+      products: ['まるいパン', 'クロワッサン', 'ながいパン', 'いちごケーキ', 'ドーナツ', 'カップケーキ']
     },
     toy: {
       background: './assets/backgrounds/shops/shop-toy-768-v1.webp',
-      products: ['train', 'blocks', 'ball', 'bunny', 'car', 'drum']
+      products: ['くまのぬいぐるみ', 'サーカスのテント', 'えのぐ', 'ヨーヨー', 'パズル', 'メリーゴーランド']
     },
     candy: {
       background: './assets/backgrounds/shops/shop-candy-768-v1.webp',
-      products: ['candy', 'lollipop', 'cookie', 'chocolate', 'cupcake', 'donut']
+      products: ['ピンクのキャンディ', 'うずまきキャンディ', 'チョコレート', 'クッキー', 'いちごカップケーキ', 'さんしょくだんご']
     },
     flower: {
       background: './assets/backgrounds/shops/shop-flower-768-v1.webp',
-      products: ['tulip', 'rose', 'sunflower', 'bouquet', 'daisy', 'plant']
+      products: ['さくら', 'あかいバラ', 'ひまわり', 'チューリップ', 'はなたば', 'ハイビスカス']
     }
   };
+
+  var adventure = window.createRoomAdventure({
+    productArt: productArt,
+    shops: shopDefinitions,
+    playTone: playTone,
+    playPop: playPop,
+    isMuted: function () { return state.muted; },
+    returnToRoom: function () {
+      roomScreen.classList.add('is-active');
+      state.currentScreen = 'room';
+    }
+  });
 
   function ensureAudio() {
     if (state.muted) return null;
@@ -170,6 +206,7 @@
     transitionLocked = true;
     titleScreen.classList.remove('is-active');
     roomScreen.classList.add('is-active');
+    updateRoomAppearance();
     state.currentScreen = 'room';
     playPop();
     window.setTimeout(function () { transitionLocked = false; }, 280);
@@ -210,8 +247,7 @@
 
   function showChoicePanel(menuName) {
     var definitions = menuDefinitions[menuName];
-    if (!definitions || transitionLocked) return;
-    transitionLocked = true;
+    if (!definitions) return;
     choiceGrid.replaceChildren();
     definitions.forEach(function (definition) {
       var fragment = choiceTemplate.content.cloneNode(true);
@@ -222,29 +258,33 @@
       button.setAttribute('aria-label', definition.label);
       button.style.setProperty('--card-color', definition.color);
       button.style.setProperty('--card-shadow', definition.picture);
-      picture.style.setProperty('--picture-color', definition.picture);
+      picture.src = choiceImages[definition.id];
       label.textContent = definition.label;
       button.addEventListener('click', handleChoice);
       choiceGrid.appendChild(fragment);
     });
     choicePanel.hidden = false;
     playPop();
-    window.setTimeout(function () { transitionLocked = false; }, 220);
   }
 
   function handleChoice(event) {
     var button = event.currentTarget;
     var choice = button.dataset.choice;
-    button.animate(
-      [{ transform: 'scale(1)' }, { transform: 'scale(.92)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }],
-      { duration: 420, easing: 'ease-out' }
-    );
-    playPop();
     if (choice === 'dress' || choice === 'hair' || choice === 'shoes' || choice === 'food' || choice === 'bath' || choice === 'sleep') {
-      window.setTimeout(function () { openActivity(choice); }, 120);
+      openActivity(choice);
     } else if (choice === 'shopping') {
-      window.setTimeout(openShopping, 120);
+      openShopping();
+    } else {
+      openAdventure(choice);
     }
+  }
+
+  function openAdventure(choice) {
+    if (!adventure.open(choice)) return;
+    closeChoicePanel();
+    roomScreen.classList.remove('is-active');
+    state.currentScreen = 'adventure';
+    playPop();
   }
 
   function openShopping() {
@@ -266,7 +306,11 @@
     state.basket = [];
     shopProducts.replaceChildren();
     basketItems.replaceChildren();
+    shopScene.querySelectorAll('.shop-drag-preview').forEach(function (item) { item.remove(); });
     checkoutButton.disabled = true;
+    checkoutBusy = false;
+    checkoutBackButton.disabled = false;
+    shopScene.inert = false;
     checkoutPanel.hidden = true;
     checkoutExit.hidden = true;
     checkoutExit.classList.remove('is-walking');
@@ -286,17 +330,15 @@
     checkoutButton.disabled = true;
     shopProducts.replaceChildren();
     shopScene.style.backgroundImage = 'url("' + shop.background + '")';
-    shop.products.forEach(function (productId, index) {
+    setLook(shopGirl);
+    shop.products.forEach(function (productName, index) {
       var button = document.createElement('button');
-      var picture = document.createElement('span');
       button.type = 'button';
       button.className = 'shop-product';
-      button.dataset.product = productId;
-      button.setAttribute('aria-label', 'しょうひん' + String(index + 1));
-      picture.className = 'product-picture product-picture--' + productId;
-      picture.setAttribute('aria-hidden', 'true');
-      button.appendChild(picture);
-      button.addEventListener('click', function () { addProductToBasket(button, productId); });
+      button.setAttribute('aria-label', productName);
+      button.appendChild(productArt(shopId, index));
+      button.addEventListener('click', function () { addProductToBasket(button, index); });
+      enableProductDrag(button, index);
       shopProducts.appendChild(button);
     });
     shopPicker.hidden = true;
@@ -304,13 +346,67 @@
     playPop();
   }
 
-  function addProductToBasket(button, productId) {
+  function productArt(shopId, index) {
+    var picture = document.createElement('span');
+    picture.className = 'shop-item-art';
+    picture.style.backgroundImage = 'url("../shop_items_' + shopId + '_atlas_768.png")';
+    picture.style.backgroundPosition = (index % 3 * 50) + '% ' + (index >= 3 ? 100 : 0) + '%';
+    picture.setAttribute('aria-hidden', 'true');
+    return picture;
+  }
+
+  function enableProductDrag(button, index) {
+    var start = null;
+    var preview = null;
+    var skipClick = false;
+    button.addEventListener('pointerdown', function (event) {
+      if (!event.isPrimary || checkoutBusy) return;
+      start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      skipClick = false;
+      button.setPointerCapture(event.pointerId);
+    });
+    button.addEventListener('pointermove', function (event) {
+      if (!start || event.pointerId !== start.id) return;
+      if (!preview && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 13) {
+        preview = productArt(state.currentShop, index);
+        preview.classList.add('shop-drag-preview');
+        shopScene.appendChild(preview);
+        skipClick = true;
+      }
+      if (preview) {
+        preview.style.left = event.clientX + 'px';
+        preview.style.top = event.clientY + 'px';
+      }
+    });
+    function end(event) {
+      if (!start || event.pointerId !== start.id) return;
+      start = null;
+      if (!preview) return;
+      preview.remove();
+      preview = null;
+      if (event.type !== 'pointerup') return;
+      var basket = shoppingBasket.getBoundingClientRect();
+      if (event.clientX >= basket.left - 12 && event.clientX <= basket.right + 12 &&
+          event.clientY >= basket.top - 12 && event.clientY <= basket.bottom + 12) {
+        addProductToBasket(button, index);
+      }
+    }
+    button.addEventListener('pointerup', end);
+    button.addEventListener('pointercancel', end);
+    button.addEventListener('lostpointercapture', end);
+    // ドラッグ後に発生するクリックで、かごの外から商品が入ることを防ぐ。
+    button.addEventListener('click', function (event) {
+      if (skipClick && event.detail > 0) event.stopImmediatePropagation();
+      skipClick = false;
+    }, true);
+  }
+
+  function addProductToBasket(button, index) {
     if (button.disabled || state.basket.length >= 6) return;
     button.disabled = true;
-    state.basket.push(productId);
-    var basketItem = document.createElement('span');
-    basketItem.className = 'basket-item product-picture product-picture--' + productId;
-    basketItem.setAttribute('aria-hidden', 'true');
+    state.basket.push(index);
+    var basketItem = productArt(state.currentShop, index);
+    basketItem.classList.add('basket-item');
     basketItems.appendChild(basketItem);
     button.classList.add('is-picked');
     checkoutButton.disabled = false;
@@ -319,21 +415,17 @@
   }
 
   function handleShoppingBack() {
-    if (!checkoutExit.hidden) return;
+    if (checkoutBusy) return;
     if (!checkoutPanel.hidden) {
       checkoutPanel.hidden = true;
+      shopScene.inert = false;
       paymentOptions.hidden = false;
       checkoutSuccess.hidden = true;
+      checkoutButton.focus();
       return;
     }
     if (!shopScene.hidden) {
-      state.currentShop = null;
-      state.basket = [];
-      shopProducts.replaceChildren();
-      basketItems.replaceChildren();
-      checkoutButton.disabled = true;
-      shopScene.hidden = true;
-      shopPicker.hidden = false;
+      resetShopping();
       playTone(480, 0.11, 0);
       return;
     }
@@ -341,20 +433,21 @@
   }
 
   function openCheckout() {
-    if (!state.basket.length) return;
+    if (!state.basket.length || checkoutBusy || !checkoutPanel.hidden) return;
     var tokens = ['circle', 'star', 'heart'];
     state.paymentToken = tokens[Math.floor(Math.random() * tokens.length)];
     paymentSample.className = 'payment-token payment-token--' + state.paymentToken;
-    checkoutGirl.style.backgroundImage = 'url("' + currentHairAsset() + '")';
-    checkoutGirl.style.backgroundPosition = outfitPosition(state.selectedOutfit);
     paymentOptions.hidden = false;
     checkoutSuccess.hidden = true;
     checkoutPanel.hidden = false;
+    shopScene.inert = true;
+    checkoutBackButton.focus();
     playPop();
   }
 
   // 数字の計算ではなく、見本と同じ形を選べば会計できるようにする。
   function choosePayment(event) {
+    if (checkoutBusy || checkoutPanel.hidden) return;
     var button = event.currentTarget;
     if (button.dataset.token !== state.paymentToken) {
       button.classList.remove('is-wrong');
@@ -363,6 +456,8 @@
       playTone(330, 0.14, 0);
       return;
     }
+    checkoutBusy = true;
+    checkoutBackButton.disabled = true;
     paymentOptions.hidden = true;
     checkoutSuccess.hidden = false;
     playTone(660, 0.12, 0);
@@ -370,52 +465,39 @@
     playTone(1040, 0.22, 0.22);
     checkoutTimer = window.setTimeout(function () {
       checkoutPanel.hidden = true;
+      shopScene.classList.add('is-leaving');
       checkoutExit.hidden = false;
       checkoutExit.classList.add('is-walking');
     }, 760);
     checkoutExitTimer = window.setTimeout(function () {
-      checkoutExit.hidden = true;
-      checkoutExit.classList.remove('is-walking');
-      shopScene.hidden = true;
-      shopPicker.hidden = false;
-      state.currentShop = null;
-      state.basket = [];
-      shopProducts.replaceChildren();
-      basketItems.replaceChildren();
-      checkoutButton.disabled = true;
-      paymentOptions.hidden = false;
-      checkoutSuccess.hidden = true;
+      resetShopping();
+      shopScene.classList.remove('is-leaving');
     }, 2200);
   }
 
   function setCharacterImage(asset, kind, frame) {
     activityCharacter.className = 'activity-character ' + kind + ' ' + frame;
     activityCharacter.style.backgroundImage = 'url("' + asset + '")';
-    applyShoeClass(activityCharacter);
   }
 
-  function currentHairAsset() {
-    return HAIR_ASSETS[state.selectedHair] || HAIR_ASSETS[0];
+  function lookAsset(hair, outfit) {
+    return './assets/character/outfits/look-' + HAIR_STYLES[hair] + '-' + outfit + '-v3.webp';
   }
 
-  function outfitPosition(index) {
-    return ['0 100%', '25% 100%', '50% 100%', '75% 100%', '100% 100%'][index] || '0 100%';
-  }
-
-  function applyShoeClass(element) {
-    element.classList.remove('shoes-0', 'shoes-1', 'shoes-2');
-    element.classList.add('shoes-' + state.selectedShoes);
+  function setLook(element) {
+    var art = 'url("' + lookAsset(state.selectedHair, state.selectedOutfit) + '")';
+    element.style.backgroundImage = art;
+    element.querySelector('.shoe-art').style.backgroundImage = art;
+    element.style.setProperty('--shoe-filter', SHOE_FILTERS[state.selectedShoes]);
   }
 
   function updateRoomAppearance() {
-    roomGirl.style.backgroundImage = 'url("' + currentHairAsset() + '")';
-    roomGirl.style.backgroundSize = '500% 100%';
-    roomGirl.style.backgroundPosition = outfitPosition(state.selectedOutfit);
-    applyShoeClass(roomGirl);
+    setLook(roomGirl);
   }
 
   function showCurrentOutfitOnActivity() {
-    setCharacterImage(currentHairAsset(), 'is-outfit', 'outfit-' + state.selectedOutfit);
+    activityCharacter.className = 'activity-character is-outfit';
+    setLook(activityCharacter);
   }
 
   function setProgress(count) {
@@ -450,7 +532,7 @@
     activityOptions.className = 'activity-options is-five';
     outfits.forEach(function (outfit, index) {
       var button = makeOption(outfit.label, outfit.picture, outfit.color, outfit.shadow);
-      button.querySelector('.dress-chip').style.setProperty('--dress-color', outfit.dress);
+      setOptionPhoto(button, lookAsset(state.selectedHair, index), 'look-preview');
       button.classList.toggle('is-selected', index === state.selectedOutfit);
       button.addEventListener('click', function () {
         chooseOutfit(index, button);
@@ -480,6 +562,7 @@
     activityOptions.className = 'activity-options is-three';
     styles.forEach(function (style, index) {
       var button = makeOption(style.label, style.picture, style.color, style.shadow);
+      setOptionPhoto(button, './assets/character/outfits/portrait-' + HAIR_STYLES[index] + '-v3.webp', 'hair-preview');
       button.classList.toggle('is-selected', index === state.selectedHair);
       button.addEventListener('click', function () {
         state.selectedHair = index;
@@ -505,11 +588,12 @@
     activityOptions.className = 'activity-options is-three';
     shoes.forEach(function (shoe, index) {
       var button = makeOption(shoe.label, 'shoe-chip', shoe.color, shoe.shadow);
-      button.querySelector('.shoe-chip').style.setProperty('--chip-shoe-color', shoe.shoe);
+      setOptionPhoto(button, '../ui_menu_shoes_256.png', 'shoe-preview');
+      button.firstElementChild.style.filter = SHOE_FILTERS[index];
       button.classList.toggle('is-selected', index === state.selectedShoes);
       button.addEventListener('click', function () {
         state.selectedShoes = index;
-        applyShoeClass(activityCharacter);
+        showCurrentOutfitOnActivity();
         updateRoomAppearance();
         activityOptions.querySelectorAll('.activity-option').forEach(function (option) {
           option.classList.toggle('is-selected', option === button);
@@ -524,17 +608,25 @@
 
   function buildFoodOptions() {
     var foods = [
-      { label: 'いちご', picture: 'food-chip--strawberry', color: '#ffd9df', shadow: '#df7d8d' },
-      { label: 'にんじん', picture: 'food-chip--carrot', color: '#ffe1c2', shadow: '#df9554' },
-      { label: 'ごはん', picture: 'food-chip--rice', color: '#f8e4e8', shadow: '#cc8c99' },
-      { label: 'バナナ', picture: 'food-chip--banana', color: '#fff1b6', shadow: '#d7aa3e' }
+      { label: 'カレーライス', color: '#ffd9df', shadow: '#df7d8d' },
+      { label: 'おにぎり', color: '#ffe1c2', shadow: '#df9554' },
+      { label: 'パンケーキ', color: '#f8e4e8', shadow: '#cc8c99' },
+      { label: 'りんご', color: '#fff1b6', shadow: '#d7aa3e' }
     ];
     activityOptions.className = 'activity-options';
-    foods.forEach(function (food) {
-      var button = makeOption(food.label, food.picture, food.color, food.shadow);
+    foods.forEach(function (food, index) {
+      var button = makeOption(food.label, 'food-preview', food.color, food.shadow);
+      food.art = '../doll_food_' + (index + 1) + '.png';
+      setOptionPhoto(button, food.art, 'food-preview');
       button.addEventListener('pointerdown', function (event) { startFoodDrag(event, food, button); });
       activityOptions.appendChild(button);
     });
+  }
+
+  function setOptionPhoto(button, src, kind) {
+    var photo = button.firstElementChild;
+    photo.className = 'activity-option__picture ' + kind;
+    photo.style.backgroundImage = 'url("' + src + '")';
   }
 
   function startFoodDrag(event, food, button) {
@@ -544,7 +636,8 @@
     foodDragPointerId = event.pointerId;
     foodDragData = { sourceRect: sourceRect, food: food };
     foodDragItem = document.createElement('div');
-    foodDragItem.className = 'food-drag-item ' + food.picture;
+    foodDragItem.className = 'food-drag-item';
+    foodDragItem.style.backgroundImage = 'url("' + food.art + '")';
     foodDragItem.setAttribute('aria-hidden', 'true');
     activityScreen.appendChild(foodDragItem);
     positionFoodDrag(event.clientX, event.clientY);
@@ -570,7 +663,7 @@
   function stopFoodDrag(event) {
     if (!foodDragItem || event.pointerId !== foodDragPointerId) return;
     var targetRect = foodTarget.getBoundingClientRect();
-    var insideTarget = event.clientX >= targetRect.left - 18 && event.clientX <= targetRect.right + 18 && event.clientY >= targetRect.top - 18 && event.clientY <= targetRect.bottom + 18;
+    var insideTarget = event.type !== 'pointercancel' && event.clientX >= targetRect.left - 18 && event.clientX <= targetRect.right + 18 && event.clientY >= targetRect.top - 18 && event.clientY <= targetRect.bottom + 18;
     foodTarget.hidden = true;
     if (insideTarget) {
       acceptFoodDrag(targetRect);
@@ -598,7 +691,7 @@
       playPop();
       window.setTimeout(function () { activityCharacter.classList.remove('is-celebrating'); }, 720);
       activityBusy = false;
-      if (state.careCount >= 3) window.setTimeout(completeActivity, 450);
+      if (state.careCount >= 3) activityTimer = window.setTimeout(completeActivity, 450);
     }, 260);
   }
 
@@ -611,7 +704,7 @@
     item.style.transform = 'scale(.55)';
     item.style.opacity = '.2';
     playTone(360, 0.12, 0);
-    window.setTimeout(function () {
+    foodTimer = window.setTimeout(function () {
       item.remove();
       foodDragItem = null;
       foodDragData = null;
@@ -628,7 +721,7 @@
   function startSleep() {
     if (activityBusy) return;
     activityBusy = true;
-    setCharacterImage(CARE_ASSET, 'is-care', 'care-2');
+    setCharacterImage(CARE_ASSETS.sleep, 'is-care', 'care-2');
     activityScreen.classList.add('is-night');
     sleepStars.hidden = false;
     activityOptions.querySelector('button').disabled = true;
@@ -668,6 +761,7 @@
     state.currentScreen = 'activity';
     roomScreen.classList.remove('is-active');
     activityScreen.className = 'screen activity-screen is-active mode-' + activity;
+    document.getElementById('activity-badge').style.background = '#fff url("' + choiceImages[activity] + '") center / 78% auto no-repeat';
     activityOptions.replaceChildren();
 
     if (activity === 'dress') {
@@ -687,11 +781,11 @@
       buildShoeOptions();
     } else if (activity === 'food') {
       careProgress.hidden = false;
-      setCharacterImage(CARE_ASSET, 'is-care', 'care-0');
+      setCharacterImage(CARE_ASSETS.food, 'is-care', 'care-0');
       buildFoodOptions();
     } else if (activity === 'bath') {
       careProgress.hidden = false;
-      setCharacterImage(CARE_ASSET, 'is-care', 'care-1');
+      setCharacterImage(CARE_ASSETS.bath, 'is-care', 'care-1');
       activityOptions.className = 'activity-options';
       bathSponge.hidden = false;
     } else if (activity === 'sleep') {
@@ -820,7 +914,8 @@
 
   function toggleSound() {
     state.muted = !state.muted;
-    [soundButton, activitySoundButton, shoppingSoundButton].forEach(function (button) {
+    adventure.setMuted(state.muted);
+    [soundButton, activitySoundButton, shoppingSoundButton, adventureSound].forEach(function (button) {
       button.classList.toggle('is-muted', state.muted);
       button.setAttribute('aria-pressed', String(state.muted));
       button.setAttribute('aria-label', state.muted ? 'おとをだす' : 'おとをけす');
@@ -833,11 +928,13 @@
   soundButton.addEventListener('click', toggleSound);
   activitySoundButton.addEventListener('click', toggleSound);
   shoppingSoundButton.addEventListener('click', toggleSound);
+  adventureSound.addEventListener('click', toggleSound);
   girlButton.addEventListener('click', reactGirl);
   choiceClose.addEventListener('click', closeChoicePanel);
   activityBackButton.addEventListener('click', showRoomFromActivity);
   shoppingBackButton.addEventListener('click', handleShoppingBack);
   checkoutButton.addEventListener('click', openCheckout);
+  checkoutBackButton.addEventListener('click', handleShoppingBack);
   activityDoneButton.addEventListener('click', completeActivity);
   successRoomButton.addEventListener('click', showRoomFromActivity);
   successRetryButton.addEventListener('click', retryActivity);
@@ -851,6 +948,20 @@
 
   document.querySelectorAll('[data-menu]').forEach(function (button) {
     button.addEventListener('click', function () { showChoicePanel(button.dataset.menu); });
+  });
+
+  menuDefinitions.care.forEach(function (definition) {
+    var button = document.createElement('button');
+    var picture = document.createElement('img');
+    button.type = 'button';
+    button.dataset.choice = definition.id;
+    button.setAttribute('aria-label', definition.label);
+    picture.src = choiceImages[definition.id];
+    picture.alt = '';
+    picture.draggable = false;
+    button.appendChild(picture);
+    button.addEventListener('click', handleChoice);
+    careShortcuts.appendChild(button);
   });
 
   document.querySelectorAll('[data-shop]').forEach(function (button) {

@@ -143,7 +143,9 @@ resize();
 var girlImg = new Image();
 var girlOK = false;
 girlImg.onload = function () { girlOK = true; };
-girlImg.src = 'slide_girl.png';
+var roomEntry = new URLSearchParams(location.search);
+var fromGirlRoom = roomEntry.get('from') === 'girl-room' && parent !== window;
+girlImg.src = fromGirlRoom ? 'girl-room/assets/character/motion/classic-slide-v3.webp' : 'slide_girl.png';
 
 var parkBg = new Image();
 var parkBgOK = false;
@@ -152,7 +154,9 @@ parkBg.src = 'slide_park_bg_v2.png';
 
 // ===== 音 =====
 var ac = null, windGain = null;
+var roomMuted = fromGirlRoom && roomEntry.get('quiet') === '1';
 function ensureAudio() {
+  if (roomMuted) return;
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)();
     // すべっている間の「シャーッ」という風の音
@@ -167,6 +171,15 @@ function ensureAudio() {
     src.start();
   }
   if (ac.state === 'suspended') ac.resume();
+}
+if (fromGirlRoom) {
+  window.addEventListener('message', function (event) {
+    if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'girl-room-sound') return;
+    roomMuted = Boolean(event.data.muted);
+    if (!ac) return;
+    if (roomMuted) ac.suspend().catch(function () {});
+    else ac.resume().catch(function () {});
+  });
 }
 function setWind(on) {
   if (!windGain) return;
@@ -616,6 +629,10 @@ requestAnimationFrame(tick);
 // ===== こうえんへ戻る =====
 var fromOsewa = location.search.indexOf('from=osewa') !== -1;
 function goBackToPark() {
+  if (fromGirlRoom) {
+    window.parent.postMessage('close-slide', location.origin);
+    return;
+  }
   if (fromOsewa) {
     if (window.parent !== window) {
       window.parent.postMessage('close-slide', '*');

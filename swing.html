@@ -79,6 +79,11 @@ body {
   pointer-events: none;
   filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
 }
+.from-girl-room #swing-girl-img {
+  width: 126px;
+  top: 214px;
+  left: -47px;
+}
 
 /* Rope from pivot to girl (2 lines side by side) */
 #rope-l, #rope-r {
@@ -400,9 +405,24 @@ var swipeFb = document.getElementById('swipe-feedback');
 
 var AudioCtx = window.AudioContext || window.webkitAudioContext;
 var audioCtx;
+var roomEntry = new URLSearchParams(location.search);
+var fromGirlRoom = roomEntry.get('from') === 'girl-room' && parent !== window;
+var roomMuted = fromGirlRoom && roomEntry.get('quiet') === '1';
+if (fromGirlRoom) document.documentElement.classList.add('from-girl-room');
 function ensureAudio() {
+  if (roomMuted || !AudioCtx) return;
   if (!audioCtx) audioCtx = new AudioCtx();
   if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+if (fromGirlRoom) {
+  window.addEventListener('message', function (event) {
+    if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'girl-room-sound') return;
+    roomMuted = Boolean(event.data.muted);
+    if (!audioCtx) return;
+    if (roomMuted) audioCtx.suspend().catch(function () {});
+    else audioCtx.resume().catch(function () {});
+  });
 }
 
 var state = 'title';
@@ -426,7 +446,7 @@ var touchVelX = 0;
 var swipeCooldown = false;
 
 function playWhoosh(strength) {
-  ensureAudio();
+  if (!ensureAudio()) return;
   var t = audioCtx.currentTime;
   var bufSize = audioCtx.sampleRate * 0.12;
   var buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
@@ -446,7 +466,7 @@ function playWhoosh(strength) {
 }
 
 function playChime(freq) {
-  ensureAudio();
+  if (!ensureAudio()) return;
   var t = audioCtx.currentTime;
   var osc = audioCtx.createOscillator();
   var g = audioCtx.createGain();
@@ -459,7 +479,7 @@ function playChime(freq) {
 }
 
 function playSuccess() {
-  ensureAudio();
+  if (!ensureAudio()) return;
   var t = audioCtx.currentTime;
   [660, 880].forEach(function(f, i) {
     var osc = audioCtx.createOscillator();
@@ -475,7 +495,7 @@ function playSuccess() {
 }
 
 function playBigSuccess() {
-  ensureAudio();
+  if (!ensureAudio()) return;
   var t = audioCtx.currentTime;
   [880, 1100, 1320].forEach(function(f, i) {
     var osc = audioCtx.createOscillator();
@@ -491,7 +511,7 @@ function playBigSuccess() {
 }
 
 function playFanfare() {
-  ensureAudio();
+  if (!ensureAudio()) return;
   var t = audioCtx.currentTime;
   [523, 659, 784, 880, 1047].forEach(function(f, i) {
     var osc = audioCtx.createOscillator();
@@ -728,7 +748,7 @@ function checkLoaded() {
   loaded++;
   if (loaded >= 2) {
     loadingScreen.classList.add('hidden');
-    if (location.search.indexOf('from=osewa') !== -1) {
+    if (location.search.indexOf('from=osewa') !== -1 || fromGirlRoom) {
       ensureAudio();
       startGame();
     }
@@ -739,11 +759,17 @@ girlImg.onload = checkLoaded;
 bgImg.onerror = checkLoaded;
 girlImg.onerror = checkLoaded;
 bgImg.src = 'swing_bg.png';
-girlImg.src = 'swing_girl.png';
+var girlSource = fromGirlRoom ? 'girl-room/assets/character/motion/classic-swing-v3.webp' : 'swing_girl.png';
+girlImg.src = girlSource;
+document.getElementById('swing-girl-img').src = girlSource;
 
 var fromOsewa = location.search.indexOf('from=osewa') !== -1;
 
 function goBackToPark() {
+  if (fromGirlRoom) {
+    window.parent.postMessage('close-swing', location.origin);
+    return;
+  }
   if (fromOsewa) {
     if (window.parent !== window) {
       window.parent.postMessage('close-swing', '*');
