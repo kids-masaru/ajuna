@@ -1031,6 +1031,8 @@ button:focus-visible { outline: 5px solid #53bce8; outline-offset: 3px; }
   .title-copy { left: 70%; width: 53%; top: 22%; }
   .title-copy h1 { font-size: clamp(25px, 6vw, 48px); }
   .title-girl, .girl-touch { left: 29%; bottom: 8px; width: min(36vw, 49vh); }
+  /* 右上の音ボタンの下に「おみせやさん」が隠れないよう、ボタンの幅だけ左へ寄せる。 */
+  .place-nav { right: 88px; width: min(42vw, 480px); }
   .care-shortcuts { left: auto; right: 12px; transform: none; width: min(52vw, 400px); }
   .choice-card__picture { width: 58px; height: 58px; }
   .choice-card { aspect-ratio: auto; padding: 5px; }

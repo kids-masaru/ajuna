@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120">
+  <defs>
+    <linearGradient id="handle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc2da"/>
+      <stop offset="1" stop-color="#ef7fac"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cfeefa"/>
+    </linearGradient>
+    <linearGradient id="paste" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8fe0d2"/>
+      <stop offset="1" stop-color="#c6f3ea"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="112" cy="106" rx="92" ry="8" fill="#7a4a5a" opacity=".14"/>
+  <!-- 持ち手 -->
+  <rect x="62" y="66" width="150" height="26" rx="13" fill="#d76595"/>
+  <rect x="62" y="60" width="150" height="26" rx="13" fill="url(#handle)" stroke="#dd6f9d" stroke-width="3"/>
+  <path d="M84 68h96" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <circle cx="196" cy="73" r="5" fill="#fff" opacity=".9"/>
+  <!-- 先の台 -->
+  <rect x="8" y="58" width="70" height="30" rx="13" fill="url(#handle)" stroke="#dd6f9d" stroke-width="3"/>
+  <!-- 毛 -->
+  <g fill="url(#hair)" stroke="#9fd3e8" stroke-width="2.5">
+    <rect x="14" y="26" width="13" height="36" rx="6"/>
+    <rect x="29" y="22" width="13" height="40" rx="6"/>
+    <rect x="44" y="22" width="13" height="40" rx="6"/>
+    <rect x="59" y="26" width="13" height="36" rx="6"/>
+  </g>
+  <!-- はみがき粉 -->
+  <path d="M14 26c4-12 14-16 22-10 6-10 20-8 22 2 8-4 14 2 14 8-10-6-48-6-58 0z" fill="url(#paste)" stroke="#6fcdbd" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- きらきら -->
+  <path d="M98 14l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#ffe27a" stroke="#f1bd3c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M132 30l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="#fff3b0" stroke="#f1bd3c" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

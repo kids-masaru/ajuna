@@ -100,6 +100,10 @@
 
     function park() {
       scene('park', 'こうえん', leave);
+      // 公園にも女の子を立たせ、いま着ている服と髪型をそのまま見せる。
+      var girl = block('park-girl', stage);
+      block('shoe-art', girl);
+      game.dressGirl(girl);
       var grid = block('adventure-tile-grid park-tiles', stage);
       tile(grid, 'ぶらんこ', 'park_swing_icon_v2_512.png', function () { openClassic('swing'); });
       tile(grid, 'すべりだい', 'park_slide_icon_512.png', function () { openClassic('slide'); });
@@ -122,8 +126,7 @@
       var frame = document.createElement('iframe');
       var url = new URL('../' + entry.file, window.location.href);
       url.searchParams.set('from', 'girl-room');
-      url.searchParams.set('v', '13');
-      if (game.isMuted()) url.searchParams.set('quiet', '1');
+      url.searchParams.set('v', '14');
       frame.className = 'adventure-game-frame';
       frame.title = entry.label;
       frame.src = url.href;
@@ -158,6 +161,7 @@
       var customer = block('clerk-customer', board);
       var girl = block('clerk-girl', board);
       block('shoe-art', girl);
+      game.dressGirl(girl);
 
       function orderNext() {
         mistakes = 0;
@@ -248,12 +252,13 @@
       if (event.data === closeMessage) backAction();
     });
     return {
-      setMuted: function (muted) {
-        if (activeFrame) activeFrame.contentWindow.postMessage({ type: 'girl-room-sound', muted: muted }, window.location.origin);
-      },
       open: function (choice) {
         if (choice === 'park') {
           park();
+          return true;
+        }
+        if (choice === 'clerk') {
+          clerkPicker();
           return true;
         }
         if (Object.hasOwn(classicGames, choice)) {

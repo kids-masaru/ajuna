@@ -1,0 +1,187 @@
+/* v11：ホームボタンの統一、部屋のメニュー整理、お世話の動き、レジの場面。前の2つのCSSより後に読む。 */
+
+/* ---- ホームボタン（ほかのゲームと同じ家の絵） ---- */
+.round-button.home-photo {
+  display: block;
+  background: rgba(255,255,255,.94) url("../../ui_home_v2_256.png") center / 68% auto no-repeat;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 10px #643d5024;
+}
+.round-button.home-photo:active { transform: scale(.92); }
+.title-home { position: absolute; z-index: 6; top: var(--safe-top); left: 12px; }
+.title-copy { top: calc(var(--safe-top) + 80px); }
+
+/* ---- 部屋：ホームの横に「あそぶ」「おみせやさん」を並べる ---- */
+.place-nav {
+  top: var(--safe-top); left: 92px; right: 12px; width: auto; transform: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.place-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 68px; padding: 3px 4px; border-width: 2px; border-radius: 20px;
+  font-size: clamp(11px, 3.3vw, 15px); white-space: nowrap; box-shadow: 0 4px 10px #643d5024;
+}
+.place-picture { flex: none; width: 42px; height: 42px; margin: 0; }
+.care-shortcuts { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 6px; }
+
+/* ---- くつ：はだし ---- */
+.activity-options.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.activity-option__picture.barefoot-preview {
+  inset: 50% 4px auto 4px; aspect-ratio: 1.25; transform: translateY(-50%);
+  background-repeat: no-repeat; background-size: 492% auto; background-position: 19.6% 95.1%;
+}
+
+/* ---- ごはん：渡した食べ物をかじって食べる ---- */
+.activity-character.is-care { transform-origin: 50% 100%; }
+.bite-food {
+  position: absolute; z-index: 6; left: 55%; top: 44%; width: 21%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(70,40,30,.25));
+  transition: transform .18s ease, opacity .25s ease;
+  animation: bite-arrive .22s ease-out;
+}
+@keyframes bite-arrive { from { transform: translate(-50%, 30%) scale(.5); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+.bite-food.bite-1 {
+  -webkit-mask-image: radial-gradient(circle at 88% 22%, transparent 27%, #000 28%);
+  mask-image: radial-gradient(circle at 88% 22%, transparent 27%, #000 28%);
+  transform: translate(-50%, -50%) scale(.95) rotate(-5deg);
+}
+.bite-food.bite-2 {
+  -webkit-mask-image: radial-gradient(circle at 88% 22%, transparent 27%, #000 28%), radial-gradient(circle at 10% 34%, transparent 31%, #000 32%);
+  mask-image: radial-gradient(circle at 88% 22%, transparent 27%, #000 28%), radial-gradient(circle at 10% 34%, transparent 31%, #000 32%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  transform: translate(-50%, -50%) scale(.86) rotate(5deg);
+}
+.bite-food.bite-3 { transform: translate(-50%, -50%) scale(.1); opacity: 0; }
+.activity-character.is-eating { animation: chew .52s ease-in-out .25s 3; }
+@keyframes chew {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  40% { transform: translateX(-50%) scale(1.035, .955); }
+  72% { transform: translateX(-50%) scale(.985, 1.02); }
+}
+
+/* ---- おふろ：湯船に入った絵と、せっけん ---- */
+.activity-character.care-tub { aspect-ratio: 1; width: min(88cqw, 78cqh); }
+.bath-sponge.tool-soap, .bath-sponge.tool-brush {
+  border: 0; border-radius: 0; box-shadow: none;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 5px 5px rgba(94,67,44,.26));
+  animation: tool-hint 1.3s ease-in-out infinite;
+}
+.bath-sponge.tool-soap { width: 104px; height: 83px; background-image: url("../assets/icons/soap-v1.svg"); }
+.bath-sponge.tool-brush { width: 138px; height: 75px; left: 8%; bottom: 3%; background-image: url("../assets/icons/toothbrush-v1.svg"); }
+.bath-sponge.is-dragging { animation: none; }
+@keyframes tool-hint { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(-5deg); } }
+.wash-bubble { border-color: rgba(120,200,228,.75); background: radial-gradient(circle at 32% 30%, #fff 0 22%, rgba(255,255,255,.55) 23%); }
+.activity-stage.is-sparkling::after {
+  content: ""; position: absolute; z-index: 11; inset: 0; pointer-events: none;
+  background:
+    url("../../ui_sparkle_128.png") 18% 24% / 62px auto no-repeat,
+    url("../../ui_sparkle_128.png") 80% 30% / 46px auto no-repeat,
+    url("../../ui_sparkle_128.png") 52% 58% / 74px auto no-repeat,
+    url("../../ui_sparkle_128.png") 26% 76% / 40px auto no-repeat,
+    url("../../ui_sparkle_128.png") 76% 72% / 52px auto no-repeat;
+  animation: sparkle-pop .9s ease-out both;
+}
+@keyframes sparkle-pop { 0% { transform: scale(.6); opacity: 0; } 45% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: .9; } }
+
+/* ---- はみがき：顔を大きく映す ---- */
+.activity-character.is-face {
+  width: min(90cqw, 90cqh); height: auto; aspect-ratio: 1; bottom: 4%;
+  background-size: 320% auto; background-position: 14.8% 12.8%;
+  border-radius: 30px; box-shadow: 0 0 0 5px #fff; filter: none;
+}
+.mouth-target {
+  position: absolute; z-index: 3; left: 50%; top: 70%; width: 30%; aspect-ratio: 1.5;
+  transform: translate(-50%, -50%);
+  border: 5px dashed rgba(255,255,255,.96); border-radius: 50%;
+  background: rgba(255,226,122,.32); box-shadow: 0 0 18px rgba(248,190,80,.6);
+  animation: food-target-pulse .8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* ---- おやすみ：ふとんをかけて眠る ---- */
+.activity-character.care-futon { aspect-ratio: 768 / 644; width: min(96cqw, 112cqh); }
+.activity-character.is-tucked { animation: tuck-in .6s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes tuck-in { from { transform: translateX(-50%) translateY(-22px) scale(1.04); opacity: .4; } to { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; } }
+.activity-character { transition: filter .8s ease; }
+.activity-screen.is-night .activity-character { filter: brightness(.74) saturate(.9) drop-shadow(0 10px 8px rgba(20,24,50,.3)); }
+.activity-option__picture.blanket-preview { background: center / contain no-repeat; }
+.sleep-zzz { position: absolute; z-index: 8; right: 14%; top: 26%; width: 90px; height: 110px; pointer-events: none; }
+.sleep-zzz span { position: absolute; color: #fff; font-weight: 900; font-family: system-ui, sans-serif; text-shadow: 0 2px 6px rgba(30,40,90,.5); opacity: 0; animation: zzz-float 2.4s ease-in-out infinite; }
+.sleep-zzz span:nth-child(1) { left: 0; bottom: 0; font-size: 26px; }
+.sleep-zzz span:nth-child(2) { left: 26px; bottom: 30px; font-size: 36px; animation-delay: .5s; }
+.sleep-zzz span:nth-child(3) { left: 58px; bottom: 66px; font-size: 48px; animation-delay: 1s; }
+@keyframes zzz-float { 0% { transform: translateY(8px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(-16px); opacity: 0; } }
+
+/* ---- 終わりのことば（閉じたら部屋へ戻る） ---- */
+.finish-banner { position: absolute; z-index: 60; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(255,244,236,.58); backdrop-filter: blur(3px); }
+.finish-banner__card {
+  width: min(88vw, 430px); padding: 30px 20px 28px; text-align: center;
+  border: 6px solid #fff; border-radius: 36px;
+  background: linear-gradient(#fffaf0, #ffe5ee);
+  box-shadow: 0 15px 40px rgba(89,57,65,.25);
+  animation: success-in .48s cubic-bezier(.2,.9,.2,1.25);
+}
+.finish-banner__sparkle { display: block; width: 104px; height: 104px; margin: 0 auto 12px; background: url("../../ui_mood_heart_128.png") center / contain no-repeat; animation: heart-beat .5s ease-in-out infinite alternate; }
+@keyframes heart-beat { from { transform: scale(.9); } to { transform: scale(1.1); } }
+.finish-banner p { margin: 0; color: #c9567f; font-size: clamp(20px, 6.6vw, 36px); font-weight: 900; letter-spacing: .04em; line-height: 1.3; white-space: nowrap; }
+
+/* ---- 公園：女の子を立たせる ---- */
+.park-girl {
+  position: absolute; left: 0; right: 0; top: 30%; margin: 0 auto;
+  width: min(38vw, 21vh, 190px); aspect-ratio: 5 / 8;
+  background: left top / 200% 100% no-repeat;
+  filter: drop-shadow(0 6px 6px rgba(60,80,40,.3));
+  animation: room-idle 3.2s ease-in-out infinite; transform-origin: 50% 92%;
+  pointer-events: none;
+}
+
+/* ---- お買い物：棚 → レジ → 袋を受け取って帰る ---- */
+.checkout-exit.has-basket .checkout-exit__bag { background: url("../../ui_shop_basket_256.png") center / contain no-repeat; aspect-ratio: 1; }
+.register-scene { position: absolute; z-index: 15; inset: 0; background: #f5d4aa; animation: register-in .35s ease-out; }
+@keyframes register-in { from { opacity: 0; transform: translateX(6%); } to { opacity: 1; transform: none; } }
+.register-picture-area {
+  position: absolute; inset: 0 0 24% 0; overflow: hidden;
+  background: #f8ddad url("../assets/backgrounds/register-v1.webp") 63% center / cover no-repeat;
+}
+.register-girl { position: absolute; left: 4%; bottom: 0; width: min(46%, 230px); height: 52%; object-fit: contain; object-position: bottom; }
+.register-items { position: absolute; z-index: 3; left: 40%; right: 3%; bottom: 3%; display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: 2px; }
+.register-item { width: clamp(38px, 12.5vw, 60px); animation: item-pop .3s cubic-bezier(.2,.9,.3,1.4); transition: transform .6s ease-in, opacity .6s ease-in; }
+@keyframes item-pop { from { transform: translateY(-18px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.register-items.is-packing .register-item { transform: translateY(-34px) scale(.2); opacity: 0; }
+.register-bubble {
+  position: absolute; z-index: 4; right: 7%; bottom: 34%; width: 92px; height: 84px;
+  display: grid; place-items: center;
+  border: 3px solid #fff; border-radius: 18px; background: #fff6e2; box-shadow: 0 4px 12px #70483044;
+  animation: item-pop .3s cubic-bezier(.2,.9,.3,1.4);
+}
+.register-bubble::after { content: ""; position: absolute; top: -9px; left: 42%; width: 16px; height: 16px; transform: rotate(45deg); background: #fff6e2; border-left: 3px solid #fff; border-top: 3px solid #fff; }
+.register-bubble .payment-token { margin: 0; }
+.register-bag {
+  position: absolute; z-index: 5; right: 20%; bottom: 4%; width: min(30%, 130px); aspect-ratio: 1;
+  background: url("../assets/icons/shop-props-v2.webp") 50% center / 300% 100% no-repeat;
+  animation: checkout-pop .5s cubic-bezier(.2,.9,.2,1.25);
+  transition: transform .85s ease-in-out;
+}
+.register-bag.is-handed { transform: translate(-135%, -6%) scale(.82); }
+.register-heart { position: absolute; z-index: 6; left: 20%; top: 30%; width: 70px; height: 70px; background: url("../../ui_mood_heart_128.png") center / contain no-repeat; animation: pop-mark .7s ease both; }
+.register-scene .payment-options { background-color: transparent; bottom: max(2%, var(--safe-bottom)); }
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .title-copy { top: 22%; }
+  .place-nav { left: auto; right: 12px; width: min(46vw, 430px); }
+  .place-card { min-height: 60px; }
+  .activity-options.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .care-shortcuts { width: min(58vw, 460px); }
+  .park-girl { left: 5%; right: auto; top: auto; bottom: 5%; margin: 0; width: min(20vw, 46vh); }
+  .park-tiles { left: auto; right: 3%; transform: none; width: min(64%, 560px); }
+  .register-picture-area { inset: 0 33% 0 0; background-position: 62% center; }
+  .register-girl { height: 62%; }
+  .register-scene .payment-options { top: 16%; bottom: auto; }
+  .activity-character.is-face { width: min(80cqw, 96cqh); bottom: 1%; }
+  .finish-banner__card { width: min(60vw, 430px); padding: 18px; }
+  .finish-banner__sparkle { width: 74px; height: 74px; }
+}

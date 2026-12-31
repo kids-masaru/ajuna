@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb9d3"/>
+      <stop offset="1" stop-color="#f58bb4"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7f1"/>
+      <stop offset="1" stop-color="#ffe3ea"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="136" rx="82" ry="9" fill="#7a4a5a" opacity=".15"/>
+  <!-- たたんだふとん -->
+  <rect x="18" y="52" width="164" height="80" rx="24" fill="#e0709d"/>
+  <rect x="18" y="44" width="164" height="80" rx="24" fill="url(#top)" stroke="#e57aa5" stroke-width="3"/>
+  <!-- 折り返しの白いふち -->
+  <path d="M18 70c0-17 9-28 26-28h112c17 0 26 11 26 28 -9 8-17 8-26 0 -9 8-18 8-27 0 -9 8-19 8-28 0 -9 8-19 8-28 0 -9 8-18 8-27 0 -9 8-17 8-28 0z" fill="url(#fold)" stroke="#f3b4c9" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#fff" opacity=".9">
+    <path d="M62 108c-8-5-12-10-12-15 0-4 3-7 7-7 2 0 4 1 5 3 1-2 3-3 5-3 4 0 7 3 7 7 0 5-4 10-12 15z"/>
+    <path d="M140 110c-8-5-12-10-12-15 0-4 3-7 7-7 2 0 4 1 5 3 1-2 3-3 5-3 4 0 7 3 7 7 0 5-4 10-12 15z"/>
+  </g>
+  <!-- りぼん -->
+  <path d="M100 96c-8-10-20-12-22-6s6 12 22 10c16 2 24-4 22-10s-14-4-22 6z" fill="#fff" stroke="#f3b4c9" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="97" r="5" fill="#ffd9e6" stroke="#f3b4c9" stroke-width="2"/>
+</svg>

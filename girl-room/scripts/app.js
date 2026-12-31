@@ -5,7 +5,6 @@
   var roomScreen = document.getElementById('room-screen');
   var startButton = document.getElementById('start-button');
   var homeButton = document.getElementById('room-home-button');
-  var soundButton = document.getElementById('sound-button');
   var girlButton = document.getElementById('girl-button');
   var reactionMark = document.getElementById('reaction-mark');
   var choicePanel = document.getElementById('choice-panel');
@@ -14,24 +13,23 @@
   var choiceTemplate = document.getElementById('choice-template');
   var careShortcuts = document.getElementById('care-shortcuts');
   var roomGirl = document.querySelector('.room-girl');
+  var titleGirl = document.querySelector('.title-girl');
   var activityScreen = document.getElementById('activity-screen');
   var activityBackButton = document.getElementById('activity-back-button');
-  var activitySoundButton = document.getElementById('activity-sound-button');
   var activityCharacter = document.getElementById('activity-character');
   var activityOptions = document.getElementById('activity-options');
   var activityDoneButton = document.getElementById('activity-done-button');
   var careProgress = document.getElementById('care-progress');
   var foodTarget = document.getElementById('food-target');
-  var foodFly = document.getElementById('food-fly');
+  var mouthTarget = document.getElementById('mouth-target');
   var bathSponge = document.getElementById('bath-sponge');
   var activityStage = document.getElementById('activity-stage');
   var sleepStars = document.getElementById('sleep-stars');
-  var successPanel = document.getElementById('success-panel');
-  var successRoomButton = document.getElementById('success-room-button');
-  var successRetryButton = document.getElementById('success-retry-button');
+  var sleepZzz = document.getElementById('sleep-zzz');
+  var finishBanner = document.getElementById('finish-banner');
+  var finishText = document.getElementById('finish-text');
   var shoppingScreen = document.getElementById('shopping-screen');
   var shoppingBackButton = document.getElementById('shopping-back-button');
-  var shoppingSoundButton = document.getElementById('shopping-sound-button');
   var shopPicker = document.getElementById('shop-picker');
   var shopScene = document.getElementById('shop-scene');
   var shopProducts = document.getElementById('shop-products');
@@ -40,18 +38,17 @@
   var basketItems = document.getElementById('basket-items');
   var checkoutButton = document.getElementById('checkout-button');
   var checkoutPanel = document.getElementById('checkout-panel');
-  var checkoutBackButton = document.getElementById('checkout-back-button');
+  var registerItems = document.getElementById('register-items');
+  var registerBubble = document.getElementById('register-bubble');
+  var registerBag = document.getElementById('register-bag');
+  var registerHeart = document.getElementById('register-heart');
   var paymentSample = document.getElementById('payment-sample');
   var paymentOptions = document.getElementById('payment-options');
-  var checkoutSuccess = document.getElementById('checkout-success');
   var checkoutExit = document.getElementById('checkout-exit');
-  var adventureSound = document.getElementById('adventure-sound');
   var audioContext = null;
   var reactionTimer = 0;
-  var activityTimer = 0;
-  var foodTimer = 0;
-  var checkoutTimer = 0;
-  var checkoutExitTimer = 0;
+  var activityTimers = [];
+  var shopTimers = [];
   var checkoutBusy = false;
   var transitionLocked = false;
   var activityBusy = false;
@@ -64,16 +61,20 @@
   var foodDragData = null;
 
   var HAIR_STYLES = ['long', 'braids', 'halfup'];
-  var SHOE_FILTERS = ['none', 'hue-rotate(78deg)', 'hue-rotate(-66deg)'];
+  // 0〜2は色ちがいの靴、3は「はだし」。
+  var SHOE_FILTERS = ['none', 'hue-rotate(78deg)', 'hue-rotate(-66deg)', 'none'];
+  var BAREFOOT = 3;
   var CARE_ASSETS = {
     food: './assets/character/care/eating-v2.webp',
-    bath: './assets/character/care/bath-v2.webp',
-    sleep: './assets/character/care/sleep-v2.webp'
+    bath: './assets/character/care/bath-tub-v1.webp',
+    sleep: './assets/character/care/sleep-v2.webp',
+    futon: './assets/character/care/sleep-futon-v1.webp'
   };
+  var TOOTHBRUSH_ART = './assets/icons/toothbrush-v1.svg';
+  var BLANKET_ART = './assets/icons/blanket-v1.svg';
 
   // 保存機能は使わず、開いている間だけ状態を保持する。
   var state = {
-    muted: false,
     currentScreen: 'title',
     selectedOutfit: 0,
     selectedHair: 0,
@@ -87,27 +88,21 @@
 
   var menuDefinitions = {
     care: [
-      { id: 'dress', label: 'おきがえ', color: '#ffd5e3', picture: '#ef8fb2' },
-      { id: 'hair', label: 'かみがた', color: '#f4dccb', picture: '#98604b' },
-      { id: 'shoes', label: 'くつ', color: '#e6ddff', picture: '#9d83db' },
-      { id: 'food', label: 'ごはん', color: '#fff0bd', picture: '#eda45f' },
-      { id: 'bath', label: 'おふろ', color: '#d6f4ff', picture: '#69c5e6' },
-      { id: 'sleep', label: 'おやすみ', color: '#dedfff', picture: '#858bd1' }
-    ],
-    outing: [
-      { id: 'shopping', label: 'おかいもの', color: '#fff0c6', picture: '#e8aa58' },
-      { id: 'park', label: 'こうえん', color: '#dff5cf', picture: '#79bd72' }
+      { id: 'dress', label: 'おきがえ' },
+      { id: 'hair', label: 'かみがた' },
+      { id: 'shoes', label: 'くつ' },
+      { id: 'food', label: 'ごはん' },
+      { id: 'bath', label: 'おふろ' },
+      { id: 'teeth', label: 'はみがき' },
+      { id: 'sleep', label: 'おやすみ' }
     ],
     play: [
-      { id: 'wobble', label: 'ゆらゆら', color: '#ffe0d6', picture: '#eb8d78' },
-      { id: 'swing', label: 'ぶらんこ', color: '#daf3ea', picture: '#58b596' },
-      { id: 'slide', label: 'すべりだい', color: '#dceaff', picture: '#6e9fdf' }
+      { id: 'park', label: 'こうえん', color: '#dff5cf', picture: '#79bd72' },
+      { id: 'wobble', label: 'ゆらゆら', color: '#ffe0d6', picture: '#eb8d78' }
     ],
     shopkeeper: [
-      { id: 'bakery-clerk', label: 'パンやさん', color: '#ffe7c8', picture: '#d99555' },
-      { id: 'toy-clerk', label: 'おもちゃやさん', color: '#e2ecff', picture: '#7598de' },
-      { id: 'candy-clerk', label: 'おかしやさん', color: '#ffe0ec', picture: '#e477a0' },
-      { id: 'flower-clerk', label: 'おはなやさん', color: '#e2f5d6', picture: '#7fbd72' }
+      { id: 'shopping', label: 'おかいもの', color: '#fff0c6', picture: '#e8aa58' },
+      { id: 'clerk', label: 'てんいんさん', color: '#ffe7c8', picture: '#d99555' }
     ]
   };
 
@@ -117,16 +112,12 @@
     shoes: '../ui_menu_shoes_256.png',
     food: '../ui_menu_food_256.png',
     bath: '../ui_menu_bath_256.png',
+    teeth: TOOTHBRUSH_ART,
     sleep: '../ui_menu_sleep_256.png',
     shopping: '../ui_shop_basket_256.png',
     park: '../ui_location_park_256.png',
     wobble: '../thumb_yurayura.png',
-    swing: '../park_swing_icon_v2_512.png',
-    slide: '../park_slide_icon_512.png',
-    'bakery-clerk': '../shop_icon_bakery.png',
-    'toy-clerk': '../shop_icon_toy.png',
-    'candy-clerk': '../shop_icon_candy.png',
-    'flower-clerk': '../shop_icon_flower.png'
+    clerk: '../ui_location_shop_256.png'
   };
 
   var shopDefinitions = {
@@ -153,15 +144,38 @@
     shops: shopDefinitions,
     playTone: playTone,
     playPop: playPop,
-    isMuted: function () { return state.muted; },
+    dressGirl: setLook,
     returnToRoom: function () {
       roomScreen.classList.add('is-active');
       state.currentScreen = 'room';
     }
   });
 
+  function later(list, callback, delay) {
+    list.push(window.setTimeout(callback, delay));
+  }
+
+  function clearTimers(list) {
+    list.forEach(function (timer) { window.clearTimeout(timer); });
+    list.length = 0;
+  }
+
+  // 文字が読めなくても伝わるよう、短いことばを声でも伝える。使えない端末では絵と音だけで進む。
+  function say(text) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var voice = new SpeechSynthesisUtterance(text);
+      voice.lang = 'ja-JP';
+      voice.rate = 0.95;
+      voice.pitch = 1.25;
+      window.speechSynthesis.speak(voice);
+    } catch (error) {
+      console.warn('声を出せませんでしたが、ゲームは続けられます。', error);
+    }
+  }
+
   function ensureAudio() {
-    if (state.muted) return null;
     try {
       if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
       if (audioContext.state === 'suspended') {
@@ -268,9 +282,8 @@
   }
 
   function handleChoice(event) {
-    var button = event.currentTarget;
-    var choice = button.dataset.choice;
-    if (choice === 'dress' || choice === 'hair' || choice === 'shoes' || choice === 'food' || choice === 'bath' || choice === 'sleep') {
+    var choice = event.currentTarget.dataset.choice;
+    if (menuDefinitions.care.some(function (item) { return item.id === choice; })) {
       openActivity(choice);
     } else if (choice === 'shopping') {
       openShopping();
@@ -300,8 +313,7 @@
 
   // お店を開くまで大きな背景を指定せず、最初の起動を軽く保つ。
   function resetShopping() {
-    window.clearTimeout(checkoutTimer);
-    window.clearTimeout(checkoutExitTimer);
+    clearTimers(shopTimers);
     state.currentShop = null;
     state.basket = [];
     shopProducts.replaceChildren();
@@ -309,15 +321,24 @@
     shopScene.querySelectorAll('.shop-drag-preview').forEach(function (item) { item.remove(); });
     checkoutButton.disabled = true;
     checkoutBusy = false;
-    checkoutBackButton.disabled = false;
     shopScene.inert = false;
-    checkoutPanel.hidden = true;
+    shopScene.classList.remove('is-leaving');
+    hideRegister();
     checkoutExit.hidden = true;
-    checkoutExit.classList.remove('is-walking');
-    checkoutSuccess.hidden = true;
-    paymentOptions.hidden = false;
+    checkoutExit.className = 'checkout-exit';
     shopPicker.hidden = false;
     shopScene.hidden = true;
+  }
+
+  function hideRegister() {
+    checkoutPanel.hidden = true;
+    registerItems.replaceChildren();
+    registerItems.classList.remove('is-packing');
+    registerBubble.hidden = true;
+    registerBag.hidden = true;
+    registerBag.className = 'register-bag';
+    registerHeart.hidden = true;
+    paymentOptions.hidden = true;
   }
 
   // 横スワイプを使わず、6個の商品を固定棚へ毎回同じ位置で並べる。
@@ -417,11 +438,10 @@
   function handleShoppingBack() {
     if (checkoutBusy) return;
     if (!checkoutPanel.hidden) {
-      checkoutPanel.hidden = true;
+      // レジから棚へ戻る。かごの中身はそのまま。
+      hideRegister();
       shopScene.inert = false;
-      paymentOptions.hidden = false;
-      checkoutSuccess.hidden = true;
-      checkoutButton.focus();
+      playTone(480, 0.11, 0);
       return;
     }
     if (!shopScene.hidden) {
@@ -432,20 +452,45 @@
     showRoomFromShopping();
   }
 
+  // レジボタンを押すと、女の子がかごを持って歩き、レジの場面へ切り替わる。
   function openCheckout() {
     if (!state.basket.length || checkoutBusy || !checkoutPanel.hidden) return;
-    var tokens = ['circle', 'star', 'heart'];
-    state.paymentToken = tokens[Math.floor(Math.random() * tokens.length)];
-    paymentSample.className = 'payment-token payment-token--' + state.paymentToken;
-    paymentOptions.hidden = false;
-    checkoutSuccess.hidden = true;
-    checkoutPanel.hidden = false;
+    checkoutBusy = true;
     shopScene.inert = true;
-    checkoutBackButton.focus();
+    shopScene.classList.add('is-leaving');
+    checkoutExit.hidden = false;
+    checkoutExit.className = 'checkout-exit has-basket is-walking';
     playPop();
+    later(shopTimers, showRegister, 1250);
   }
 
-  // 数字の計算ではなく、見本と同じ形を選べば会計できるようにする。
+  function showRegister() {
+    var tokens = ['circle', 'star', 'heart'];
+    checkoutExit.hidden = true;
+    checkoutExit.className = 'checkout-exit';
+    shopScene.classList.remove('is-leaving');
+    hideRegister();
+    checkoutPanel.hidden = false;
+    state.paymentToken = tokens[Math.floor(Math.random() * tokens.length)];
+    paymentSample.className = 'payment-token payment-token--' + state.paymentToken;
+    // かごの商品を1つずつカウンターへ置き、「ピッ」と読み取る。
+    state.basket.forEach(function (index, order) {
+      later(shopTimers, function () {
+        var item = productArt(state.currentShop, index);
+        item.classList.add('register-item');
+        registerItems.appendChild(item);
+        playTone(1180, 0.07, 0);
+      }, 450 + order * 380);
+    });
+    later(shopTimers, function () {
+      registerBubble.hidden = false;
+      paymentOptions.hidden = false;
+      checkoutBusy = false;
+      playPop();
+    }, 650 + state.basket.length * 380);
+  }
+
+  // 数字の計算ではなく、店員さんが見せたお金と同じ絵を選べば会計できる。
   function choosePayment(event) {
     if (checkoutBusy || checkoutPanel.hidden) return;
     var button = event.currentTarget;
@@ -457,22 +502,27 @@
       return;
     }
     checkoutBusy = true;
-    checkoutBackButton.disabled = true;
     paymentOptions.hidden = true;
-    checkoutSuccess.hidden = false;
+    registerBubble.hidden = true;
+    registerBag.hidden = false;
+    registerItems.classList.add('is-packing');
     playTone(660, 0.12, 0);
     playTone(850, 0.16, 0.1);
-    playTone(1040, 0.22, 0.22);
-    checkoutTimer = window.setTimeout(function () {
-      checkoutPanel.hidden = true;
+    later(shopTimers, function () {
+      registerItems.replaceChildren();
+      registerItems.classList.remove('is-packing');
+      registerBag.classList.add('is-handed');
+      registerHeart.hidden = false;
+      playTone(1040, 0.22, 0);
+      say('ありがとうございました');
+    }, 750);
+    later(shopTimers, function () {
+      hideRegister();
       shopScene.classList.add('is-leaving');
       checkoutExit.hidden = false;
-      checkoutExit.classList.add('is-walking');
-    }, 760);
-    checkoutExitTimer = window.setTimeout(function () {
-      resetShopping();
-      shopScene.classList.remove('is-leaving');
-    }, 2200);
+      checkoutExit.className = 'checkout-exit is-walking';
+    }, 2300);
+    later(shopTimers, showRoomFromShopping, 3750);
   }
 
   function setCharacterImage(asset, kind, frame) {
@@ -480,19 +530,23 @@
     activityCharacter.style.backgroundImage = 'url("' + asset + '")';
   }
 
-  function lookAsset(hair, outfit) {
-    return './assets/character/outfits/look-' + HAIR_STYLES[hair] + '-' + outfit + '-v3.webp';
+  function lookAsset(hair, outfit, barefoot) {
+    return './assets/character/outfits/look-' + HAIR_STYLES[hair] + '-' + outfit + (barefoot ? '-bare-v1.webp' : '-v3.webp');
   }
 
+  // はだしのときは、靴の重ね絵を使わず、足を描いた別の絵に切り替える。
   function setLook(element) {
-    var art = 'url("' + lookAsset(state.selectedHair, state.selectedOutfit) + '")';
+    var barefoot = state.selectedShoes === BAREFOOT;
+    var art = 'url("' + lookAsset(state.selectedHair, state.selectedOutfit, barefoot) + '")';
+    var shoes = element.querySelector('.shoe-art');
     element.style.backgroundImage = art;
-    element.querySelector('.shoe-art').style.backgroundImage = art;
+    shoes.style.backgroundImage = barefoot ? 'none' : art;
     element.style.setProperty('--shoe-filter', SHOE_FILTERS[state.selectedShoes]);
   }
 
   function updateRoomAppearance() {
     setLook(roomGirl);
+    setLook(titleGirl);
   }
 
   function showCurrentOutfitOnActivity() {
@@ -583,13 +637,18 @@
     var shoes = [
       { label: 'ピンクのくつ', color: '#ffd3e1', shadow: '#d97b9d', shoe: '#f08bac' },
       { label: 'きいろのくつ', color: '#fff0ae', shadow: '#d7a941', shoe: '#f2c547' },
-      { label: 'むらさきのくつ', color: '#e5dcff', shadow: '#8e78c4', shoe: '#a48bd8' }
+      { label: 'むらさきのくつ', color: '#e5dcff', shadow: '#8e78c4', shoe: '#a48bd8' },
+      { label: 'はだし', color: '#ffe9dc', shadow: '#d9a184' }
     ];
-    activityOptions.className = 'activity-options is-three';
+    activityOptions.className = 'activity-options is-four';
     shoes.forEach(function (shoe, index) {
       var button = makeOption(shoe.label, 'shoe-chip', shoe.color, shoe.shadow);
-      setOptionPhoto(button, '../ui_menu_shoes_256.png', 'shoe-preview');
-      button.firstElementChild.style.filter = SHOE_FILTERS[index];
+      if (index === BAREFOOT) {
+        setOptionPhoto(button, lookAsset(state.selectedHair, state.selectedOutfit, true), 'barefoot-preview');
+      } else {
+        setOptionPhoto(button, '../ui_menu_shoes_256.png', 'shoe-preview');
+        button.firstElementChild.style.filter = SHOE_FILTERS[index];
+      }
       button.classList.toggle('is-selected', index === state.selectedShoes);
       button.addEventListener('click', function () {
         state.selectedShoes = index;
@@ -675,24 +734,47 @@
 
   function acceptFoodDrag(targetRect) {
     var item = foodDragItem;
+    var food = foodDragData.food;
     activityBusy = true;
     item.style.transition = 'left .24s ease-in, top .24s ease-in, transform .24s ease-in, opacity .24s ease-in';
     item.style.left = (targetRect.left + targetRect.width / 2 - 42) + 'px';
     item.style.top = (targetRect.top + targetRect.height / 2 - 42) + 'px';
-    item.style.transform = 'scale(.3)';
+    item.style.transform = 'scale(.6)';
     item.style.opacity = '0';
     playTone(720, 0.1, 0);
-    foodTimer = window.setTimeout(function () {
+    later(activityTimers, function () {
       item.remove();
       foodDragItem = null;
       foodDragData = null;
-      setProgress(state.careCount + 1);
-      activityCharacter.classList.add('is-celebrating');
-      playPop();
-      window.setTimeout(function () { activityCharacter.classList.remove('is-celebrating'); }, 720);
-      activityBusy = false;
-      if (state.careCount >= 3) activityTimer = window.setTimeout(completeActivity, 450);
+      eatFood(food);
     }, 260);
+  }
+
+  // 渡した食べ物そのものを口元に出し、3口でかじって食べる。
+  function eatFood(food) {
+    var bite = document.createElement('div');
+    bite.className = 'bite-food';
+    bite.style.backgroundImage = 'url("' + food.art + '")';
+    activityCharacter.appendChild(bite);
+    activityCharacter.classList.add('is-eating');
+    [1, 2, 3].forEach(function (step) {
+      later(activityTimers, function () {
+        bite.classList.add('bite-' + step);
+        playTone(430 + step * 60, 0.07, 0);
+        playTone(560 + step * 60, 0.07, 0.12);
+      }, 250 + (step - 1) * 520);
+    });
+    later(activityTimers, function () {
+      bite.remove();
+      activityCharacter.classList.remove('is-eating');
+      setProgress(state.careCount + 1);
+      playPop();
+      activityBusy = false;
+      if (state.careCount >= 3) {
+        activityBusy = true;
+        later(activityTimers, function () { finishActivity('ごちそうさまでした'); }, 350);
+      }
+    }, 1900);
   }
 
   function returnFoodDrag() {
@@ -704,7 +786,7 @@
     item.style.transform = 'scale(.55)';
     item.style.opacity = '.2';
     playTone(360, 0.12, 0);
-    foodTimer = window.setTimeout(function () {
+    later(activityTimers, function () {
       item.remove();
       foodDragItem = null;
       foodDragData = null;
@@ -713,45 +795,43 @@
 
   function buildSleepOption() {
     activityOptions.className = 'activity-options is-one';
-    var button = makeOption('でんきをけす', 'sleep-switch', '#7d89d0', '#5361a6');
+    var button = makeOption('ふとんをかける', 'blanket-preview', '#ffe1ec', '#e49ab6');
+    setOptionPhoto(button, BLANKET_ART, 'blanket-preview');
     button.addEventListener('click', startSleep);
     activityOptions.appendChild(button);
   }
 
+  // ふとんをかけると、部屋が暗くなって眠り、朝になったら部屋へ戻る。
   function startSleep() {
     if (activityBusy) return;
     activityBusy = true;
-    setCharacterImage(CARE_ASSETS.sleep, 'is-care', 'care-2');
-    activityScreen.classList.add('is-night');
-    sleepStars.hidden = false;
-    activityOptions.querySelector('button').disabled = true;
-    playTone(520, 0.28, 0);
-    playTone(390, 0.36, 0.18);
-    activityTimer = window.setTimeout(showWakeOption, 1400);
-  }
-
-  function showWakeOption() {
     activityOptions.replaceChildren();
-    var button = makeOption('あさにする', 'sun-switch', '#ffe6a2', '#d7a947');
-    button.addEventListener('click', wakeGirl);
-    activityOptions.appendChild(button);
-    activityBusy = false;
-    playTone(610, 0.16, 0);
+    setCharacterImage(CARE_ASSETS.futon, 'is-care', 'care-futon');
+    activityCharacter.classList.add('is-tucked');
+    playPop();
+    later(activityTimers, function () {
+      activityScreen.classList.add('is-night');
+      sleepStars.hidden = false;
+      sleepZzz.hidden = false;
+      say('おやすみなさい');
+      playTone(520, 0.4, 0);
+      playTone(440, 0.4, 0.45);
+      playTone(390, 0.6, 0.9);
+    }, 800);
+    later(activityTimers, function () {
+      activityScreen.classList.remove('is-night');
+      sleepStars.hidden = true;
+      sleepZzz.hidden = true;
+      playTone(660, 0.12, 0);
+      playTone(880, 0.18, 0.11);
+      finishActivity('おはよう');
+    }, 4600);
   }
 
-  function wakeGirl() {
-    if (activityBusy) return;
-    activityBusy = true;
-    activityScreen.classList.remove('is-night');
-    sleepStars.hidden = true;
+  function showLookOnActivity() {
     showCurrentOutfitOnActivity();
-    activityCharacter.classList.add('is-celebrating');
-    playTone(660, 0.12, 0);
-    playTone(880, 0.18, 0.11);
-    activityTimer = window.setTimeout(function () {
-      activityCharacter.classList.remove('is-celebrating');
-      completeActivity();
-    }, 800);
+    activityDoneButton.hidden = false;
+    careProgress.hidden = true;
   }
 
   function openActivity(activity) {
@@ -763,21 +843,17 @@
     activityScreen.className = 'screen activity-screen is-active mode-' + activity;
     document.getElementById('activity-badge').style.background = '#fff url("' + choiceImages[activity] + '") center / 78% auto no-repeat';
     activityOptions.replaceChildren();
+    activityOptions.className = 'activity-options';
+    careProgress.hidden = true;
 
     if (activity === 'dress') {
-      careProgress.hidden = true;
-      activityDoneButton.hidden = false;
-      showCurrentOutfitOnActivity();
+      showLookOnActivity();
       buildDressOptions();
     } else if (activity === 'hair') {
-      careProgress.hidden = true;
-      activityDoneButton.hidden = false;
-      showCurrentOutfitOnActivity();
+      showLookOnActivity();
       buildHairOptions();
     } else if (activity === 'shoes') {
-      careProgress.hidden = true;
-      activityDoneButton.hidden = false;
-      showCurrentOutfitOnActivity();
+      showLookOnActivity();
       buildShoeOptions();
     } else if (activity === 'food') {
       careProgress.hidden = false;
@@ -785,29 +861,48 @@
       buildFoodOptions();
     } else if (activity === 'bath') {
       careProgress.hidden = false;
-      setCharacterImage(CARE_ASSETS.bath, 'is-care', 'care-1');
-      activityOptions.className = 'activity-options';
+      setCharacterImage(CARE_ASSETS.bath, 'is-care', 'care-tub');
+      bathSponge.className = 'bath-sponge tool-soap';
+      bathSponge.setAttribute('aria-label', 'せっけんであらう');
+      bathSponge.hidden = false;
+    } else if (activity === 'teeth') {
+      careProgress.hidden = false;
+      // 立ち絵の顔を大きく映し、口元を歯ブラシでみがく。
+      activityCharacter.className = 'activity-character is-face';
+      activityCharacter.style.backgroundImage = 'url("' + lookAsset(state.selectedHair, state.selectedOutfit, false) + '")';
+      mouthTarget.hidden = false;
+      bathSponge.className = 'bath-sponge tool-brush';
+      bathSponge.setAttribute('aria-label', 'はぶらしでみがく');
       bathSponge.hidden = false;
     } else if (activity === 'sleep') {
-      careProgress.hidden = true;
-      showCurrentOutfitOnActivity();
+      setCharacterImage(CARE_ASSETS.sleep, 'is-care', 'care-2');
       buildSleepOption();
     }
     playPop();
   }
 
+  // 着替えは「できた」でそのまま部屋へ戻る。
   function completeActivity() {
     if (!state.currentActivity) return;
+    showRoomFromActivity();
+    playPop();
+  }
+
+  // 遊びの終わりに短いことばと絵を見せ、閉じたら部屋へ戻る。
+  function finishActivity(text) {
+    if (!state.currentActivity) return;
     activityBusy = true;
-    successPanel.hidden = false;
+    finishText.textContent = text;
+    finishBanner.hidden = false;
+    say(text);
     playTone(660, 0.14, 0);
     playTone(820, 0.16, 0.11);
     playTone(1040, 0.23, 0.23);
+    later(activityTimers, showRoomFromActivity, 2300);
   }
 
   function resetActivity() {
-    window.clearTimeout(activityTimer);
-    window.clearTimeout(foodTimer);
+    clearTimers(activityTimers);
     activityBusy = false;
     spongeDragging = false;
     spongePointerId = null;
@@ -818,23 +913,23 @@
     if (foodDragItem) foodDragItem.remove();
     foodDragItem = null;
     foodTarget.hidden = true;
+    mouthTarget.hidden = true;
     setProgress(0);
-    foodFly.hidden = true;
     bathSponge.hidden = true;
+    bathSponge.classList.remove('is-dragging');
     bathSponge.style.left = '';
     bathSponge.style.top = '';
     bathSponge.style.bottom = '';
     sleepStars.hidden = true;
-    successPanel.hidden = true;
+    sleepZzz.hidden = true;
+    finishBanner.hidden = true;
     activityDoneButton.hidden = true;
     activityScreen.classList.remove('is-night');
+    activityStage.classList.remove('is-sparkling');
+    activityCharacter.classList.remove('is-eating', 'is-tucked', 'is-celebrating');
+    activityCharacter.querySelectorAll('.bite-food').forEach(function (bite) { bite.remove(); });
     activityStage.querySelectorAll('.wash-bubble').forEach(function (bubble) { bubble.remove(); });
-  }
-
-  function retryActivity() {
-    var activity = state.currentActivity;
-    if (!activity) return;
-    openActivity(activity);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   }
 
   function spongePoint(event) {
@@ -845,18 +940,29 @@
     };
   }
 
+  // 歯みがきは口元をこすった分だけ進む。お風呂はどこをこすっても進む。
+  function isScrubbing(event) {
+    if (state.currentActivity !== 'teeth') return true;
+    var mouth = mouthTarget.getBoundingClientRect();
+    return event.clientX >= mouth.left - 26 && event.clientX <= mouth.right + 26 &&
+      event.clientY >= mouth.top - 26 && event.clientY <= mouth.bottom + 26;
+  }
+
   function moveSponge(event) {
     if (!spongeDragging || event.pointerId !== spongePointerId || activityBusy) return;
+    var teeth = state.currentActivity === 'teeth';
     var point = spongePoint(event);
-    bathSponge.style.left = (point.x - 41) + 'px';
-    bathSponge.style.top = (point.y - 31) + 'px';
+    // 歯ブラシは毛の付いた先（左はし）が指の位置に来るように置く。
+    bathSponge.style.left = (point.x - bathSponge.offsetWidth * (teeth ? 0.2 : 0.5)) + 'px';
+    bathSponge.style.top = (point.y - bathSponge.offsetHeight * (teeth ? 0.45 : 0.5)) + 'px';
     bathSponge.style.bottom = 'auto';
-    if (spongeLastPoint) {
+    var scrubbing = isScrubbing(event);
+    if (spongeLastPoint && scrubbing) {
       washDistance += Math.hypot(point.x - spongeLastPoint.x, point.y - spongeLastPoint.y);
     }
     spongeLastPoint = point;
-    makeBubble(point.x, point.y);
-    if (washDistance >= 180) {
+    if (scrubbing) makeBubble(point.x, point.y);
+    if (washDistance >= (teeth ? 150 : 180)) {
       washDistance = 0;
       setProgress(Math.min(3, state.careCount + 1));
       playTone(760 + state.careCount * 70, 0.1, 0);
@@ -864,13 +970,17 @@
         activityBusy = true;
         spongeDragging = false;
         bathSponge.classList.remove('is-dragging');
-        activityTimer = window.setTimeout(completeActivity, 500);
+        activityStage.classList.add('is-sparkling');
+        later(activityTimers, function () {
+          activityStage.classList.remove('is-sparkling');
+          finishActivity('ぴかぴか');
+        }, 900);
       }
     }
   }
 
   function makeBubble(x, y) {
-    if (Math.random() > 0.32) return;
+    if (Math.random() > 0.38) return;
     var bubble = document.createElement('span');
     bubble.className = 'wash-bubble';
     bubble.style.left = (x - 12 + Math.random() * 18 - 9) + 'px';
@@ -880,7 +990,7 @@
   }
 
   function startSponge(event) {
-    if (state.currentActivity !== 'bath' || activityBusy) return;
+    if ((state.currentActivity !== 'bath' && state.currentActivity !== 'teeth') || activityBusy) return;
     spongeDragging = true;
     spongePointerId = event.pointerId;
     spongeLastPoint = spongePoint(event);
@@ -912,32 +1022,14 @@
     }, 900);
   }
 
-  function toggleSound() {
-    state.muted = !state.muted;
-    adventure.setMuted(state.muted);
-    [soundButton, activitySoundButton, shoppingSoundButton, adventureSound].forEach(function (button) {
-      button.classList.toggle('is-muted', state.muted);
-      button.setAttribute('aria-pressed', String(state.muted));
-      button.setAttribute('aria-label', state.muted ? 'おとをだす' : 'おとをけす');
-    });
-    if (!state.muted) playPop();
-  }
-
   startButton.addEventListener('click', showRoom);
   homeButton.addEventListener('click', showTitle);
-  soundButton.addEventListener('click', toggleSound);
-  activitySoundButton.addEventListener('click', toggleSound);
-  shoppingSoundButton.addEventListener('click', toggleSound);
-  adventureSound.addEventListener('click', toggleSound);
   girlButton.addEventListener('click', reactGirl);
   choiceClose.addEventListener('click', closeChoicePanel);
   activityBackButton.addEventListener('click', showRoomFromActivity);
   shoppingBackButton.addEventListener('click', handleShoppingBack);
   checkoutButton.addEventListener('click', openCheckout);
-  checkoutBackButton.addEventListener('click', handleShoppingBack);
   activityDoneButton.addEventListener('click', completeActivity);
-  successRoomButton.addEventListener('click', showRoomFromActivity);
-  successRetryButton.addEventListener('click', retryActivity);
   bathSponge.addEventListener('pointerdown', startSponge);
   bathSponge.addEventListener('pointermove', moveSponge);
   bathSponge.addEventListener('pointerup', stopSponge);
@@ -945,6 +1037,10 @@
   document.addEventListener('pointermove', moveFoodDrag, { passive: false });
   document.addEventListener('pointerup', stopFoodDrag);
   document.addEventListener('pointercancel', stopFoodDrag);
+
+  // 口元の目印は顔の絵といっしょに動くよう、女の子の絵の中へ入れる。
+  activityCharacter.appendChild(mouthTarget);
+  updateRoomAppearance();
 
   document.querySelectorAll('[data-menu]').forEach(function (button) {
     button.addEventListener('click', function () { showChoicePanel(button.dataset.menu); });
