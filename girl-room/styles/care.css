@@ -31,35 +31,13 @@
   background-repeat: no-repeat; background-size: 492% auto; background-position: 19.6% 95.1%;
 }
 
-/* ---- ごはん：渡した食べ物をかじって食べる ---- */
+/* ---- ごはん：食べ物ごとの絵で「あーん」「もぐもぐ」 ---- */
 .activity-character.is-care { transform-origin: 50% 100%; }
-.bite-food {
-  position: absolute; z-index: 6; left: 55%; top: 44%; width: 21%; aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: center / contain no-repeat;
-  filter: drop-shadow(0 3px 3px rgba(70,40,30,.25));
-  transition: transform .18s ease, opacity .25s ease;
-  animation: bite-arrive .22s ease-out;
-}
-@keyframes bite-arrive { from { transform: translate(-50%, 30%) scale(.5); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
-.bite-food.bite-1 {
-  -webkit-mask-image: radial-gradient(circle at 88% 22%, transparent 27%, #000 28%);
-  mask-image: radial-gradient(circle at 88% 22%, transparent 27%, #000 28%);
-  transform: translate(-50%, -50%) scale(.95) rotate(-5deg);
-}
-.bite-food.bite-2 {
-  -webkit-mask-image: radial-gradient(circle at 88% 22%, transparent 27%, #000 28%), radial-gradient(circle at 10% 34%, transparent 31%, #000 32%);
-  mask-image: radial-gradient(circle at 88% 22%, transparent 27%, #000 28%), radial-gradient(circle at 10% 34%, transparent 31%, #000 32%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  transform: translate(-50%, -50%) scale(.86) rotate(5deg);
-}
-.bite-food.bite-3 { transform: translate(-50%, -50%) scale(.1); opacity: 0; }
-.activity-character.is-eating { animation: chew .52s ease-in-out .25s 3; }
+.activity-character.care-eat { aspect-ratio: 560 / 640; background-size: 200% 100%; background-position: 0 0; }
+.activity-character.care-eat.eat-chew { background-position: 100% 0; animation: chew .3s ease-in-out; }
 @keyframes chew {
   0%, 100% { transform: translateX(-50%) scale(1); }
-  40% { transform: translateX(-50%) scale(1.035, .955); }
-  72% { transform: translateX(-50%) scale(.985, 1.02); }
+  45% { transform: translateX(-50%) scale(1.03, .96); }
 }
 
 /* ---- おふろ：湯船に入った絵と、せっけん ---- */
@@ -70,8 +48,8 @@
   filter: drop-shadow(0 5px 5px rgba(94,67,44,.26));
   animation: tool-hint 1.3s ease-in-out infinite;
 }
-.bath-sponge.tool-soap { width: 104px; height: 83px; background-image: url("../assets/icons/soap-v1.svg"); }
-.bath-sponge.tool-brush { width: 138px; height: 75px; left: 8%; bottom: 3%; background-image: url("../assets/icons/toothbrush-v1.svg"); }
+.bath-sponge.tool-soap { width: 112px; height: 100px; background-image: url("../assets/icons/soap-v2.webp"); }
+.bath-sponge.tool-brush { width: 118px; height: 125px; left: auto; right: 6%; bottom: 2%; background-image: url("../assets/icons/toothbrush-v2.webp"); }
 .bath-sponge.is-dragging { animation: none; }
 @keyframes tool-hint { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(-5deg); } }
 .wash-bubble { border-color: rgba(120,200,228,.75); background: radial-gradient(circle at 32% 30%, #fff 0 22%, rgba(255,255,255,.55) 23%); }
@@ -87,20 +65,20 @@
 }
 @keyframes sparkle-pop { 0% { transform: scale(.6); opacity: 0; } 45% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: .9; } }
 
-/* ---- はみがき：顔を大きく映す ---- */
-.activity-character.is-face {
-  width: min(90cqw, 90cqh); height: auto; aspect-ratio: 1; bottom: 4%;
-  background-size: 320% auto; background-position: 14.8% 12.8%;
-  border-radius: 30px; box-shadow: 0 0 0 5px #fff; filter: none;
-}
+/* ---- はみがき：パジャマで歯を見せる絵（3コマ） ---- */
+.activity-character.care-teeth { aspect-ratio: 474 / 600; width: min(88cqw, 76cqh); background-size: 300% 100%; background-position: 0 0; }
+.activity-character.care-teeth.teeth-foam { background-position: 50% 0; }
+.activity-character.care-teeth.teeth-shine { background-position: 100% 0; }
 .mouth-target {
-  position: absolute; z-index: 3; left: 50%; top: 70%; width: 30%; aspect-ratio: 1.5;
+  position: absolute; z-index: 3; left: 51.5%; top: 59%; width: 38%; aspect-ratio: 1.5;
   transform: translate(-50%, -50%);
   border: 5px dashed rgba(255,255,255,.96); border-radius: 50%;
   background: rgba(255,226,122,.32); box-shadow: 0 0 18px rgba(248,190,80,.6);
   animation: food-target-pulse .8s ease-in-out infinite alternate;
   pointer-events: none;
 }
+
+.mouth-target.is-quiet { visibility: hidden; }
 
 /* ---- おやすみ：ふとんをかけて眠る ---- */
 .activity-character.care-futon { aspect-ratio: 768 / 644; width: min(96cqw, 112cqh); }
@@ -181,7 +159,6 @@
   .register-picture-area { inset: 0 33% 0 0; background-position: 62% center; }
   .register-girl { height: 62%; }
   .register-scene .payment-options { top: 16%; bottom: auto; }
-  .activity-character.is-face { width: min(80cqw, 96cqh); bottom: 1%; }
   .finish-banner__card { width: min(60vw, 430px); padding: 18px; }
   .finish-banner__sparkle { width: 74px; height: 74px; }
 }

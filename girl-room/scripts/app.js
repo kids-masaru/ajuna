@@ -70,8 +70,10 @@
     sleep: './assets/character/care/sleep-v2.webp',
     futon: './assets/character/care/sleep-futon-v1.webp'
   };
-  var TOOTHBRUSH_ART = './assets/icons/toothbrush-v1.svg';
-  var BLANKET_ART = './assets/icons/blanket-v1.svg';
+  var EAT_NAMES = ['curry', 'onigiri', 'pancake', 'apple'];
+  var TEETH_ART = './assets/character/care/teeth-v1.webp';
+  var TOOTHBRUSH_ART = './assets/icons/toothbrush-v2.webp';
+  var BLANKET_ART = './assets/icons/blanket-v2.webp';
 
   // 保存機能は使わず、開いている間だけ状態を保持する。
   var state = {
@@ -676,6 +678,9 @@
     foods.forEach(function (food, index) {
       var button = makeOption(food.label, 'food-preview', food.color, food.shadow);
       food.art = '../doll_food_' + (index + 1) + '.png';
+      // 食べ物ごとの「食べる姿」（左＝あーん、右＝もぐもぐ の2コマ）。先に読んでおく。
+      food.eatArt = './assets/character/care/eat-' + EAT_NAMES[index] + '-v1.webp';
+      new Image().src = food.eatArt;
       setOptionPhoto(button, food.art, 'food-preview');
       button.addEventListener('pointerdown', function (event) { startFoodDrag(event, food, button); });
       activityOptions.appendChild(button);
@@ -750,23 +755,20 @@
     }, 260);
   }
 
-  // 渡した食べ物そのものを口元に出し、3口でかじって食べる。
+  // 渡した食べ物を食べる絵に切り替え、「あーん」と「もぐもぐ」を3回くり返す。
   function eatFood(food) {
-    var bite = document.createElement('div');
-    bite.className = 'bite-food';
-    bite.style.backgroundImage = 'url("' + food.art + '")';
-    activityCharacter.appendChild(bite);
-    activityCharacter.classList.add('is-eating');
-    [1, 2, 3].forEach(function (step) {
+    setCharacterImage(food.eatArt, 'is-care', 'care-eat');
+    [0, 1, 2].forEach(function (step) {
       later(activityTimers, function () {
-        bite.classList.add('bite-' + step);
+        activityCharacter.classList.remove('eat-chew');
         playTone(430 + step * 60, 0.07, 0);
-        playTone(560 + step * 60, 0.07, 0.12);
-      }, 250 + (step - 1) * 520);
+      }, step * 620);
+      later(activityTimers, function () {
+        activityCharacter.classList.add('eat-chew');
+        playTone(560 + step * 60, 0.07, 0);
+      }, step * 620 + 300);
     });
     later(activityTimers, function () {
-      bite.remove();
-      activityCharacter.classList.remove('is-eating');
       setProgress(state.careCount + 1);
       playPop();
       activityBusy = false;
@@ -774,7 +776,7 @@
         activityBusy = true;
         later(activityTimers, function () { finishActivity('ごちそうさまでした'); }, 350);
       }
-    }, 1900);
+    }, 1950);
   }
 
   function returnFoodDrag() {
@@ -867,9 +869,8 @@
       bathSponge.hidden = false;
     } else if (activity === 'teeth') {
       careProgress.hidden = false;
-      // 立ち絵の顔を大きく映し、口元を歯ブラシでみがく。
-      activityCharacter.className = 'activity-character is-face';
-      activityCharacter.style.backgroundImage = 'url("' + lookAsset(state.selectedHair, state.selectedOutfit, false) + '")';
+      // パジャマで「いー」と歯を見せた絵。口元を歯ブラシでみがく（3コマ：はじめ・あわ・ぴかぴか）。
+      setCharacterImage(TEETH_ART, 'is-care', 'care-teeth');
       mouthTarget.hidden = false;
       bathSponge.className = 'bath-sponge tool-brush';
       bathSponge.setAttribute('aria-label', 'はぶらしでみがく');
@@ -914,6 +915,7 @@
     foodDragItem = null;
     foodTarget.hidden = true;
     mouthTarget.hidden = true;
+    mouthTarget.classList.remove('is-quiet');
     setProgress(0);
     bathSponge.hidden = true;
     bathSponge.classList.remove('is-dragging');
@@ -926,8 +928,7 @@
     activityDoneButton.hidden = true;
     activityScreen.classList.remove('is-night');
     activityStage.classList.remove('is-sparkling');
-    activityCharacter.classList.remove('is-eating', 'is-tucked', 'is-celebrating');
-    activityCharacter.querySelectorAll('.bite-food').forEach(function (bite) { bite.remove(); });
+    activityCharacter.classList.remove('eat-chew', 'is-tucked', 'is-celebrating');
     activityStage.querySelectorAll('.wash-bubble').forEach(function (bubble) { bubble.remove(); });
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   }
@@ -952,9 +953,9 @@
     if (!spongeDragging || event.pointerId !== spongePointerId || activityBusy) return;
     var teeth = state.currentActivity === 'teeth';
     var point = spongePoint(event);
-    // 歯ブラシは毛の付いた先（左はし）が指の位置に来るように置く。
-    bathSponge.style.left = (point.x - bathSponge.offsetWidth * (teeth ? 0.2 : 0.5)) + 'px';
-    bathSponge.style.top = (point.y - bathSponge.offsetHeight * (teeth ? 0.45 : 0.5)) + 'px';
+    // 歯ブラシは毛の付いた先（左上）が指の位置に来るように置く。
+    bathSponge.style.left = (point.x - bathSponge.offsetWidth * (teeth ? 0.26 : 0.5)) + 'px';
+    bathSponge.style.top = (point.y - bathSponge.offsetHeight * (teeth ? 0.3 : 0.5)) + 'px';
     bathSponge.style.bottom = 'auto';
     var scrubbing = isScrubbing(event);
     if (spongeLastPoint && scrubbing) {
@@ -966,10 +967,17 @@
       washDistance = 0;
       setProgress(Math.min(3, state.careCount + 1));
       playTone(760 + state.careCount * 70, 0.1, 0);
+      if (teeth) {
+        // みがくと口のまわりがあわあわになり、最後に歯がぴかぴかになる。
+        // 目印は見えなくするだけ（みがく場所の判定には使い続ける）。
+        mouthTarget.classList.add('is-quiet');
+        activityCharacter.classList.add(state.careCount >= 3 ? 'teeth-shine' : 'teeth-foam');
+      }
       if (state.careCount >= 3) {
         activityBusy = true;
         spongeDragging = false;
         bathSponge.classList.remove('is-dragging');
+        if (teeth) bathSponge.hidden = true;
         activityStage.classList.add('is-sparkling');
         later(activityTimers, function () {
           activityStage.classList.remove('is-sparkling');
