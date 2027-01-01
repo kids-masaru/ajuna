@@ -64,7 +64,7 @@
 
   var HAIR_STYLES = ['long', 'braids', 'halfup'];
   // 0〜2は色ちがいの靴、3は「はだし」。
-  var SHOE_FILTERS = ['none', 'hue-rotate(78deg)', 'hue-rotate(-66deg)', 'none'];
+  var SHOE_FILTERS = ['none', 'hue-rotate(88deg) saturate(1.7) brightness(1.32)', 'hue-rotate(-66deg)', 'none'];
   var BAREFOOT = 3;
   var CARE_ASSETS = {
     food: './assets/character/care/eating-v2.webp',
@@ -74,6 +74,7 @@
   };
   var EAT_NAMES = ['curry', 'onigiri', 'pancake', 'apple'];
   var TEETH_ART = './assets/character/care/teeth-v1.webp';
+  var HANDS_ART = './assets/character/care/hands-v1.webp';
   var TOOTHBRUSH_ART = './assets/icons/toothbrush-v2.webp';
   var BLANKET_ART = './assets/icons/blanket-v2.webp';
 
@@ -97,6 +98,7 @@
       { id: 'shoes', label: 'くつ' },
       { id: 'food', label: 'ごはん' },
       { id: 'bath', label: 'おふろ' },
+      { id: 'hands', label: 'てあらい' },
       { id: 'teeth', label: 'はみがき' },
       { id: 'sleep', label: 'おやすみ' }
     ],
@@ -105,8 +107,7 @@
       { id: 'wobble', label: 'ゆらゆら', color: '#ffe0d6', picture: '#eb8d78' }
     ],
     shopkeeper: [
-      { id: 'shopping', label: 'おかいもの', color: '#fff0c6', picture: '#e8aa58' },
-      { id: 'clerk', label: 'てんいんさん', color: '#ffe7c8', picture: '#d99555' }
+      { id: 'shopping', label: 'おかいもの', color: '#fff0c6', picture: '#e8aa58' }
     ]
   };
 
@@ -116,6 +117,7 @@
     shoes: '../ui_menu_shoes_256.png',
     food: '../ui_menu_food_256.png',
     bath: '../ui_menu_bath_256.png',
+    hands: './assets/icons/hands-menu-v1.webp',
     teeth: TOOTHBRUSH_ART,
     sleep: '../ui_menu_sleep_256.png',
     shopping: '../ui_shop_basket_256.png',
@@ -149,6 +151,8 @@
     playTone: playTone,
     playPop: playPop,
     dressGirl: setLook,
+    // いまの髪型と服（公園の遊びで同じ姿の絵を使うための名前）。
+    lookKey: function () { return HAIR_STYLES[state.selectedHair] + '-' + state.selectedOutfit; },
     returnToRoom: function () {
       roomScreen.classList.add('is-active');
       state.currentScreen = 'room';
@@ -295,6 +299,8 @@
   function showChoicePanel(menuName) {
     var definitions = menuDefinitions[menuName];
     if (!definitions) return;
+    // 行き先が1つだけのメニューは、選ぶ画面を出さずにそのまま開く。
+    if (definitions.length === 1) { openChoice(definitions[0].id); return; }
     choiceGrid.replaceChildren();
     definitions.forEach(function (definition) {
       var fragment = choiceTemplate.content.cloneNode(true);
@@ -315,7 +321,10 @@
   }
 
   function handleChoice(event) {
-    var choice = event.currentTarget.dataset.choice;
+    openChoice(event.currentTarget.dataset.choice);
+  }
+
+  function openChoice(choice) {
     if (menuDefinitions.care.some(function (item) { return item.id === choice; })) {
       openActivity(choice);
     } else if (choice === 'shopping') {
@@ -380,6 +389,8 @@
 
   // 横スワイプを使わず、6個の商品を固定棚へ毎回同じ位置で並べる。
   function showShop(shopId) {
+    // レジへ歩く絵を先に読んでおく（読み込みが遅いと、かごだけが歩いて見える）。
+    new Image().src = './assets/character/motion/girl-walk-right-v3.webp';
     var shop = shopDefinitions[shopId];
     if (!shop) return;
     state.currentShop = shopId;
@@ -959,6 +970,14 @@
       bathSponge.className = 'bath-sponge tool-soap';
       bathSponge.setAttribute('aria-label', 'せっけんであらう');
       bathSponge.hidden = false;
+    } else if (activity === 'hands') {
+      careProgress.hidden = false;
+      // よごれた手を、せっけんでこする（3コマ：よごれ・あわ・ぴかぴか）。
+      setCharacterImage(HANDS_ART, 'is-care', 'care-hands');
+      mouthTarget.hidden = false;
+      bathSponge.className = 'bath-sponge tool-soap';
+      bathSponge.setAttribute('aria-label', 'せっけんでてをあらう');
+      bathSponge.hidden = false;
     } else if (activity === 'teeth') {
       careProgress.hidden = false;
       // パジャマで「いー」と歯を見せた絵。口元を歯ブラシでみがく（3コマ：はじめ・あわ・ぴかぴか）。
@@ -1035,7 +1054,7 @@
 
   // 歯みがきは口元をこすった分だけ進む。お風呂はどこをこすっても進む。
   function isScrubbing(event) {
-    if (state.currentActivity !== 'teeth') return true;
+    if (state.currentActivity !== 'teeth' && state.currentActivity !== 'hands') return true;
     var mouth = mouthTarget.getBoundingClientRect();
     return event.clientX >= mouth.left - 26 && event.clientX <= mouth.right + 26 &&
       event.clientY >= mouth.top - 26 && event.clientY <= mouth.bottom + 26;
@@ -1055,21 +1074,23 @@
     }
     spongeLastPoint = point;
     if (scrubbing) makeBubble(point.x, point.y);
-    if (washDistance >= (teeth ? 150 : 180)) {
+    // 歯みがき・手洗いは、こする場所（目印）が決まっていて、絵がコマ送りで変わる。
+    var framed = teeth || state.currentActivity === 'hands';
+    if (washDistance >= (framed ? 150 : 180)) {
       washDistance = 0;
       setProgress(Math.min(3, state.careCount + 1));
       playTone(760 + state.careCount * 70, 0.1, 0);
-      if (teeth) {
-        // みがくと口のまわりがあわあわになり、最後に歯がぴかぴかになる。
+      if (framed) {
+        // こするとあわあわになり、最後にぴかぴかになる。
         // 目印は見えなくするだけ（みがく場所の判定には使い続ける）。
         mouthTarget.classList.add('is-quiet');
-        activityCharacter.classList.add(state.careCount >= 3 ? 'teeth-shine' : 'teeth-foam');
+        activityCharacter.classList.add(state.careCount >= 3 ? 'step-shine' : 'step-foam');
       }
       if (state.careCount >= 3) {
         activityBusy = true;
         spongeDragging = false;
         bathSponge.classList.remove('is-dragging');
-        if (teeth) bathSponge.hidden = true;
+        if (framed) bathSponge.hidden = true;
         activityStage.classList.add('is-sparkling');
         later(activityTimers, function () {
           activityStage.classList.remove('is-sparkling');
@@ -1090,7 +1111,7 @@
   }
 
   function startSponge(event) {
-    if ((state.currentActivity !== 'bath' && state.currentActivity !== 'teeth') || activityBusy) return;
+    if (['bath', 'teeth', 'hands'].indexOf(state.currentActivity) === -1 || activityBusy) return;
     spongeDragging = true;
     spongePointerId = event.pointerId;
     spongeLastPoint = spongePoint(event);

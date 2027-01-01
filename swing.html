@@ -759,9 +759,18 @@ girlImg.onload = checkLoaded;
 bgImg.onerror = checkLoaded;
 girlImg.onerror = checkLoaded;
 bgImg.src = 'swing_bg.png';
-var girlSource = fromGirlRoom ? 'girl-room/assets/character/motion/classic-swing-v3.webp' : 'swing_girl.png';
+// 「わたしのおへや」から来たときは、着替えた髪型と服の絵を使う（無ければいつもの絵）。
+var roomGirlDefault = 'girl-room/assets/character/motion/classic-swing-v3.webp';
+var roomLook = roomEntry.get('look') || '';
+var girlSource = !fromGirlRoom ? 'swing_girl.png'
+  : (/^(long|braids|halfup)-[0-4]$/.test(roomLook) && roomLook !== 'long-0')
+    ? 'girl-room/assets/character/motion/classic-swing-' + roomLook + '-v1.webp' : roomGirlDefault;
+var swingGirlElement = document.getElementById('swing-girl-img');
+if (fromGirlRoom && girlSource !== roomGirlDefault) {
+  swingGirlElement.onerror = function () { swingGirlElement.onerror = null; swingGirlElement.src = roomGirlDefault; };
+}
 girlImg.src = girlSource;
-document.getElementById('swing-girl-img').src = girlSource;
+swingGirlElement.src = girlSource;
 
 var fromOsewa = location.search.indexOf('from=osewa') !== -1;
 

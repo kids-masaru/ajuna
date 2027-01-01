@@ -145,7 +145,15 @@ var girlOK = false;
 girlImg.onload = function () { girlOK = true; };
 var roomEntry = new URLSearchParams(location.search);
 var fromGirlRoom = roomEntry.get('from') === 'girl-room' && parent !== window;
-girlImg.src = fromGirlRoom ? 'girl-room/assets/character/motion/classic-slide-v3.webp' : 'slide_girl.png';
+// 「わたしのおへや」から来たときは、着替えた髪型と服の絵を使う（無ければいつもの絵）。
+var roomGirlDefault = 'girl-room/assets/character/motion/classic-slide-v3.webp';
+var roomLook = roomEntry.get('look') || '';
+var roomGirlSource = (/^(long|braids|halfup)-[0-4]$/.test(roomLook) && roomLook !== 'long-0')
+  ? 'girl-room/assets/character/motion/classic-slide-' + roomLook + '-v1.webp' : roomGirlDefault;
+if (fromGirlRoom && roomGirlSource !== roomGirlDefault) {
+  girlImg.onerror = function () { girlImg.onerror = null; girlImg.src = roomGirlDefault; };
+}
+girlImg.src = fromGirlRoom ? roomGirlSource : 'slide_girl.png';
 
 var parkBg = new Image();
 var parkBgOK = false;

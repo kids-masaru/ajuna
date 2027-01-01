@@ -22,7 +22,7 @@
   font-size: clamp(11px, 3.3vw, 15px); white-space: nowrap; box-shadow: 0 4px 10px #643d5024;
 }
 .place-picture { flex: none; width: 42px; height: 42px; margin: 0; }
-.care-shortcuts { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 6px; }
+.care-shortcuts { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; padding: 5px; }
 
 /* ---- くつ：はだし ---- */
 .activity-options.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -67,8 +67,10 @@
 
 /* ---- はみがき：パジャマで歯を見せる絵（3コマ） ---- */
 .activity-character.care-teeth { aspect-ratio: 474 / 600; width: min(88cqw, 76cqh); background-size: 300% 100%; background-position: 0 0; }
-.activity-character.care-teeth.teeth-foam { background-position: 50% 0; }
-.activity-character.care-teeth.teeth-shine { background-position: 100% 0; }
+.activity-character.care-hands { aspect-ratio: 436 / 640; width: min(86cqw, 56cqh); background-size: 300% 100%; background-position: 0 0; }
+.care-hands .mouth-target { left: 50%; top: 55%; width: 76%; aspect-ratio: 2; }
+.activity-character.step-foam { background-position: 50% 0; }
+.activity-character.step-shine { background-position: 100% 0; }
 .mouth-target {
   position: absolute; z-index: 3; left: 51.5%; top: 59%; width: 38%; aspect-ratio: 1.5;
   transform: translate(-50%, -50%);
@@ -160,6 +162,8 @@
 }
 .register-bag.is-handed { left: 26%; top: 66%; }
 .register-heart { position: absolute; z-index: 7; left: 12%; top: 36%; width: 17%; aspect-ratio: 1; background: url("../../ui_mood_heart_128.png") center / contain no-repeat; animation: pop-mark .7s ease both; }
+/* 星のコインは高さを幅から決める（決めないと高さ0になり、白いふちだけが見える）。 */
+.payment-token--star { aspect-ratio: 1; }
 /* お金は、おさいふから指でつまんでトレーへ運ぶ。 */
 .payment-options button { touch-action: none; }
 .payment-options button.is-empty .payment-token { opacity: .25; }
