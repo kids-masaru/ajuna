@@ -97,29 +97,63 @@
     .mission-dot.done { background: #14b8a6; }
     .mission-dot.now { background: #fbbf24; transform: scale(1.24); }
     .sprite-strip {
-      position: absolute; z-index: 10; width: clamp(48px, 7.3vw, 94px); aspect-ratio: .5;
+      /* v4の絵は全コマの足もとと頭の位置をそろえてある。--lift で「足が立つ高さ」を絵ごとに合わせる。 */
+      position: absolute; z-index: 10; width: clamp(56px, 8.5vw, 109px); aspect-ratio: .58;
       background-repeat: no-repeat; background-size: 600% 100%; background-position: 0 0;
-      filter: drop-shadow(0 5px 4px rgba(70,43,25,.24)); transform: translate(-50%, -50%);
-      transform-origin: 50% 88%; will-change: left, top, background-position, transform;
+      filter: drop-shadow(0 5px 4px rgba(70,43,25,.24)); transform: translate(-50%, var(--lift, -55%));
+      transform-origin: 50% 96%; will-change: left, top, transform;
     }
     #girl {
-      z-index: 6; width: clamp(76px, 10.4vw, 140px); background-image: url('toyfreeze_girl_turn_v3.png'); pointer-events: none;
+      z-index: 6; width: clamp(88px, 12.1vw, 162px); background-image: url('toyfreeze_girl_turn_v4.webp'); pointer-events: none;
     }
-    #player { z-index: 17; background-image: url('toyfreeze_mint_robot_walk_v3.png'); pointer-events: none; }
+    #player { z-index: 17; background-image: url('toyfreeze_mint_robot_walk_v4.webp'); pointer-events: none; }
+    #player.sent-back { opacity: .62; }
+    /* おうちへ入るときは、小さくなりながら入口へ消える。 */
+    #player.inside { opacity: 0; scale: .45; transition: opacity .38s ease-in, scale .38s ease-in; }
     #helper {
-      z-index: 14; width: clamp(42px, 6.2vw, 82px); background-image: url('toyfreeze_blue_robot_walk_v3.png'); pointer-events: none;
+      --lift: -58%;
+      z-index: 14; width: clamp(49px, 7.2vw, 95px); background-image: url('toyfreeze_blue_robot_walk_v4.webp'); pointer-events: none;
     }
-    .friend { z-index: 13; width: clamp(44px, 6.8vw, 88px); pointer-events: none; }
-    .friend.bunny { background-image: url('toyfreeze_bunny_walk_v3.png'); }
-    .friend.car { width: clamp(48px, 7.4vw, 96px); background-image: url('toyfreeze_car_roll_v3.png'); }
-    .friend.dino { background-image: url('toyfreeze_dino_walk_v3.png'); }
+    .friend { --lift: -70%; z-index: 13; width: clamp(51px, 7.9vw, 102px); pointer-events: none; }
+    .friend.bunny { background-image: url('toyfreeze_bunny_walk_v4.webp'); }
+    .friend.car { width: clamp(56px, 8.6vw, 111px); background-image: url('toyfreeze_car_roll_v4.webp'); }
+    .friend.dino { --lift: -76%; background-image: url('toyfreeze_dino_walk_v4.webp'); }
     .friend.waiting { animation: waiting-breathe 1.1s ease-in-out infinite alternate; }
     .friend.rescued { pointer-events: none; animation: rescue-pop .45s ease-out; }
-    @keyframes waiting-breathe { from { transform: translate(-50%, -50%) scale(.96); } to { transform: translate(-50%, -53%) scale(1.04); } }
+    @keyframes waiting-breathe { from { transform: translate(-50%, var(--lift)) scale(.96); } to { transform: translate(-50%, calc(var(--lift) - 3%)) scale(1.04); } }
     @keyframes rescue-pop {
-      0% { transform: translate(-50%, -50%) scale(.75); filter: brightness(1.7) drop-shadow(0 0 14px #fde047); }
-      70% { transform: translate(-50%, -58%) scale(1.18); }
-      100% { transform: translate(-50%, -50%) scale(1); }
+      0% { transform: translate(-50%, var(--lift)) scale(.75); filter: brightness(1.7) drop-shadow(0 0 14px #fde047); }
+      70% { transform: translate(-50%, calc(var(--lift) - 8%)) scale(1.18); }
+      100% { transform: translate(-50%, var(--lift)) scale(1); }
+    }
+    /* 3面の最後に帰る、主人公ロボットのおうち。なかま4人が帰ると入口が光る。 */
+    #robot-home {
+      position: absolute; z-index: 9; width: clamp(96px, 15.5vw, 200px); aspect-ratio: 1;
+      background: url('toyfreeze_robot_home_v1.webp') center bottom / contain no-repeat;
+      transform: translate(-37%, -86%); transform-origin: 37% 90%; pointer-events: none;
+      filter: drop-shadow(0 7px 6px rgba(50,35,70,.3)) saturate(.82) brightness(.9);
+      transition: filter .4s;
+    }
+    #robot-home[hidden] { display: none; }
+    #robot-home.ready {
+      filter: drop-shadow(0 0 16px #fde047) drop-shadow(0 7px 6px rgba(50,35,70,.3));
+      animation: home-call .62s ease-in-out infinite alternate;
+    }
+    #robot-home.lit {
+      filter: drop-shadow(0 0 26px #fff3a5) drop-shadow(0 7px 6px rgba(50,35,70,.3)) brightness(1.1);
+      animation: home-happy .5s ease-out 2;
+    }
+    @keyframes home-call { to { transform: translate(-37%, -88%) scale(1.05); } }
+    @keyframes home-happy { 50% { transform: translate(-37%, -91%) scale(1.09, .95); } }
+    #home-hearts {
+      position: absolute; z-index: 26; width: clamp(60px, 9vw, 110px); aspect-ratio: 1; pointer-events: none;
+      transform: translate(-50%, -50%); opacity: 0;
+    }
+    #home-hearts.show { animation: hearts-rise 1.3s ease-out both; }
+    @keyframes hearts-rise {
+      0% { opacity: 0; transform: translate(-50%, -30%) scale(.5); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -130%) scale(1.15); }
     }
     #turn-cue {
       position: absolute; z-index: 25; display: grid; place-items: center; width: clamp(42px, 6vh, 58px); aspect-ratio: 1;
@@ -163,7 +197,7 @@
       transform: translate(-50%, -50%); animation: goal-pulse 1.05s ease-in-out infinite alternate;
     }
     .home-goal::after {
-      content: ''; width: 44%; height: 82%; background-image: var(--home-goal-sprite);
+      content: ''; width: 48%; height: 82%; background-image: var(--home-goal-sprite);
       background-repeat: no-repeat; background-size: 600% 100%; background-position: 0 0;
       filter: drop-shadow(0 3px 3px rgba(70,43,25,.22));
     }
@@ -265,6 +299,11 @@
           </div>
           <div id="goal-glow" aria-hidden="true"></div>
           <div id="home-goals" aria-label="仲間それぞれのゴール"></div>
+          <div id="robot-home" role="img" aria-label="ロボットのおうち" hidden></div>
+          <svg id="home-hearts" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M30 62c-14-10-18-18-18-25 0-7 5-12 11-12 4 0 6 2 7 4 1-2 3-4 7-4 6 0 11 5 11 12 0 7-4 15-18 25z" fill="#fb7185" stroke="#fff" stroke-width="4"/>
+            <path d="M70 46c-10-7-13-13-13-18 0-5 4-9 8-9 3 0 4 1 5 3 1-2 2-3 5-3 4 0 8 4 8 9 0 5-3 11-13 18z" fill="#fbbf24" stroke="#fff" stroke-width="4"/>
+          </svg>
           <div id="friends" aria-label="おもちゃの仲間たち"></div>
           <div id="helper" class="sprite-strip" role="img" aria-label="青いロボットの仲間"></div>
           <div id="player" class="sprite-strip" role="img" aria-label="指について歩くロボット"></div>
@@ -327,6 +366,8 @@
       const stageClear = document.getElementById('stage-clear');
       const stageClearTitle = document.getElementById('stage-clear-title');
       const stageClearNext = document.getElementById('stage-clear-next');
+      const robotHome = document.getElementById('robot-home');
+      const homeHearts = document.getElementById('home-hearts');
 
       const PHASE = Object.freeze({ AWAY: 'away', WARNING: 'warning', WATCHING: 'watching', COMPLETE: 'complete' });
       const STAGES = Object.freeze([
@@ -343,7 +384,7 @@
         {
           title: 'みんなの おうち', destination: 'それぞれの ばしょ', backgroundImage: "url('toyfreeze_stage_scenes_v2.png')",
           backgroundSize: '200% 100%', backgroundPosition: '100% 0%', girl: { x: 66, y: 27 },
-          goal: null, start: { x: 14, y: 80 }, mode: 'homes'
+          goal: null, start: { x: 26, y: 84 }, mode: 'homes'
         }
       ]);
       const FRIEND_DEFS = Object.freeze([
@@ -353,11 +394,17 @@
       ]);
       // 3面では、絵で見分けられる4つの別々の帰り場所へ仲間を案内する。
       const HOME_GOAL_DEFS = Object.freeze([
-        { id: 'helper', label: '青いロボットの左上のゴール', x: 18, y: 52, radius: 9, sprite: 'toyfreeze_blue_robot_walk_v3.png' },
-        { id: 'bunny', label: 'うさぎの右上のゴール', x: 84, y: 51, radius: 9, sprite: 'toyfreeze_bunny_walk_v3.png' },
-        { id: 'car', label: 'くるまの右下のゴール', x: 85, y: 82, radius: 9, sprite: 'toyfreeze_car_roll_v3.png' },
-        { id: 'dino', label: 'きょうりゅうのベッドの下のゴール', x: 54, y: 75, radius: 9, sprite: 'toyfreeze_dino_walk_v3.png' }
+        { id: 'helper', label: '青いロボットの左上のゴール', x: 18, y: 52, radius: 11, sprite: 'toyfreeze_blue_robot_walk_v4.webp' },
+        { id: 'bunny', label: 'うさぎの右上のゴール', x: 84, y: 51, radius: 11, sprite: 'toyfreeze_bunny_walk_v4.webp' },
+        { id: 'car', label: 'くるまの右下のゴール', x: 85, y: 82, radius: 11, sprite: 'toyfreeze_car_roll_v4.webp' },
+        { id: 'dino', label: 'きょうりゅうのベッドの下のゴール', x: 54, y: 75, radius: 11, sprite: 'toyfreeze_dino_walk_v4.webp' }
       ]);
+      // 主人公ロボットのおうち。x・y は入口の足もと。なかま4人が帰ったあとの、最後のゴールになる。
+      const ROBOT_HOME = Object.freeze({ x: 36, y: 64, radius: 8 });
+      // 主人公が歩いた道を、この間隔で覚えておく。なかまは「少し後ろの地点」を追いかける。
+      const TRAIL_STEP = .5;
+      // 確認用：アドレスに ?stage=3 を付けると、その面から始められる。
+      const firstStage = clamp(Math.round(Number(new URLSearchParams(window.location.search).get('stage')) || 1), 1, STAGES.length) - 1;
 
       let phase = PHASE.AWAY;
       let phaseEndsAt = 0;
@@ -370,35 +417,92 @@
       let transitionTimer = 0;
       let outcomeTimer = 0;
       let audioContext = null;
-      let walkClock = 0;
-      let helperWalkClock = 0;
       let girlClock = 0;
-      let playerSpeed = 0;
-      let helperSpeed = 0;
-      let playerPosition = { x: 14, y: 76 };
       let targetPosition = { x: 14, y: 76 };
-      let helperPosition = { x: 8, y: 80 };
-      let movementHistory = [];
+      let trail = [];
       let friends = [];
       let rescuedCount = 0;
       let homeGoals = [];
       let homeReachedCount = 0;
       let helperHomeReached = false;
-      const facingLeftByElement = new WeakMap();
+      let robotHomeReady = false;
+      let enteringHome = false;
+      let returning = false;
+      const playerActor = makeActor(player, 7.4, 2.4);
+      const helperActor = makeActor(helper, 6.4, 2.6);
 
       function randomBetween(min, max) { return min + Math.random() * (max - min); }
       function currentStage() { return STAGES[stageIndex]; }
       function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+      function distanceBetween(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
       // 6枚を横に並べた画像から、指定した1コマだけを表示する。
       function setFrame(element, frame) { element.style.backgroundPosition = `${clamp(frame, 0, 5) * 20}% 0`; }
-      function place(element, position, flip = null) {
-        // 止まった瞬間に正面へ反転しないよう、最後に進んだ向きを保持する。
-        if (typeof flip === 'boolean') facingLeftByElement.set(element, flip);
-        const facingLeft = facingLeftByElement.get(element) || false;
-        element.style.left = `${position.x}%`;
-        element.style.top = `${position.y}%`;
-        element.style.transform = `translate(-50%, -50%) scaleX(${facingLeft ? -1 : 1})`;
+
+      // 動くキャラクター1体ぶんの状態。strideLength は「何歩ぶん進むと6コマが一巡するか」、bob は歩くときの上下ゆれ。
+      function makeActor(element, strideLength, bob) {
+        return { element, position: { x: 0, y: 0 }, speed: 0, stride: 0, energy: 0, facingLeft: false, strideLength, bob };
       }
+
+      function resetActor(actor, position) {
+        actor.position = { ...position };
+        actor.speed = 0; actor.stride = 0; actor.energy = 0; actor.facingLeft = false;
+        renderActor(actor, 0, false);
+      }
+
+      // mode: 'go'＝目的地へ進む、'coast'＝指を離したので すっと止まる、'freeze'＝見られているので その場でぴたっと止まる。
+      function moveActor(actor, target, deltaSeconds, mode, topSpeed) {
+        const dx = target.x - actor.position.x;
+        const dy = target.y - actor.position.y;
+        const distance = Math.hypot(dx, dy);
+        if (mode === 'freeze') { actor.speed = 0; return; }
+        // 目的地に近づくほどゆっくりにして、かくっと止まらないようにする。
+        const desired = mode === 'go' && distance > .35 ? Math.min(topSpeed, 5 + distance * 5.5) : 0;
+        actor.speed += (desired - actor.speed) * Math.min(1, deltaSeconds * (desired > actor.speed ? 6 : 11));
+        if (actor.speed <= .3 || distance <= .02) return;
+        const moved = Math.min(distance, actor.speed * deltaSeconds);
+        actor.position.x += dx / distance * moved;
+        actor.position.y += dy / distance * moved;
+        // コマ送りは時間ではなく進んだ距離で進める。速さが変わっても足がすべって見えない。
+        actor.stride += moved;
+        // 小さなゆれで左右がぱたぱた入れ替わらないよう、はっきり横へ動くときだけ向きを変える。
+        if (Math.abs(dx) > 1.1) actor.facingLeft = dx < 0;
+      }
+
+      function renderActor(actor, deltaSeconds, frozen) {
+        if (!frozen) {
+          // 止まったら立ち姿へ戻す。見られて固まる間は、そのときの姿のまま止める。
+          if (actor.speed < .8) actor.stride = 0;
+          actor.energy += (clamp(actor.speed / 24, 0, 1) - actor.energy) * Math.min(1, deltaSeconds * 10);
+        }
+        const cycle = actor.stride / actor.strideLength;
+        setFrame(actor.element, Math.floor(cycle * 6) % 6);
+        const bob = -Math.abs(Math.sin(cycle * Math.PI * 2)) * actor.bob * actor.energy;
+        const lean = 3.2 * actor.energy;
+        actor.element.style.left = `${actor.position.x}%`;
+        actor.element.style.top = `${actor.position.y}%`;
+        actor.element.style.transform = `translate(-50%, var(--lift, -55%)) translateY(${bob.toFixed(2)}%) scaleX(${actor.facingLeft ? -1 : 1}) rotate(${lean.toFixed(2)}deg)`;
+      }
+
+      function resetTrail(start) {
+        // 最初は主人公の後ろへ1列に並ぶよう、左へのびる道を入れておく。
+        trail = Array.from({ length: 90 }, (_, index) => ({ x: Math.max(4, start.x - index * TRAIL_STEP), y: start.y }));
+      }
+      function pushTrail() {
+        // 速く動いたコマでも間隔が広がらないよう、ちょうど TRAIL_STEP ごとに点を置く。
+        let last = trail[0];
+        let distance = distanceBetween(playerActor.position, last);
+        while (distance >= TRAIL_STEP) {
+          const ratio = TRAIL_STEP / distance;
+          last = {
+            x: last.x + (playerActor.position.x - last.x) * ratio,
+            y: last.y + (playerActor.position.y - last.y) * ratio
+          };
+          trail.unshift(last);
+          distance = distanceBetween(playerActor.position, last);
+        }
+        if (trail.length > 140) trail.length = 140;
+      }
+      function trailPoint(gap) { return trail[Math.min(trail.length - 1, Math.round(gap / TRAIL_STEP))]; }
 
       function prepareAudio() {
         try {
@@ -469,7 +573,7 @@
 
       function createFriends() {
         friendsContainer.replaceChildren();
-        friends = FRIEND_DEFS.map(definition => {
+        friends = FRIEND_DEFS.map((definition, index) => {
           const element = document.createElement('div');
           element.className = `sprite-strip friend ${definition.id}`;
           element.dataset.friend = definition.id;
@@ -479,12 +583,11 @@
           return {
             ...definition,
             element,
-            position: { x: definition.x, y: definition.y },
+            actor: makeActor(element, definition.id === 'car' ? 5 : 6.2, definition.id === 'car' ? 1.2 : 2.6),
+            followGap: 10 + index * 4,
             rescued: false,
             homeReached: false,
-            followDelay: 24,
-            moveSpeed: 0,
-            walkClock: 0
+            home: null
           };
         });
       }
@@ -507,11 +610,17 @@
       function resetHomeGoals() {
         homeReachedCount = 0;
         helperHomeReached = false;
+        robotHomeReady = false;
+        enteringHome = false;
         homeGoalsContainer.hidden = stageIndex !== 2;
         homeGoals.forEach(goal => {
           goal.reached = false;
           goal.element.classList.remove('arrived');
         });
+        robotHome.hidden = stageIndex !== 2;
+        robotHome.classList.remove('ready', 'lit');
+        homeHearts.classList.remove('show');
+        player.classList.remove('inside', 'sent-back');
       }
 
       function resetFriends() {
@@ -521,18 +630,14 @@
         friends.forEach((friend, index) => {
           friend.rescued = stageIndex === 2;
           friend.homeReached = false;
-          friend.followDelay = 28 + index * 18;
-          friend.moveSpeed = 0;
-          friend.walkClock = 0;
-          friend.position = stageIndex === 2
-            ? { x: playerPosition.x - 5 - index * 3, y: playerPosition.y + (index - 1) * 3 }
-            : { x: friend.x, y: friend.y };
+          friend.home = null;
           friend.element.classList.toggle('waiting', stageIndex === 1);
           friend.element.classList.toggle('rescued', friend.rescued);
           friend.element.hidden = stageIndex === 0;
-          facingLeftByElement.set(friend.element, false);
-          setFrame(friend.element, 0);
-          place(friend.element, friend.position);
+          const follow = trailPoint(friend.followGap);
+          resetActor(friend.actor, stageIndex === 2
+            ? { x: follow.x, y: follow.y + (index - 1) * 2.5 }
+            : { x: friend.x, y: friend.y });
         });
       }
 
@@ -542,23 +647,16 @@
         scene.style.backgroundSize = stage.backgroundSize;
         scene.style.backgroundPosition = stage.backgroundPosition;
         stageLabel.textContent = `${stageIndex + 1} / ${STAGES.length}　${stage.title}`;
-        playerPosition = { ...stage.start };
         targetPosition = { ...stage.start };
-        helperPosition = { x: stage.start.x - 6, y: stage.start.y + 3 };
-        playerSpeed = 0;
-        helperSpeed = 0;
-        walkClock = 0;
-        helperWalkClock = 0;
-        movementHistory = Array.from({ length: 100 }, () => ({ ...stage.start }));
+        returning = false;
+        resetTrail(stage.start);
+        resetActor(playerActor, stage.start);
+        resetActor(helperActor, trailPoint(6));
         girl.style.left = `${stage.girl.x}%`;
         girl.style.top = `calc(${stage.girl.y}% + 30px)`;
         turnCue.style.left = `${stage.girl.x}%`;
         turnCue.style.top = `calc(${stage.girl.y - 15}% + 30px)`;
         setFrame(girl, 0);
-        facingLeftByElement.set(player, false);
-        facingLeftByElement.set(helper, false);
-        place(player, playerPosition);
-        place(helper, helperPosition);
         window.clearTimeout(outcomeTimer);
         outcomeMark.hidden = true;
         outcomeMark.className = '';
@@ -567,10 +665,14 @@
           goalGlow.style.left = `${stage.goal.x}%`;
           goalGlow.style.top = `${stage.goal.y}%`;
         }
+        robotHome.style.left = `${ROBOT_HOME.x}%`;
+        robotHome.style.top = `${ROBOT_HOME.y}%`;
+        homeHearts.style.left = `${ROBOT_HOME.x}%`;
+        homeHearts.style.top = `${ROBOT_HOME.y - 24}%`;
         rescueCounter.classList.toggle('show', stage.mode === 'rescue');
         updateMissionDots();
-        resetFriends();
         resetHomeGoals();
+        resetFriends();
         updateGoalVisibility();
       }
 
@@ -628,13 +730,12 @@
       function catchPlayer() {
         if (caughtThisTurn || phase !== PHASE.WATCHING) return;
         // 仲間と個別ゴールの進み具合は残し、主人公だけを現在ステージの初期位置へ戻す。
+        // ぱっと消えて場所が変わるとわかりにくいので、すーっと歩いて戻る。
         caughtThisTurn = true;
-        playerPosition = { ...currentStage().start };
-        targetPosition = { ...playerPosition };
-        playerSpeed = 0;
-        movementHistory = Array.from({ length: 100 }, () => ({ ...playerPosition }));
-        facingLeftByElement.set(player, false);
-        place(player, playerPosition);
+        returning = true;
+        player.classList.add('sent-back');
+        targetPosition = { ...currentStage().start };
+        resetTrail(currentStage().start);
         showOutcomeMark('caught');
         playTone(180, .38, 'sawtooth', .06);
         try {
@@ -664,11 +765,10 @@
       }
 
       function rescueNearbyFriends() {
-        if (stageIndex !== 1 || phase === PHASE.WATCHING || phase === PHASE.COMPLETE) return;
+        if (stageIndex !== 1 || phase === PHASE.WATCHING || phase === PHASE.COMPLETE || returning) return;
         friends.forEach(friend => {
           if (friend.rescued) return;
-          const distance = Math.hypot(playerPosition.x - friend.position.x, playerPosition.y - friend.position.y);
-          if (distance <= 8.5) rescueFriend(friend);
+          if (distanceBetween(playerActor.position, friend.actor.position) <= 8.5) rescueFriend(friend);
         });
       }
 
@@ -677,24 +777,20 @@
         goal.reached = true;
         goal.element.classList.add('arrived');
         homeReachedCount += 1;
+        // その場へ飛ばさず、自分のゴールのまん中まで歩いて入る。
         if (goal.id === 'helper') {
           helperHomeReached = true;
-          helperPosition = { x: goal.x, y: goal.y };
-          setFrame(helper, 0);
-          place(helper, helperPosition);
         } else {
           const friend = friends.find(candidate => candidate.id === goal.id);
-          if (friend) {
-            friend.homeReached = true;
-            friend.position = { x: goal.x, y: goal.y };
-            setFrame(friend.element, 0);
-            place(friend.element, friend.position);
-          }
+          if (friend) { friend.homeReached = true; friend.home = { x: goal.x, y: goal.y }; }
         }
         playTone(620 + homeReachedCount * 70, .2, 'sine', .065);
         if (homeReachedCount === HOME_GOAL_DEFS.length) {
-          speak('みんな おうちに ついたよ');
-          completeStage();
+          // なかまが全員帰ったら、最後に主人公ロボットのおうちが光る。
+          robotHomeReady = true;
+          robotHome.classList.add('ready');
+          window.setTimeout(() => playTone(990, .26, 'sine', .06), 180);
+          speak('さいごは ロボットも おうちへ かえろう');
         } else {
           speak('おうちに ついたよ');
         }
@@ -705,20 +801,52 @@
         homeGoals.forEach(goal => {
           if (goal.reached) return;
           const memberPosition = goal.id === 'helper'
-            ? helperPosition
-            : friends.find(friend => friend.id === goal.id)?.position;
+            ? helperActor.position
+            : friends.find(friend => friend.id === goal.id)?.actor.position;
           if (!memberPosition) return;
-          const distance = Math.hypot(memberPosition.x - goal.x, memberPosition.y - goal.y);
-          if (distance <= goal.radius) settleHomeMember(goal);
+          // なかま本人が近づいたときに加えて、主人公がおうちの近くまで連れて行けば、あとは自分で歩いて帰る。
+          const led = !returning && distanceBetween(playerActor.position, goal) <= 10;
+          if (led || distanceBetween(memberPosition, goal) <= goal.radius) settleHomeMember(goal);
         });
+        if (robotHomeReady && !returning && distanceBetween(playerActor.position, ROBOT_HOME) <= ROBOT_HOME.radius) enterRobotHome();
+      }
+
+      function enterRobotHome() {
+        // ここからは見つからない。入口まで自分で歩いて、おうちへ入る。
+        if (enteringHome) return;
+        enteringHome = true;
+        phase = PHASE.COMPLETE; pointerHeld = false; activePointerId = null;
+        signal.className = ''; signal.textContent = 'できた！';
+        turnCue.classList.remove('show');
+      }
+
+      function updateEntering(deltaSeconds) {
+        if (player.classList.contains('inside')) { updateFollowers(deltaSeconds, false); return; }
+        moveActor(playerActor, ROBOT_HOME, deltaSeconds, 'go', 20);
+        renderActor(playerActor, deltaSeconds, false);
+        updateFollowers(deltaSeconds, false);
+        if (distanceBetween(playerActor.position, ROBOT_HOME) > .7) return;
+        player.classList.add('inside');
+        robotHome.classList.remove('ready');
+        robotHome.classList.add('lit');
+        homeHearts.classList.add('show');
+        playTone(660, .2, 'sine', .08);
+        window.setTimeout(() => playTone(880, .2, 'sine', .08), 150);
+        window.setTimeout(() => playTone(1100, .34, 'sine', .08), 300);
+        transitionTimer = window.setTimeout(showStageClear, 1150);
       }
 
       function completeStage() {
         if (phase === PHASE.COMPLETE) return;
-        phase = PHASE.COMPLETE; pointerHeld = false; stageClear.hidden = false;
+        phase = PHASE.COMPLETE; pointerHeld = false;
         signal.className = ''; signal.textContent = 'できた！';
         playTone(660, .22, 'sine', .08);
         window.setTimeout(() => playTone(880, .32, 'sine', .08), 170);
+        showStageClear();
+      }
+
+      function showStageClear() {
+        stageClear.hidden = false;
         if (stageIndex < STAGES.length - 1) {
           stageClearTitle.textContent = stageIndex === 0 ? 'たからばこに ついた！' : 'みんなで ゴールした！';
           stageClearNext.textContent = 'つぎの ミッションへ';
@@ -727,11 +855,11 @@
           return;
         }
         stageClearTitle.textContent = 'みんな おうちに ついた！';
-        stageClearNext.textContent = 'それぞれの ばしょへ かえれたよ';
-        speak('やったね。みんな それぞれの ばしょへ かえれたよ');
+        stageClearNext.textContent = 'ロボットも おうちへ かえれたよ';
+        speak('やったね。ロボットも みんなも おうちへ かえれたよ');
         transitionTimer = window.setTimeout(() => {
           playScreen.hidden = true; resultScreen.hidden = false;
-        }, 1100);
+        }, 1900);
       }
 
       function pointerPosition(event) {
@@ -742,82 +870,47 @@
         };
       }
 
-      function updateMovement(deltaSeconds) {
-        // 指を押している間だけ2次元で追従し、履歴を仲間の遅延追従にも使う。
-        const toysCanMove = phase === PHASE.AWAY || phase === PHASE.WARNING;
-        const canMove = pointerHeld && toysCanMove;
-        const dx = targetPosition.x - playerPosition.x;
-        const dy = targetPosition.y - playerPosition.y;
-        const distance = Math.hypot(dx, dy);
-        const moving = canMove && distance > .55;
-        if (moving) {
-          playerSpeed += (28 - playerSpeed) * Math.min(1, deltaSeconds * 7);
-          const amount = Math.min(distance, deltaSeconds * playerSpeed);
-          playerPosition.x += dx / distance * amount;
-          playerPosition.y += dy / distance * amount;
-          movementHistory.unshift({ ...playerPosition });
-          if (movementHistory.length > 120) movementHistory.pop();
-          walkClock += deltaSeconds;
-          setFrame(player, Math.floor(walkClock / .14) % 6);
-          place(player, playerPosition, dx < 0);
-        } else {
-          playerSpeed = 0;
-          setFrame(player, 0); place(player, playerPosition);
-        }
-
-        const helperTarget = movementHistory[Math.min(18, movementHistory.length - 1)] || playerPosition;
-        const helperDx = helperTarget.x - helperPosition.x;
-        const helperDy = helperTarget.y - helperPosition.y;
-        const helperDistance = Math.hypot(helperDx, helperDy);
-        if (!helperHomeReached && toysCanMove && helperDistance > .4) {
-          helperSpeed += (25 - helperSpeed) * Math.min(1, deltaSeconds * 6);
-          const amount = Math.min(helperDistance, deltaSeconds * helperSpeed);
-          helperPosition.x += helperDx / helperDistance * amount;
-          helperPosition.y += helperDy / helperDistance * amount;
-          helperWalkClock += deltaSeconds;
-          setFrame(helper, Math.floor(helperWalkClock / .14) % 6);
-          place(helper, helperPosition, helperDx < 0);
-        } else {
-          helperSpeed = 0;
-          setFrame(helper, 0); place(helper, helperPosition);
-        }
-
+      function updateFollowers(deltaSeconds, frozen) {
+        // なかまは主人公が歩いた道の「少し後ろ」を追う。近づくほどゆっくりになるので、止まったり走ったりを繰り返さない。
+        const mode = frozen ? 'freeze' : 'go';
+        const helperGoal = homeGoals.find(goal => goal.id === 'helper');
+        moveActor(helperActor, helperHomeReached && helperGoal ? helperGoal : trailPoint(6), deltaSeconds, mode, 27);
+        renderActor(helperActor, deltaSeconds, frozen);
         friends.forEach((friend, index) => {
           if (!friend.rescued || friend.element.hidden) return;
-          if (friend.homeReached) {
-            friend.moveSpeed = 0;
-            setFrame(friend.element, 0);
-            place(friend.element, friend.position);
-            return;
-          }
-          const historyIndex = Math.min(friend.followDelay, movementHistory.length - 1);
-          const followTarget = movementHistory[historyIndex] || playerPosition;
-          const offsetY = (index - 1) * 2.5;
-          const friendDx = followTarget.x - friend.position.x;
-          const friendDy = followTarget.y + offsetY - friend.position.y;
-          const friendDistance = Math.hypot(friendDx, friendDy);
-          if (toysCanMove && friendDistance > .45) {
-            const targetSpeed = 22 - index;
-            friend.moveSpeed += (targetSpeed - friend.moveSpeed) * Math.min(1, deltaSeconds * 5);
-            const amount = Math.min(friendDistance, deltaSeconds * friend.moveSpeed);
-            friend.position.x += friendDx / friendDistance * amount;
-            friend.position.y += friendDy / friendDistance * amount;
-            friend.walkClock += deltaSeconds;
-            setFrame(friend.element, Math.floor((friend.walkClock + index * .04) / .14) % 6);
-            place(friend.element, friend.position, friendDx < 0);
-          } else {
-            friend.moveSpeed = 0;
-            setFrame(friend.element, 0); place(friend.element, friend.position);
-          }
+          const follow = trailPoint(friend.followGap);
+          const target = friend.homeReached && friend.home
+            ? friend.home
+            : { x: follow.x, y: follow.y + (index - 1) * 2.5 };
+          moveActor(friend.actor, target, deltaSeconds, mode, 25 - index);
+          renderActor(friend.actor, deltaSeconds, frozen);
         });
+      }
+
+      function updateMovement(deltaSeconds) {
+        // 指を押している間だけ2次元で追従する。女の子が見ている間は全員その場で固まる。
+        const frozen = phase === PHASE.WATCHING;
+        if (returning) {
+          moveActor(playerActor, currentStage().start, deltaSeconds, 'go', 95);
+          if (distanceBetween(playerActor.position, currentStage().start) < .6) {
+            returning = false;
+            playerActor.facingLeft = false;
+            player.classList.remove('sent-back');
+          }
+          renderActor(playerActor, deltaSeconds, false);
+        } else {
+          moveActor(playerActor, targetPosition, deltaSeconds, frozen ? 'freeze' : pointerHeld ? 'go' : 'coast', 30);
+          pushTrail();
+          renderActor(playerActor, deltaSeconds, frozen);
+        }
+        updateFollowers(deltaSeconds, frozen);
 
         rescueNearbyFriends();
         checkHomeArrivals();
 
         const goalReady = currentStage().mode !== 'rescue' || rescuedCount === FRIEND_DEFS.length;
-        if (goalReady && currentStage().goal) {
-          const goalDistance = Math.hypot(playerPosition.x - currentStage().goal.x, playerPosition.y - currentStage().goal.y);
-          if (goalDistance <= currentStage().goal.radius) completeStage();
+        if (goalReady && currentStage().goal && !returning) {
+          if (distanceBetween(playerActor.position, currentStage().goal) <= currentStage().goal.radius) completeStage();
         }
       }
 
@@ -838,6 +931,7 @@
         lastFrame = now;
         updateGirl(deltaSeconds);
         if (phase !== PHASE.COMPLETE) updateMovement(deltaSeconds);
+        else if (enteringHome) updateEntering(deltaSeconds);
         if (now >= phaseEndsAt && phase !== PHASE.COMPLETE) {
           if (phase === PHASE.AWAY) beginWarning(now);
           else if (phase === PHASE.WARNING) beginWatching(now);
@@ -853,7 +947,7 @@
         cancelAnimationFrame(animationId);
         window.clearTimeout(transitionTimer);
         stageIndex = nextStageIndex; stageClear.hidden = true; pointerHeld = false; activePointerId = null;
-        caughtThisTurn = false; lastFrame = 0; walkClock = 0; girlClock = 0;
+        caughtThisTurn = false; lastFrame = 0; girlClock = 0;
         applyStage(); beginAway(performance.now());
         const voice = stageIndex === 0
           ? 'たからばこへ すすもう'
@@ -865,7 +959,7 @@
       }
 
       function startGame() {
-        prepareAudio(); startScreen.hidden = true; resultScreen.hidden = true; playScreen.hidden = false; startStage(0);
+        prepareAudio(); startScreen.hidden = true; resultScreen.hidden = true; playScreen.hidden = false; startStage(firstStage);
       }
 
       function pressStart(event) {
@@ -902,6 +996,7 @@
         if (document.hidden) { pointerHeld = false; activePointerId = null; }
         lastFrame = 0;
       });
+      resetTrail(STAGES[0].start);
       createFriends();
       createHomeGoals();
     })();

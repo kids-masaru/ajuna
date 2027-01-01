@@ -20,7 +20,7 @@
     friendStrip: loadImage('forestflight_friends_v2.png', '森の仲間専用画像'),
     girl: loadImage('forestflight_girl_motion_v2.png', '女の子の動き画像'),
     top: loadImage('forestflight_spin_v2.png', 'コマの動き画像'),
-    topSpin: loadImage('forestflight_spin_horizontal_v3.png', 'コマの横回転画像'),
+    topSpin: loadImage('forestflight_spin_horizontal_v4.webp', 'コマの横回転画像'),
     effects: loadImage('forestflight_effects_v2.png', '演出画像')
   };
 
@@ -37,6 +37,25 @@
     { x: .73, width: .27 }
   ];
 
+  // 女の子の各ポーズの「頭のまん中(x)」と「体のいちばん下(y)」。300pxのコマの中での位置。
+  // 元の絵はポーズごとに位置がずれているので、ここを基準に描いて、ポーズが変わっても体が飛ばないようにする。
+  const GIRL_ANCHORS = [
+    [[152.5, 250], [145, 254], [138, 253]],
+    [[152.5, 231], [124.5, 238], [126, 225]],
+    [[170.5, 219], [137.5, 221], [125, 235]]
+  ];
+  // 止まっているコマ・よろけるコマの絵の「左右のまん中(x)」と「先っぽ(y)」。
+  const STILL_TOP_ANCHORS = [
+    [[174.5, 258], [151, 260], [125, 261]],
+    [[167.5, 220], [136, 221], [122, 231]]
+  ];
+  // 回るコマ（v4）は全コマの軸と先っぽをそろえてある。先っぽと、女の子が座る面の高さ（コマの大きさに対する割合）。
+  const TOP_TIP = 296 / 300;
+  const TOP_SEAT = 152 / 300;
+  const TAKEOFF_TIME = 3.1;
+  // 確認用：アドレスに ?start=takeoff か ?start=landing を付けると、その場面から始められる。
+  const qaStart = new URLSearchParams(window.location.search).get('start');
+
   // 3つの遊びを1本のアニメーションループでつなぎ、画面遷移時の読み込み待ちをなくす。
   const state = {
     width: 960,
@@ -52,7 +71,14 @@
     outcome: '',
     pointerId: null,
     pointerHeld: false,
-    player: { x: 480, y: 250, targetX: 480, targetY: 250, vx: 0, vy: 0, radius: 34 },
+    player: { x: 480, y: 250, targetX: 480, targetY: 250, vx: 0, vy: 0, tilt: 0, radius: 34 },
+    topPhase: 0,
+    topRate: 11,
+    cheerUntil: 0,
+    wobbleAt: -9,
+    trailAt: 0,
+    landingFrom: { x: 0, y: 0 },
+    landingAt: { x: 0, y: 0, approach: 0 },
     entities: [],
     particles: [],
     collected: 0,
@@ -174,7 +200,9 @@
     state.landingFailures = 0;
     state.collected = 0;
     state.lastFrame = 0;
-    beginSpin();
+    if (qaStart === 'takeoff') beginTakeoff();
+    else if (qaStart === 'landing') { beginFlight(); state.phaseTime = 25.5; state.spawnAt = 99; state.hazardAt = 99; state.friendIndex = 9; }
+    else beginSpin();
     cancelAnimationFrame(state.animationId);
     state.animationId = requestAnimationFrame(frame);
   }
@@ -233,9 +261,11 @@
     state.hazardAt = 1.8;
     state.friendIndex = 0;
     state.shieldUntil = 0;
-    const startX = state.width * .24;
-    const startY = state.height * .54;
-    Object.assign(state.player, { x: startX, y: startY, targetX: startX, targetY: startY, vx: 0, vy: 0 });
+    // 飛び立った場所からそのまま続けて、ふわっと左の定位置へ流れていく（場面が変わっても、こまが飛ばない）。
+    const from = takeoffEnd();
+    Object.assign(state.player, { x: from.x, y: from.y, targetX: state.width * .28, targetY: state.height * .52, vx: -60, vy: 0, tilt: 0 });
+    state.trailAt = 0;
+    state.wobbleAt = -9;
   }
 
   function beginLanding() {
@@ -245,6 +275,7 @@
     state.pointerHeld = false;
     state.pointerId = null;
     state.entities = [];
+    state.landingFrom = { x: state.player.x, y: state.player.y };
     setHud(2);
     speak('ひかる ところで タッチ！');
   }
@@ -258,6 +289,8 @@
     if (state.phase !== 'landing') return;
     const targetProgress = .69;
     const difference = state.landingProgress - targetProgress;
+    state.landingAt = landingPose(state.landingProgress);
+    state.landingAt.approach = Math.min(1, Math.max(0, state.landingProgress));
     state.phase = 'landingResult';
     state.phaseTime = 0;
     if (!forcedLate && Math.abs(difference) <= landingWindow()) state.outcome = 'good';
@@ -299,7 +332,7 @@
       return;
     }
     if (state.phase === 'takeoff') {
-      if (state.phaseTime > 2.65) beginFlight();
+      if (state.phaseTime > TAKEOFF_TIME) beginFlight();
       return;
     }
     if (state.phase === 'flight') {
@@ -329,33 +362,44 @@
     }
     if (state.phase === 'landingResult') {
       // 着地失敗時は飛行をやり直さず、着地場面だけを短く再挑戦できるようにする。
-      if (state.outcome === 'good' && state.phaseTime > 2.15) finishGame();
-      else if (state.outcome !== 'good' && state.phaseTime > 1.35) beginLanding();
+      if (state.outcome === 'good' && state.phaseTime > 2.9) finishGame();
+      else if (state.outcome !== 'good' && state.phaseTime > 1.7) { state.player.x = state.width * .2; state.player.y = state.height * .4; beginLanding(); }
     }
   }
 
   function updatePlayer(delta) {
     const player = state.player;
-    if (state.pointerHeld) {
-      // 指へ瞬間移動せず、少し遅れて追いつくことで飛んでいる重さと勢いを見せる。
-      const follow = 1 - Math.pow(.001, delta);
-      player.x += (player.targetX - player.x) * follow;
-      player.y += (player.targetY - player.y) * follow;
-      player.vx = (player.targetX - player.x) * 4;
-      player.vy = (player.targetY - player.y) * 4;
-    } else {
-      player.vx *= Math.pow(.035, delta);
-      player.vy *= Math.pow(.035, delta);
-      player.x += player.vx * delta;
-      player.y += player.vy * delta;
-    }
+    // ばねで引っぱられるように指を追う。少し行きすぎて ふわっと戻るので、空に浮かんだこまに乗っている重さが出る。
+    const stiffness = state.pointerHeld ? 46 : 13;
+    const damping = state.pointerHeld ? 11 : 6.5;
+    player.vx += ((player.targetX - player.x) * stiffness - player.vx * damping) * delta;
+    player.vy += ((player.targetY - player.y) * stiffness - player.vy * damping) * delta;
+    player.x += player.vx * delta;
+    player.y += player.vy * delta;
+    // 進む向きへ、こまと女の子がいっしょに傾く。
+    const lean = Math.max(-.2, Math.min(.2, player.vx / 1500 + player.vy / 5200));
+    player.tilt += (lean - player.tilt) * Math.min(1, delta * 7);
     clampPlayer();
+    // こまの先から、光のつぶを後ろへ流す。
+    if (state.phaseTime >= state.trailAt) {
+      state.trailAt = state.phaseTime + .07;
+      const size = riderSizes();
+      state.particles.push({
+        x: player.x - 10 + Math.random() * 20, y: player.y + size.top * .42, vx: -170 - Math.random() * 90, vy: -20 + Math.random() * 40,
+        life: .45 + Math.random() * .25, rotation: Math.random() * 6, color: Math.random() < .5 ? '#fff4a8' : '#c9f3b4'
+      });
+    }
   }
 
   function clampPlayer() {
     const player = state.player;
-    player.x = Math.max(75, Math.min(state.width - 75, player.x));
-    player.y = Math.max(92, Math.min(state.height - 75, player.y));
+    const size = riderSizes();
+    // こまの先っぽと女の子の頭が、画面の外へ出ない範囲にとどめる。
+    const minX = 80, maxX = state.width - 80, minY = size.girl * .55, maxY = state.height - size.top * .62;
+    if (player.x < minX) { player.x = minX; player.vx = Math.max(0, player.vx); }
+    if (player.x > maxX) { player.x = maxX; player.vx = Math.min(0, player.vx); }
+    if (player.y < minY) { player.y = minY; player.vy = Math.max(0, player.vy); }
+    if (player.y > maxY) { player.y = maxY; player.vy = Math.min(0, player.vy); }
   }
 
   function spawnSeed() {
@@ -403,6 +447,7 @@
     state.collected += 1;
     scatter(entity.x, entity.y, '#ffe369', 16);
     setHud(1);
+    state.cheerUntil = state.phaseTime + .8;
     playTone(900 + Math.min(state.collected, 6) * 35, .17);
   }
 
@@ -410,8 +455,10 @@
     if (now < state.shieldUntil) return;
     entity.dead = true;
     state.shieldUntil = now + 1700;
-    state.player.x = Math.max(80, state.player.x - 80);
-    state.player.targetX = state.player.x;
+    // ぱっと場所を変えず、後ろへ押されて ぐらっと揺れる。
+    state.player.vx -= 430;
+    state.player.targetX = Math.max(80, state.player.targetX - 90);
+    state.wobbleAt = state.phaseTime;
     scatter(state.player.x, state.player.y, '#b9efff', 20);
     playTone(185, .25, 'triangle');
     try {
@@ -472,15 +519,117 @@
     context.restore();
   }
 
-  function drawHorizontalSpinTop(centerX, centerY, size, framesPerSecond = 11, alpha = 1) {
-    // 画像全体を傾けず、6枚の周方向差分を切り替えて本物のコマらしい横回転に見せる。
-    if (!images.topSpin.complete || !images.topSpin.naturalWidth) {
+  function clamp01(value) { return Math.max(0, Math.min(1, value)); }
+  function ease(value) { const t = clamp01(value); return t * t * (3 - 2 * t); }
+  function mix(from, to, amount) { return from + (to - from) * amount; }
+
+  // 女の子を「頭のまん中・体のいちばん下」を基準に描く。size は1コマ（300px）を描く大きさ。
+  function drawGirl(column, row, x, bottomY, size, rotation = 0, alpha = 1) {
+    const image = images.girl;
+    if (!image.complete || !image.naturalWidth) return;
+    const cell = image.naturalWidth / 3;
+    const scale = size / 300;
+    const [anchorX, anchorY] = GIRL_ANCHORS[row][column];
+    context.save();
+    context.globalAlpha = alpha;
+    context.translate(x, bottomY);
+    context.rotate(rotation);
+    // 下のコマの絵がはみ出している素材があるので、体のいちばん下までだけを切り出す。
+    context.drawImage(image, column * cell, row * cell, cell, anchorY * cell / 300, -anchorX * scale, -anchorY * scale, size, anchorY * scale);
+    context.restore();
+  }
+
+  // 止まっているコマ・よろけるコマを、先っぽを基準に描く。
+  function drawStillTop(column, row, x, tipY, size, rotation = 0) {
+    const image = images.top;
+    if (!image.complete || !image.naturalWidth) return;
+    const cellWidth = image.naturalWidth / 3;
+    const cellHeight = image.naturalHeight / 2;
+    const scale = size / 300;
+    const [anchorX, anchorY] = STILL_TOP_ANCHORS[row][column];
+    context.save();
+    context.translate(x, tipY);
+    context.rotate(rotation);
+    context.drawImage(image, column * cellWidth, row * cellHeight, cellWidth, cellHeight, -anchorX * scale, -anchorY * scale, size, size);
+    context.restore();
+  }
+
+  // 回るコマを、先っぽを基準に描く。6枚の絵を前後で重ねながら切り替えるので、かくかくせず なめらかに回って見える。
+  function drawSpinTop(x, tipY, size, framesPerSecond = 11, alpha = 1, tilt = 0) {
+    state.topRate = framesPerSecond;
+    const image = images.topSpin;
+    if (!image.complete || !image.naturalWidth) {
       // 新素材だけが読めない場合も、旧素材の直立コマを表示して遊びを続けられるようにする。
-      drawCell(images.top, 3, 2, 2, 0, centerX, centerY, size, 0, alpha);
+      drawStillTop(2, 0, x, tipY, size, tilt);
       return;
     }
-    const frameIndex = Math.floor(performance.now() * framesPerSecond / 1000) % 6;
-    drawCell(images.topSpin, 3, 2, frameIndex % 3, Math.floor(frameIndex / 3), centerX, centerY, size, 0, alpha);
+    const cell = image.naturalWidth / 6;
+    const index = Math.floor(state.topPhase) % 6;
+    const blend = clamp01((state.topPhase - Math.floor(state.topPhase) - .35) / .65);
+    context.save();
+    context.translate(x, tipY);
+    context.rotate(tilt);
+    context.globalAlpha = alpha;
+    context.drawImage(image, index * cell, 0, cell, image.naturalHeight, -size / 2, -size * TOP_TIP, size, size);
+    if (blend > 0) {
+      context.globalAlpha = alpha * blend;
+      context.drawImage(image, ((index + 1) % 6) * cell, 0, cell, image.naturalHeight, -size / 2, -size * TOP_TIP, size, size);
+    }
+    context.restore();
+  }
+
+  // こまの下で回る風のうず。こまが風に乗って浮いていることが伝わる。
+  function drawWhirl(x, y, size, strength) {
+    const image = images.effects;
+    if (strength <= 0 || !image.complete || !image.naturalWidth) return;
+    const cellWidth = image.naturalWidth / 3;
+    const cellHeight = image.naturalHeight / 2;
+    context.save();
+    context.globalAlpha = .55 * strength;
+    context.translate(x, y);
+    context.scale(1, .3);
+    context.rotate(-state.phaseTime * 6);
+    context.drawImage(image, cellWidth, 0, cellWidth, cellHeight, -size / 2, -size / 2, size, size);
+    context.restore();
+  }
+
+  function riderSizes() {
+    return { top: Math.min(230, state.height * .56), girl: Math.min(196, state.height * .48) };
+  }
+
+  // こまに乗った女の子をまとめて描く。x・y は全体のまん中。
+  // こまを大きく、女の子をその上に座らせ、同じ傾き・同じゆれで動かすので「乗っている」ように見える。
+  function drawRider(x, y, options = {}) {
+    const size = riderSizes();
+    const tilt = options.tilt || 0;
+    const bob = Math.sin(state.phaseTime * 2.7) * 4 * (options.bob === undefined ? 1 : options.bob);
+    const seatY = y + size.girl * .12 + bob + (options.dip || 0);
+    const tipY = seatY + size.top * (TOP_TIP - TOP_SEAT);
+    drawWhirl(x, tipY + 2, size.top * 1.05, options.whirl === undefined ? 1 : options.whirl);
+    context.save();
+    // こまのおなかのあたりを中心に、全体を傾ける。
+    context.translate(x, seatY + size.top * .22);
+    context.rotate(tilt);
+    context.translate(-x, -(seatY + size.top * .22));
+    drawSpinTop(x, tipY, size.top, options.rate || 13);
+    const pose = options.pose === 'cheer' ? [2, 1] : options.pose === 'balance' ? [1, 2] : [1, 1];
+    // 女の子はこまより少し大きく傾き、少し遅れて上下する（体をあずけている感じ）。
+    const girlBob = Math.sin(state.phaseTime * 2.7 - .7) * 1.5 * (options.bob === undefined ? 1 : options.bob);
+    drawGirl(pose[0], pose[1], x - size.girl * .05, seatY + size.girl * (pose[1] === 2 ? .1 : .075) + girlBob, size.girl, tilt * .45 + (options.lean || 0));
+    context.restore();
+  }
+
+  // 飛び立ちの最後に、こまがいる場所（飛行はここから続ける）。
+  function takeoffEnd() { return { x: state.width * .5, y: state.height * .4 }; }
+
+  // 着地の場面で、進み具合に対するこまの場所。飛行の最後の場所から、なめらかに着地の道へ入る。
+  function landingPose(progress) {
+    const groundY = state.height * .72;
+    const arc = Math.sin(Math.min(1, progress) * Math.PI);
+    const pathX = state.width * (.68 + (progress - .69) * .87);
+    const pathY = groundY - state.height * .17 - arc * state.height * .25;
+    const join = ease(progress / .34);
+    return { x: mix(state.landingFrom.x, pathX, join), y: mix(state.landingFrom.y, pathY, join) };
   }
 
   function drawSpinScene() {
@@ -488,17 +637,18 @@
     const topX = state.width * .53;
     const groundY = state.height * .69;
     const girlSize = Math.min(230, state.height * .58);
-    drawCell(images.girl, 3, 3, 2, 0, state.width * .29, groundY - girlSize * .26, girlSize);
+    drawGirl(2, 0, state.width * .27, groundY + girlSize * .083, girlSize);
 
     const topSize = Math.min(190, state.height * .46);
+    const tipY = groundY + topSize * .38;
     if (state.phase === 'spinResult' && state.outcome === 'good') {
-      drawHorizontalSpinTop(topX, groundY, topSize, 10);
+      drawSpinTop(topX, tipY, topSize, 10);
     } else {
       let topColumn = 0;
       let topRow = 0;
       if (state.phase === 'spinResult' && state.outcome === 'weak') { topColumn = Math.floor(state.phaseTime * 7) % 2; topRow = 1; }
       if (state.phase === 'spinResult' && state.outcome === 'strong') { topColumn = 2; topRow = 1; }
-      drawCell(images.top, 3, 2, topColumn, topRow, topX, groundY, topSize);
+      drawStillTop(topColumn, topRow, topX, tipY, topSize * 1.13);
     }
     if (state.phase === 'spin') drawTimingMeter(state.spinValue, spinWindow(), false);
   }
@@ -543,27 +693,54 @@
   }
 
   function drawTakeoff() {
-    drawBackground(0, .62);
-    const progress = Math.min(1, state.phaseTime / 2.65);
-    const topX = state.width * (.53 + progress * .15);
-    const topY = state.height * (.69 - Math.max(0, progress - .52) * .76);
-    drawHorizontalSpinTop(topX, topY, Math.min(180, state.height * .44), 11);
+    // 走る → しゃがむ → とびのる → こまが しずんで うける → いっしょに上がる、を切れ目なくつなぐ。
+    const time = state.phaseTime;
+    const size = riderSizes();
+    const rise = ease((time - 2.05) / (TAKEOFF_TIME - 2.05));
+    drawBackground(0, .66 - rise * .1);
+    const groundY = state.height * .69;
+    const smallTop = Math.min(190, state.height * .46);
+    const grow = ease(time / 1.0);
+    const topSize = mix(smallTop, size.top, grow);
+    const hoverTipY = groundY + smallTop * .38 - grow * state.height * .07;
+    const topX = state.width * (.53 + grow * .03);
+    const hoverSeatY = hoverTipY - size.top * (TOP_TIP - TOP_SEAT);
+    const hoverY = hoverSeatY - size.girl * .12;
+    const bigGirl = Math.min(230, state.height * .58);
+    const footY = groundY + bigGirl * .083;
+    const runEndX = state.width * .41;
+    const landTime = 1.85;
 
-    const girlSize = Math.min(230, state.height * .58);
-    let girlColumn = Math.floor(state.phaseTime * 8) % 2;
-    let girlRow = 0;
-    let girlX = state.width * (.23 + Math.min(progress / .55, 1) * .26);
-    let girlY = state.height * .56;
-    if (progress > .5 && progress <= .68) { girlColumn = 2; girlRow = 0; }
-    if (progress > .68) {
-      girlColumn = progress < .82 ? 0 : 1;
-      girlRow = 1;
-      const jump = Math.sin(Math.min(1, (progress - .68) / .32) * Math.PI);
-      girlX = state.width * (.49 + (progress - .68) * .58);
-      girlY = state.height * (.5 - jump * .23);
+    if (time < landTime) {
+      drawWhirl(topX, hoverTipY + 2, topSize * 1.05, grow);
+      drawSpinTop(topX, hoverTipY, topSize, 11);
+      if (time < 1) {
+        const step = time * 9;
+        const runX = mix(state.width * .27, runEndX, time / 1);
+        drawGirl(Math.floor(step) % 2, 0, runX, footY - Math.abs(Math.sin(step * Math.PI)) * 5, bigGirl, .04);
+      } else if (time < 1.25) {
+        drawGirl(2, 0, runEndX, footY, bigGirl);
+      } else {
+        const jump = (time - 1.25) / (landTime - 1.25);
+        const girlSize = mix(bigGirl, size.girl, ease(jump));
+        const toY = hoverSeatY + size.girl * .075;
+        const jumpX = mix(runEndX, topX - size.girl * .05, jump);
+        const jumpY = mix(footY, toY, jump) - Math.sin(jump * Math.PI) * state.height * .2;
+        drawGirl(0, 1, jumpX, jumpY, girlSize, -.18 * (1 - jump));
+      }
+      return;
     }
-    drawCell(images.girl, 3, 3, girlColumn, girlRow, girlX, girlY, girlSize, 0);
-    if (progress > .72) drawSpeedLines(.4 + progress * .5);
+    // 乗った瞬間に こまが少ししずんで、ばねのように戻る。
+    const since = time - landTime;
+    const dip = 15 * Math.exp(-5 * since) * Math.sin(13 * since + .4);
+    const end = takeoffEnd();
+    if (rise > .15) drawSpeedLines(rise);
+    drawRider(mix(topX, end.x, rise), mix(hoverY, end.y, rise), { dip, bob: ease(since / .6), tilt: -.07 * Math.sin(rise * Math.PI), pose: since > .45 ? 'cheer' : 'sit' });
+    const fade = clamp01((time - (TAKEOFF_TIME - .32)) / .32);
+    if (fade > 0) {
+      context.fillStyle = `rgba(255,255,255,${fade * .9})`;
+      context.fillRect(0, 0, state.width, state.height);
+    }
   }
 
   function drawFlight(now) {
@@ -583,6 +760,12 @@
       else drawCloud(entity);
     });
     drawFlyingPlayer(now);
+    // 飛び立ちの白い光から、ふわっと空の景色へ切り替える。
+    const fade = 1 - clamp01(state.phaseTime / .45);
+    if (fade > 0) {
+      context.fillStyle = `rgba(255,255,255,${fade * .9})`;
+      context.fillRect(0, 0, state.width, state.height);
+    }
   }
 
   function drawParallax() {
@@ -618,11 +801,7 @@
 
   function drawFlyingPlayer(now) {
     const player = state.player;
-    const bob = Math.sin(now / 110) * 4;
-    const tilt = Math.max(-.12, Math.min(.12, (player.targetY - player.y) / 260));
-    const topSize = Math.min(165, state.height * .38);
-    const girlSize = Math.min(220, state.height * .54);
-    const girlFrame = player.targetY < player.y - 9 ? 2 : player.targetY > player.y + 9 ? 0 : 1;
+    const size = riderSizes();
     if (now < state.shieldUntil) {
       context.save();
       context.strokeStyle = 'rgba(183,249,255,.92)';
@@ -630,13 +809,14 @@
       context.shadowColor = '#c6fbff';
       context.shadowBlur = 20;
       context.beginPath();
-      context.arc(player.x, player.y, girlSize * .34 + Math.sin(now / 80) * 4, 0, Math.PI * 2);
+      context.arc(player.x, player.y + size.top * .08, size.top * .5 + Math.sin(now / 80) * 4, 0, Math.PI * 2);
       context.stroke();
       context.restore();
     }
-    // 女の子とコマを別々に描き、コマだけを横回転させても女の子が回らないようにする。
-    drawHorizontalSpinTop(player.x, player.y + topSize * .23 + bob, topSize, 12);
-    drawCell(images.girl, 3, 3, girlFrame, 1, player.x, player.y - girlSize * .12 + bob, girlSize, tilt);
+    // 雲に当たったあとは、ぐらぐらっと揺れてから落ち着く。
+    const sinceHit = state.phaseTime - state.wobbleAt;
+    const wobble = sinceHit < 1.2 ? Math.sin(sinceHit * 21) * .2 * Math.exp(-3.6 * sinceHit) : 0;
+    drawRider(player.x, player.y, { tilt: player.tilt + wobble, pose: state.phaseTime < state.cheerUntil ? 'cheer' : 'sit' });
   }
 
   function drawLanding() {
@@ -647,37 +827,61 @@
     const groundY = state.height * .72;
     const targetSize = Math.min(180, state.height * .45) * (1 + Math.sin(state.phaseTime * 5) * .05);
     drawCell(images.effects, 3, 2, 2, 1, targetX, groundY, targetSize, 0, .92);
-
-    const topX = state.width * (.08 + state.landingProgress * .87);
-    const arc = Math.sin(Math.min(1, state.landingProgress) * Math.PI);
-    const topY = groundY - 28 - arc * state.height * .44;
-    const topSize = Math.min(160, state.height * .39);
-    const girlSize = Math.min(215, state.height * .53);
-    drawHorizontalSpinTop(topX, topY + topSize * .18, topSize, 11);
-    drawCell(images.girl, 3, 3, state.landingProgress < .69 ? 2 : 0, 1, topX, topY - girlSize * .16, girlSize, 0);
+    const pose = landingPose(state.landingProgress);
+    const ahead = landingPose(state.landingProgress + .02);
+    const tilt = Math.max(-.16, Math.min(.16, (ahead.y - pose.y) / Math.max(1, ahead.x - pose.x) * .3));
+    drawRider(pose.x, pose.y, { tilt, pose: state.landingProgress < .45 ? 'cheer' : 'sit' });
     const windowSize = landingWindow();
     drawTimingMeter(state.landingProgress, { start: .69 - windowSize, end: .69 + windowSize }, true);
   }
 
   function drawLandingResult() {
-    drawBackground(2, .66, .74, .8);
+    const size = riderSizes();
+    const time = state.phaseTime;
+    // 背景も、押したときの見え方から続けて近づける（景色が飛ばない）。
+    const approach = mix(state.landingAt.approach || 0, 1, ease(time / .6));
+    drawBackground(2, .62 + approach * .04, .84 - approach * .1, .3 + approach * .5);
     const targetX = state.width * .68;
     const groundY = state.height * .72;
-    const topSize = Math.min(175, state.height * .43);
-    const girlSize = Math.min(230, state.height * .58);
-    if (state.outcome === 'good') {
-      drawCell(images.effects, 3, 2, 0, 0, targetX, groundY - 24, Math.min(240, state.height * .62), state.phaseTime * .4, .9);
-      if (state.phaseTime < 1.2) drawHorizontalSpinTop(targetX, groundY, topSize, Math.max(2, 10 - state.phaseTime * 6));
-      else drawCell(images.top, 3, 2, 0, 0, targetX, groundY, topSize);
-      const frame = state.phaseTime < 1.1 ? 1 : 2;
-      drawCell(images.girl, 3, 3, frame, 2, targetX, groundY - girlSize * .27, girlSize);
+    const groundTipY = groundY + size.top * .2;
+    const groundSeatY = groundTipY - size.top * (TOP_TIP - TOP_SEAT);
+    const groundCenterY = groundSeatY - size.girl * .12;
+    const good = state.outcome === 'good';
+    const early = state.outcome === 'early';
+    const restX = good ? targetX : targetX + (early ? -state.width * .17 : state.width * .16);
+    // 押した場所から着地の場所まで、すっと降りる（場所が ぱっと変わらない）。
+    const descend = ease(time / .45);
+    const x = mix(state.landingAt.x, restX, descend);
+    const y = mix(state.landingAt.y, groundCenterY, descend);
+    if (good) {
+      drawCell(images.effects, 3, 2, 0, 0, targetX, groundY - 24, Math.min(240, state.height * .62), time * .4, .9 * descend);
+      const slow = clamp01((time - .45) / 1.0);
+      const rate = 12 * (1 - slow) * (1 - slow);
+      if (time < 1.5) {
+        // 回転がゆっくりになる間、女の子は手を広げてバランスを取る。
+        const sway = Math.sin(time * 9) * .06 * (1 - slow);
+        drawRider(x, y, { rate, whirl: 1 - slow, bob: 1 - descend, pose: time < .45 ? 'sit' : 'balance', lean: sway, dip: time < .45 ? 0 : 9 * Math.exp(-6 * (time - .45)) * Math.sin(14 * (time - .45)) });
+        return;
+      }
+      drawSpinTop(targetX, groundTipY, size.top, 0);
+      const bigGirl = Math.min(215, state.height * .53);
+      const standX = targetX + size.top * .78;
+      const standY = groundTipY + 6;
+      if (time < 2.0) {
+        // ぴょんと こまから とびおりる。
+        const hop = (time - 1.5) / .5;
+        drawGirl(0, 1, mix(targetX - size.girl * .05, standX, hop), mix(groundSeatY + size.girl * .075, standY, hop) - Math.sin(hop * Math.PI) * state.height * .13, mix(size.girl, bigGirl, hop), .1 * (1 - hop));
+      } else {
+        const cheer = Math.abs(Math.sin((time - 2.0) * 7)) * 7 * Math.exp(-2 * (time - 2.0));
+        drawGirl(2, 2, standX, standY - cheer, bigGirl);
+      }
       return;
     }
-    const early = state.outcome === 'early';
-    const x = targetX + (early ? -state.width * .17 : state.width * .16);
-    if (!early) drawCell(images.effects, 3, 2, 1, 1, x, groundY, Math.min(210, state.height * .53), 0, .9);
-    drawCell(images.top, 3, 2, early ? Math.floor(state.phaseTime * 7) % 2 : 2, 1, x, groundY, topSize);
-    drawCell(images.girl, 3, 3, 1, 2, x - (early ? 25 : -20), groundY - girlSize * .25, girlSize, early ? -.08 : .08);
+    if (time < .45) { drawRider(x, y, { bob: 1 - descend, tilt: early ? -.1 : .12 }); return; }
+    const since = time - .45;
+    if (!early) drawCell(images.effects, 3, 2, 1, 1, restX, groundY, Math.min(210, state.height * .53), 0, .9);
+    drawStillTop(early ? Math.floor(since * 7) % 2 : 2, 1, restX, groundTipY, size.top * 1.13);
+    drawGirl(1, 2, restX - (early ? 25 : -20), groundSeatY + size.girl * .1 + 8, size.girl, (early ? -.08 : .08) + Math.sin(since * 10) * .04 * Math.exp(-2 * since));
   }
 
   function drawSeed(entity) {
@@ -755,6 +959,10 @@
     const delta = state.lastFrame ? Math.min(.034, (now - state.lastFrame) / 1000) : 0;
     state.lastFrame = now;
     hideFlashWhenReady(now);
+    // いまの場面を画面の部品にも書いておく（自動の確認で使う）。
+    if (canvas.dataset.phase !== state.phase) canvas.dataset.phase = state.phase;
+    // こまの回転は、場面ごとの速さを足し上げて進める（速さが変わっても絵が飛ばない）。
+    state.topPhase += delta * state.topRate;
     update(delta, now);
     drawScene(now);
     if (state.phase !== 'finished') state.animationId = requestAnimationFrame(frame);
