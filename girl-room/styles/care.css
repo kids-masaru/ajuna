@@ -188,3 +188,7 @@
   .finish-banner__card { width: min(60vw, 430px); padding: 18px; }
   .finish-banner__sparkle { width: 74px; height: 74px; }
 }
+
+/* 声の出どころの表示（VOICEVOX の決まり）。タイトルの右上に小さく出す（「はじめる」と重ならない場所）。 */
+.voice-credit { position: absolute; z-index: 5; left: 92px; right: 12px; top: calc(var(--safe-top) + 4px); margin: 0; text-align: right; line-height: 1.5; font-size: 10px; color: #8a6470; opacity: .85; pointer-events: none; }
+

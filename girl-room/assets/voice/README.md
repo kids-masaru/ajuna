@@ -55,6 +55,11 @@
 - ゲームのどこかに「VOICEVOX：声の名前」を表示する（下の「使った声」を見て入れる）。
 - うまくいったら、同じやり方をカルタ・ひらがな・お買い物・お世話などへ広げる（せりふの数が多いので、別の作業として一覧を作る）。
 
-## 使った声
+## 使った声（2027-01-01 決定）
 
-（まだ決まっていない。決めたらここに書く。例：`VOICEVOX：〇〇`、女の子＝〇〇（番号 n）、店員さん＝〇〇（番号 n）、速さ 0.92）
+- 作った場所：デスクトップの VOICEVOX ENGINE 0.27.0（`~/voicevox-engine/`）。台本は `girl-room/tools/make_voice.py`（`~/dev-venvs/ajuna-voice/bin/python` で動かす）。上の「ノートPCで行う」手順は使わなかった。
+- 女の子：**VOICEVOX:春日部つむぎ**（ノーマル、番号 8）
+- 店員さん：**VOICEVOX:四国めたん**（ノーマル、番号 2）
+- 速さ 0.95、抑揚 1.15、mp3 64kbps。
+- どちらも「VOICEVOX:声の名前」と書けば使える決まり。タイトル画面の下はしに表示している。
+- 作り直すとき：VOICEVOX を `~/voicevox-engine/engine/run --host 127.0.0.1 --port 50021` で起動し、`make_voice.py lines girl-room/assets/voice/lines.json girl-room/assets/voice girl=8 clerk=2`。終わったら止める。ファイル名の番号（v1）を上げるのを忘れない。
