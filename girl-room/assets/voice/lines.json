@@ -15,5 +15,6 @@
   {"file": "cook-pan-v1", "who": "girl", "text": "フライパンに いれよう", "yomi": "フライパンに、いれよう！"},
   {"file": "cook-flip-v1", "who": "girl", "text": "ひっくりかえそう", "yomi": "ひっくりかえそう！"},
   {"file": "cook-dekiagari-v1", "who": "girl", "text": "できあがり", "yomi": "できあがりー！"},
-  {"file": "itadakimasu-v1", "who": "girl", "text": "いただきます", "yomi": "いただきます！"}
+  {"file": "itadakimasu-v1", "who": "girl", "text": "いただきます", "yomi": "いただきます！"},
+  {"file": "futon-kakete-v1", "who": "girl", "text": "ふとんを かけてね", "yomi": "おふとんを、かけてね。"}
 ]

@@ -7,7 +7,7 @@ import sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-source = open(os.path.join(HERE, 'cut_green.py'), encoding='utf-8').read().replace('\nmain()\n', '\n')
+source = open(os.path.join(HERE, 'cut_green.py'), encoding='utf-8').read()
 tools = {}
 exec(source, tools)  # cut_green.py の「緑を透明にする」処理をそのまま使う
 

@@ -26,6 +26,12 @@
   var activityStage = document.getElementById('activity-stage');
   var sleepStars = document.getElementById('sleep-stars');
   var sleepZzz = document.getElementById('sleep-zzz');
+  var sleepScene = document.getElementById('sleep-scene');
+  var sleepBed = document.getElementById('sleep-bed');
+  var sleepCover = document.getElementById('sleep-cover');
+  var sleepEdgeLine = document.getElementById('sleep-edge');
+  var sleepHint = document.getElementById('sleep-hint');
+  var sleepWalker = document.getElementById('sleep-walker');
   var finishBanner = document.getElementById('finish-banner');
   var finishText = document.getElementById('finish-text');
   var shoppingScreen = document.getElementById('shopping-screen');
@@ -66,6 +72,8 @@
   // 0〜2は色ちがいの靴、3は「はだし」。
   var SHOE_FILTERS = ['none', 'hue-rotate(88deg) saturate(1.7) brightness(1.32)', 'hue-rotate(-66deg)', 'none'];
   var BAREFOOT = 3;
+  // 服の6番目はパジャマ。くつは はかず、いつも はだし。
+  var PAJAMA = 5;
   var CARE_ASSETS = {
     food: './assets/character/care/eating-v2.webp',
     bath: './assets/character/care/bath-tub-v1.webp',
@@ -155,7 +163,8 @@
     playPop: playPop,
     dressGirl: setLook,
     // いまの髪型と服（公園の遊びで同じ姿の絵を使うための名前）。
-    lookKey: function () { return HAIR_STYLES[state.selectedHair] + '-' + state.selectedOutfit; },
+    // パジャマの公園の絵は無いので、公園ではピンクの服の絵を使う。
+    lookKey: function () { return HAIR_STYLES[state.selectedHair] + '-' + (state.selectedOutfit === PAJAMA ? 0 : state.selectedOutfit); },
     returnToRoom: function () {
       roomScreen.classList.add('is-active');
       state.currentScreen = 'room';
@@ -673,12 +682,13 @@
   }
 
   function lookAsset(hair, outfit, barefoot) {
+    if (outfit === PAJAMA) return './assets/character/outfits/look-' + HAIR_STYLES[hair] + '-5-v1.webp';
     return './assets/character/outfits/look-' + HAIR_STYLES[hair] + '-' + outfit + (barefoot ? '-bare-v1.webp' : '-v3.webp');
   }
 
   // はだしのときは、靴の重ね絵を使わず、足を描いた別の絵に切り替える。
   function setLook(element) {
-    var barefoot = state.selectedShoes === BAREFOOT;
+    var barefoot = state.selectedShoes === BAREFOOT || state.selectedOutfit === PAJAMA;
     var art = 'url("' + lookAsset(state.selectedHair, state.selectedOutfit, barefoot) + '")';
     var shoes = element.querySelector('.shoe-art');
     element.style.backgroundImage = art;
@@ -723,9 +733,10 @@
       { label: 'きいろのふく', picture: 'dress-chip dress-chip--dots', color: '#fff0a9', shadow: '#dcaa43', dress: '#f4c83e' },
       { label: 'むらさきのふく', picture: 'dress-chip dress-chip--overalls', color: '#e5d8ff', shadow: '#9b80cc', dress: '#b99be7' },
       { label: 'みどりのふく', picture: 'dress-chip', color: '#d8f7e8', shadow: '#65b995', dress: '#78d2ae' },
-      { label: 'そらいろのふく', picture: 'dress-chip dress-chip--sailor', color: '#d8efff', shadow: '#6da7cd', dress: '#83bee6' }
+      { label: 'そらいろのふく', picture: 'dress-chip dress-chip--sailor', color: '#d8efff', shadow: '#6da7cd', dress: '#83bee6' },
+      { label: 'パジャマ', picture: 'dress-chip', color: '#ffe3ee', shadow: '#e08fb0', dress: '#f7a8c4' }
     ];
-    activityOptions.className = 'activity-options is-five';
+    activityOptions.className = 'activity-options is-five is-six';
     outfits.forEach(function (outfit, index) {
       var button = makeOption(outfit.label, outfit.picture, outfit.color, outfit.shadow);
       setOptionPhoto(button, lookAsset(state.selectedHair, index), 'look-preview');
@@ -937,21 +948,105 @@
     }, 260);
   }
 
-  function buildSleepOption() {
-    activityOptions.className = 'activity-options is-one';
-    var button = makeOption('ふとんをかける', 'blanket-preview', '#ffe1ec', '#e49ab6');
-    setOptionPhoto(button, BLANKET_ART, 'blanket-preview');
-    button.addEventListener('click', startSleep);
-    activityOptions.appendChild(button);
+  // ---- おやすみ：パジャマでお部屋に入る → ベッドに入る → 下からふとんを引き上げてかける → ねむる ----
+  var SLEEP_FOLD = 80;   // ふとんが たたんである所（ベッドの上からの％）
+  var SLEEP_CHIN = 40;   // ここまで引き上げたら「かけられた」
+  var sleepEdge = 100;
+  var sleepPointerId = null;
+  var sleepReady = false;
+
+  function bedArt(frame) {
+    return 'url("./assets/character/care/bed-' + HAIR_STYLES[state.selectedHair] + '-v1-' + frame + '.webp")';
   }
 
-  // ふとんをかけると、部屋が暗くなって眠り、朝になったら部屋へ戻る。
-  function startSleep() {
-    if (activityBusy) return;
+  function setSleepEdge(percent, smooth) {
+    sleepEdge = percent;
+    sleepCover.classList.toggle('is-smooth', !!smooth);
+    sleepEdgeLine.classList.toggle('is-smooth', !!smooth);
+    sleepCover.style.clipPath = 'inset(' + percent + '% 0 0 0)';
+    sleepEdgeLine.style.top = percent + '%';
+  }
+
+  function startSleepScene() {
+    var pajama = 'url("' + lookAsset(state.selectedHair, PAJAMA) + '")';
+    [1, 2, 3].forEach(function (frame) { new Image().src = bedArt(frame).slice(5, -2); });
+    sleepScene.hidden = false;
+    sleepBed.className = 'sleep-bed';
+    sleepBed.style.backgroundImage = bedArt(1);
+    sleepCover.style.backgroundImage = bedArt(3);
+    setSleepEdge(100, false);
+    sleepWalker.style.backgroundImage = pajama;
+    sleepWalker.className = 'sleep-walker is-walking';
+    sleepWalker.hidden = false;
     activityBusy = true;
-    activityOptions.replaceChildren();
-    setCharacterImage(CARE_ASSETS.futon, 'is-care', 'care-futon');
-    activityCharacter.classList.add('is-tucked');
+    // とことこ歩いてきて、ぴょんとベッドに入る。
+    [0, 1, 2, 3, 4].forEach(function (step) {
+      later(activityTimers, function () { playTone(420 + (step % 2) * 90, 0.06, 0); }, 250 + step * 330);
+    });
+    later(activityTimers, function () {
+      sleepWalker.className = 'sleep-walker is-hopping';
+      playTone(620, 0.1, 0);
+      playTone(820, 0.12, 0.12);
+    }, 1900);
+    later(activityTimers, function () {
+      sleepWalker.hidden = true;
+      sleepBed.style.backgroundImage = bedArt(2);
+      sleepBed.classList.add('is-landed');
+      playPop();
+    }, 2350);
+    later(activityTimers, function () {
+      activityBusy = false;
+      sleepReady = true;
+      sleepHint.hidden = false;
+      say('ふとんを かけてね');
+    }, 2900);
+  }
+
+  function sleepPercent(event) {
+    var rect = sleepBed.getBoundingClientRect();
+    return (event.clientY - rect.top) / rect.height * 100;
+  }
+
+  // たたんであるふとんのあたり（ベッドの下のほう）をつかんで、上へ引っぱる。
+  function pressBlanket(event) {
+    if (!sleepReady || activityBusy || sleepPointerId !== null || !event.isPrimary) return;
+    if (sleepPercent(event) < SLEEP_FOLD - 22) return;
+    event.preventDefault();
+    sleepPointerId = event.pointerId;
+    sleepHint.hidden = true;
+    sleepEdgeLine.hidden = false;
+    setSleepEdge(Math.min(SLEEP_FOLD, Math.max(30, sleepPercent(event))), false);
+    playTone(520, 0.08, 0);
+  }
+
+  function pullBlanket(event) {
+    if (sleepPointerId === null || event.pointerId !== sleepPointerId) return;
+    event.preventDefault();
+    var before = sleepEdge;
+    setSleepEdge(Math.min(SLEEP_FOLD, Math.max(30, sleepPercent(event))), false);
+    if (Math.floor(before / 8) !== Math.floor(sleepEdge / 8)) playTone(880 - sleepEdge * 5, 0.05, 0);
+  }
+
+  function releaseBlanket(event) {
+    if (sleepPointerId === null || event.pointerId !== sleepPointerId) return;
+    sleepPointerId = null;
+    sleepEdgeLine.hidden = true;
+    if (event.type === 'pointerup' && sleepEdge <= SLEEP_CHIN) {
+      sleepReady = false;
+      setSleepEdge(0, true);
+      fallAsleep();
+      return;
+    }
+    // とちゅうで はなしたら、ふとんは足もとへ戻る。
+    setSleepEdge(100, true);
+    sleepHint.hidden = false;
+    playTone(360, 0.12, 0);
+  }
+
+  // ふとんをかけたら、部屋が暗くなって眠り、朝になったら部屋へ戻る。
+  function fallAsleep() {
+    activityBusy = true;
+    sleepBed.classList.add('is-tucked');
     playPop();
     later(activityTimers, function () {
       activityScreen.classList.add('is-night');
@@ -961,7 +1056,7 @@
       playTone(520, 0.4, 0);
       playTone(440, 0.4, 0.45);
       playTone(390, 0.6, 0.9);
-    }, 800);
+    }, 900);
     later(activityTimers, function () {
       activityScreen.classList.remove('is-night');
       sleepStars.hidden = true;
@@ -969,7 +1064,7 @@
       playTone(660, 0.12, 0);
       playTone(880, 0.18, 0.11);
       finishActivity('おはよう');
-    }, 4600);
+    }, 4900);
   }
 
   function showLookOnActivity() {
@@ -1026,8 +1121,7 @@
       bathSponge.setAttribute('aria-label', 'はぶらしでみがく');
       bathSponge.hidden = false;
     } else if (activity === 'sleep') {
-      setCharacterImage(CARE_ASSETS.sleep, 'is-care', 'care-2');
-      buildSleepOption();
+      startSleepScene();
     }
     playPop();
   }
@@ -1074,6 +1168,12 @@
     bathSponge.style.bottom = '';
     sleepStars.hidden = true;
     sleepZzz.hidden = true;
+    sleepScene.hidden = true;
+    sleepWalker.hidden = true;
+    sleepHint.hidden = true;
+    sleepEdgeLine.hidden = true;
+    sleepPointerId = null;
+    sleepReady = false;
     finishBanner.hidden = true;
     activityDoneButton.hidden = true;
     activityScreen.classList.remove('is-night');
@@ -1201,6 +1301,11 @@
   // 口元の目印は顔の絵といっしょに動くよう、女の子の絵の中へ入れる。
   activityCharacter.appendChild(mouthTarget);
   updateRoomAppearance();
+
+  sleepScene.addEventListener('pointerdown', pressBlanket);
+  document.addEventListener('pointermove', pullBlanket, { passive: false });
+  document.addEventListener('pointerup', releaseBlanket);
+  document.addEventListener('pointercancel', releaseBlanket);
 
   document.querySelectorAll('[data-menu]').forEach(function (button) {
     button.addEventListener('click', function () { showChoicePanel(button.dataset.menu); });

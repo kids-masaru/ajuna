@@ -89,6 +89,58 @@
 .activity-character { transition: filter .8s ease; }
 .activity-screen.is-night .activity-character { filter: brightness(.74) saturate(.9) drop-shadow(0 10px 8px rgba(20,24,50,.3)); }
 .activity-option__picture.blanket-preview { background: center / contain no-repeat; }
+/* おやすみの場面：お部屋のベッド。歩いてきて、ベッドに入り、下からふとんを引き上げる。 */
+.activity-options.is-six { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.activity-options.is-six .activity-option { border-width: 4px; border-radius: 18px; }
+.activity-screen.mode-sleep .activity-character { display: none; }
+.activity-screen.mode-sleep .activity-stage { height: 100%; }
+.activity-screen.mode-sleep .activity-options { display: none; }
+.sleep-scene {
+  --bed-h: min(94cqh, 178cqw);
+  position: absolute; inset: 0; z-index: 3; overflow: hidden; touch-action: none;
+  background:
+    linear-gradient(rgba(255,250,246,.5), rgba(255,250,246,.5)),
+    url("../assets/backgrounds/room-morning-v1.png") center 62% / cover no-repeat;
+  transition: filter .8s ease;
+}
+.activity-screen.is-night .sleep-scene { filter: brightness(.6) saturate(.8) hue-rotate(-12deg); }
+.sleep-bed {
+  position: absolute; left: 50%; bottom: 2%; height: var(--bed-h); aspect-ratio: 316 / 640; translate: -50% 0;
+  background: center / contain no-repeat; filter: drop-shadow(0 12px 10px rgba(90,60,70,.28));
+}
+.sleep-bed.is-landed { animation: bed-bounce .4s ease-out; }
+.sleep-bed.is-tucked { animation: bed-snug .7s ease-in-out; }
+.sleep-cover { position: absolute; inset: 0; background: center / contain no-repeat; clip-path: inset(100% 0 0 0); }
+.sleep-cover.is-smooth { transition: clip-path .38s ease-out; }
+.sleep-edge {
+  position: absolute; left: 6%; right: 6%; height: 12px; margin-top: -6px; border-radius: 8px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,220,232,.7)); box-shadow: 0 3px 6px rgba(150,80,110,.3);
+}
+.sleep-hint {
+  position: absolute; left: 50%; top: 80%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border: 5px solid #fff; border-radius: 50%;
+  background: rgba(255,214,64,.7); box-shadow: 0 0 0 7px rgba(255,214,64,.32); pointer-events: none;
+  animation: blanket-pull 1.7s ease-in-out infinite;
+}
+.sleep-hint::after {
+  content: ""; position: absolute; left: 50%; top: -30px; margin-left: -13px;
+  border-left: 13px solid transparent; border-right: 13px solid transparent; border-bottom: 18px solid #fff;
+  filter: drop-shadow(0 2px 2px rgba(150,80,110,.4));
+}
+.sleep-walker {
+  position: absolute; z-index: 2; left: 50%; bottom: 3%; height: calc(var(--bed-h) * .5); aspect-ratio: 320 / 512; margin-left: calc(var(--bed-h) * -.156);
+  background: left top / 200% 100% no-repeat; pointer-events: none; filter: drop-shadow(0 8px 6px rgba(90,60,70,.25));
+}
+.sleep-walker.is-walking { animation: sleep-walk 1.9s linear both, sleep-step .33s ease-in-out infinite alternate; }
+.sleep-walker.is-hopping { animation: sleep-hop .45s ease-in both; }
+@keyframes sleep-walk { from { translate: -60cqw 0; } to { translate: 0 0; } }
+@keyframes sleep-step { from { transform: translateY(0) rotate(-2.5deg); } to { transform: translateY(-9px) rotate(2.5deg); } }
+@keyframes sleep-hop {
+  45% { translate: 0 calc(var(--bed-h) * -.42); scale: .95; opacity: 1; }
+  100% { translate: 0 calc(var(--bed-h) * -.3); scale: .8; opacity: 0; }
+}
+@keyframes bed-bounce { 40% { transform: translateY(6px) scale(1.02, .98); } }
+@keyframes bed-snug { 30% { transform: scale(1.03); } 60% { transform: scale(.99); } }
+@keyframes blanket-pull { 0%, 15% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 80% { transform: translateY(calc(var(--bed-h) * -.38)); opacity: 1; } 100% { transform: translateY(calc(var(--bed-h) * -.38)); opacity: 0; } }
 .sleep-zzz { position: absolute; z-index: 8; right: 14%; top: 26%; width: 90px; height: 110px; pointer-events: none; }
 .sleep-zzz span { position: absolute; color: #fff; font-weight: 900; font-family: system-ui, sans-serif; text-shadow: 0 2px 6px rgba(30,40,90,.5); opacity: 0; animation: zzz-float 2.4s ease-in-out infinite; }
 .sleep-zzz span:nth-child(1) { left: 0; bottom: 0; font-size: 26px; }
@@ -177,6 +229,7 @@
   .place-nav { left: auto; right: 12px; width: min(46vw, 430px); }
   .place-card { min-height: 60px; }
   .activity-options.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .activity-options.is-six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .care-shortcuts { width: min(58vw, 460px); }
   .park-girl { left: 5%; right: auto; top: auto; bottom: 5%; margin: 0; width: min(20vw, 46vh); }
   .park-tiles { left: auto; right: 3%; transform: none; width: min(64%, 560px); }

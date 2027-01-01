@@ -769,6 +769,60 @@ var swingGirlElement = document.getElementById('swing-girl-img');
 if (fromGirlRoom && girlSource !== roomGirlDefault) {
   swingGirlElement.onerror = function () { swingGirlElement.onerror = null; swingGirlElement.src = roomGirlDefault; };
 }
+// ひもを、女の子の絵のひも（2本）とぴったりつなげる。
+// 絵のいちばん上のひもの位置と色を読み取り、木からのひもを同じ場所・同じ太さ・同じ色で引く。
+// 絵は、2本のひものまん中が、ゆれの中心の真下に来るように置き直す。
+function joinRopes() {
+  try {
+    var image = swingGirlElement;
+    var width = image.naturalWidth, height = image.naturalHeight;
+    if (!width || !image.offsetWidth) return;
+    var canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    var context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    var top = -1, y, x, row;
+    for (y = 0; y < height && top < 0; y++) {
+      row = context.getImageData(0, y, width, 1).data;
+      for (x = 0; x < width; x++) if (row[x * 4 + 3] > 128) { top = y; break; }
+    }
+    if (top < 0) return;
+    // 少し下の行で、ひも2本のはば（左はし・右はし）と色を調べる。
+    var lineY = Math.min(height - 1, top + Math.round(height * 0.03));
+    row = context.getImageData(0, lineY, width, 1).data;
+    var ropes = [];
+    for (x = 0; x < width; x++) {
+      if (row[x * 4 + 3] <= 128) continue;
+      if (ropes.length && x === ropes[ropes.length - 1].end + 1) ropes[ropes.length - 1].end = x;
+      else ropes.push({ start: x, end: x });
+    }
+    ropes = ropes.slice(0, 2);
+    if (!ropes.length) return;
+    var scale = image.offsetWidth / width;
+    var middle = (ropes[0].start + ropes[ropes.length - 1].end + 1) / 2;
+    var imageLeft = -middle * scale;
+    var imageTop = image.offsetTop;
+    image.style.left = imageLeft + 'px';
+    var elements = [document.getElementById('rope-l'), document.getElementById('rope-r')];
+    elements.forEach(function (element, index) {
+      var rope = ropes[index];
+      if (!rope) { element.style.display = 'none'; return; }
+      var center = Math.round((rope.start + rope.end) / 2) * 4;
+      var dark = 'rgb(' + Math.round(row[center] * 0.72) + ',' + Math.round(row[center + 1] * 0.72) + ',' + Math.round(row[center + 2] * 0.72) + ')';
+      var light = 'rgb(' + row[center] + ',' + row[center + 1] + ',' + row[center + 2] + ')';
+      element.style.left = (imageLeft + rope.start * scale) + 'px';
+      element.style.width = Math.max(2, (rope.end - rope.start + 1) * scale) + 'px';
+      // 絵のひもに少し重ねて、すき間が出ないようにする。
+      element.style.top = '0px';
+      element.style.height = (imageTop + (lineY + 2) * scale) + 'px';
+      element.style.background = 'linear-gradient(90deg, ' + dark + ', ' + light + ' 45%, ' + light + ' 55%, ' + dark + ')';
+    });
+  } catch (error) {
+    console.warn('ひもの位置を合わせられませんでしたが、遊びは続けられます。', error);
+  }
+}
+swingGirlElement.addEventListener('load', joinRopes);
+window.addEventListener('resize', joinRopes);
 girlImg.src = girlSource;
 swingGirlElement.src = girlSource;
 

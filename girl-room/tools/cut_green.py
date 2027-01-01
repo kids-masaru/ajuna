@@ -55,4 +55,5 @@ def main():
     print(out, sheet.size, 'frame', frame_width, 'x', height)
 
 
-main()
+if __name__ == '__main__':
+    main()
