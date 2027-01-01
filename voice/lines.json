@@ -1,0 +1,3706 @@
+[
+{
+"id": "HIRA-001",
+"game": "HIRA",
+"text": "あ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-002",
+"game": "HIRA",
+"text": "い",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-003",
+"game": "HIRA",
+"text": "う",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-004",
+"game": "HIRA",
+"text": "え",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-005",
+"game": "HIRA",
+"text": "お",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-006",
+"game": "HIRA",
+"text": "か",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-007",
+"game": "HIRA",
+"text": "き",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-008",
+"game": "HIRA",
+"text": "く",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-009",
+"game": "HIRA",
+"text": "け",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-010",
+"game": "HIRA",
+"text": "こ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-011",
+"game": "HIRA",
+"text": "さ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-012",
+"game": "HIRA",
+"text": "し",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-013",
+"game": "HIRA",
+"text": "す",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-014",
+"game": "HIRA",
+"text": "せ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-015",
+"game": "HIRA",
+"text": "そ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-016",
+"game": "HIRA",
+"text": "た",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-017",
+"game": "HIRA",
+"text": "ち",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-018",
+"game": "HIRA",
+"text": "つ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-019",
+"game": "HIRA",
+"text": "て",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-020",
+"game": "HIRA",
+"text": "と",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-021",
+"game": "HIRA",
+"text": "な",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-022",
+"game": "HIRA",
+"text": "に",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-023",
+"game": "HIRA",
+"text": "ぬ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-024",
+"game": "HIRA",
+"text": "ね",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-025",
+"game": "HIRA",
+"text": "の",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-026",
+"game": "HIRA",
+"text": "は",
+"scene": "文字が表示されたとき",
+"yomi": "ハ"
+},
+{
+"id": "HIRA-027",
+"game": "HIRA",
+"text": "ひ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-028",
+"game": "HIRA",
+"text": "ふ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-029",
+"game": "HIRA",
+"text": "へ",
+"scene": "文字が表示されたとき",
+"yomi": "ヘ"
+},
+{
+"id": "HIRA-030",
+"game": "HIRA",
+"text": "ほ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-031",
+"game": "HIRA",
+"text": "ま",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-032",
+"game": "HIRA",
+"text": "み",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-033",
+"game": "HIRA",
+"text": "む",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-034",
+"game": "HIRA",
+"text": "め",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-035",
+"game": "HIRA",
+"text": "も",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-036",
+"game": "HIRA",
+"text": "や",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-037",
+"game": "HIRA",
+"text": "ゆ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-038",
+"game": "HIRA",
+"text": "よ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-039",
+"game": "HIRA",
+"text": "ら",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-040",
+"game": "HIRA",
+"text": "り",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-041",
+"game": "HIRA",
+"text": "る",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-042",
+"game": "HIRA",
+"text": "れ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-043",
+"game": "HIRA",
+"text": "ろ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-044",
+"game": "HIRA",
+"text": "わ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-045",
+"game": "HIRA",
+"text": "を",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-046",
+"game": "HIRA",
+"text": "ん",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-047",
+"game": "HIRA",
+"text": "が",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-048",
+"game": "HIRA",
+"text": "ぎ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-049",
+"game": "HIRA",
+"text": "ぐ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-050",
+"game": "HIRA",
+"text": "げ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-051",
+"game": "HIRA",
+"text": "ご",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-052",
+"game": "HIRA",
+"text": "ざ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-053",
+"game": "HIRA",
+"text": "じ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-054",
+"game": "HIRA",
+"text": "ず",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-055",
+"game": "HIRA",
+"text": "ぜ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-056",
+"game": "HIRA",
+"text": "ぞ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-057",
+"game": "HIRA",
+"text": "だ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-058",
+"game": "HIRA",
+"text": "ぢ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-059",
+"game": "HIRA",
+"text": "づ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-060",
+"game": "HIRA",
+"text": "で",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-061",
+"game": "HIRA",
+"text": "ど",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-062",
+"game": "HIRA",
+"text": "ば",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-063",
+"game": "HIRA",
+"text": "び",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-064",
+"game": "HIRA",
+"text": "ぶ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-065",
+"game": "HIRA",
+"text": "べ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-066",
+"game": "HIRA",
+"text": "ぱ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-067",
+"game": "HIRA",
+"text": "ぴ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-068",
+"game": "HIRA",
+"text": "ぷ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-069",
+"game": "HIRA",
+"text": "ぺ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-070",
+"game": "HIRA",
+"text": "ぽ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-071",
+"game": "HIRA",
+"text": "ゅ",
+"scene": "文字が表示されたとき"
+},
+{
+"id": "HIRA-072",
+"game": "HIRA",
+"text": "よくできました！",
+"scene": "なぞり書き成功時"
+},
+{
+"id": "KARUTA-001",
+"game": "KARUTA",
+"text": "いぬが ワンワン おにわで かけっこ",
+"scene": "いぬの読み札"
+},
+{
+"id": "KARUTA-002",
+"game": "KARUTA",
+"text": "いちばん げんきな しろい いぬ",
+"scene": "いぬの読み札"
+},
+{
+"id": "KARUTA-003",
+"game": "KARUTA",
+"text": "いいこね いいこね かわいい いぬくん",
+"scene": "いぬの読み札"
+},
+{
+"id": "KARUTA-004",
+"game": "KARUTA",
+"text": "いぬの おさんぽ ぱぱと いっしょ",
+"scene": "いぬの読み札"
+},
+{
+"id": "KARUTA-005",
+"game": "KARUTA",
+"text": "いつでも いっしょ だいすきな いぬ",
+"scene": "いぬの読み札"
+},
+{
+"id": "KARUTA-006",
+"game": "KARUTA",
+"text": "うさぎが ぴょんぴょん おやまを はねる",
+"scene": "うさぎの読み札"
+},
+{
+"id": "KARUTA-007",
+"game": "KARUTA",
+"text": "うれしいな おみみが ながい うさぎさん",
+"scene": "うさぎの読み札"
+},
+{
+"id": "KARUTA-008",
+"game": "KARUTA",
+"text": "うさぎが もぐもぐ にんじん たべる",
+"scene": "うさぎの読み札"
+},
+{
+"id": "KARUTA-009",
+"game": "KARUTA",
+"text": "うしろを ふりむく しろい うさぎ",
+"scene": "うさぎの読み札"
+},
+{
+"id": "KARUTA-010",
+"game": "KARUTA",
+"text": "うたを うたうよ かわいい うさぎ",
+"scene": "うさぎの読み札"
+},
+{
+"id": "KARUTA-011",
+"game": "KARUTA",
+"text": "かえるが けろけろ あめふり うれしい",
+"scene": "かえるの読み札"
+},
+{
+"id": "KARUTA-012",
+"game": "KARUTA",
+"text": "かえるの おやこが はっぱで おひるね",
+"scene": "かえるの読み札"
+},
+{
+"id": "KARUTA-013",
+"game": "KARUTA",
+"text": "かえるが ぴょんと おみずへ ダイブ",
+"scene": "かえるの読み札"
+},
+{
+"id": "KARUTA-014",
+"game": "KARUTA",
+"text": "かわに いるよ みどりの かえる",
+"scene": "かえるの読み札"
+},
+{
+"id": "KARUTA-015",
+"game": "KARUTA",
+"text": "かぜに ふかれて けろけろ かえる",
+"scene": "かえるの読み札"
+},
+{
+"id": "KARUTA-016",
+"game": "KARUTA",
+"text": "くまさん のっしのっし やまみち おさんぽ",
+"scene": "くまの読み札"
+},
+{
+"id": "KARUTA-017",
+"game": "KARUTA",
+"text": "くまの おやこが はちみつ ペロリ",
+"scene": "くまの読み札"
+},
+{
+"id": "KARUTA-018",
+"game": "KARUTA",
+"text": "くまさんが おやまの うえで おひるね",
+"scene": "くまの読み札"
+},
+{
+"id": "KARUTA-019",
+"game": "KARUTA",
+"text": "くるりと まわった おおきな くま",
+"scene": "くまの読み札"
+},
+{
+"id": "KARUTA-020",
+"game": "KARUTA",
+"text": "くまさん ありがとう もりの おともだち",
+"scene": "くまの読み札"
+},
+{
+"id": "KARUTA-021",
+"game": "KARUTA",
+"text": "こあらが きのうえ すやすや おやすみ",
+"scene": "こあらの読み札",
+"yomi": "こあらが、きの、うえ、すやすや、おやすみ"
+},
+{
+"id": "KARUTA-022",
+"game": "KARUTA",
+"text": "こあらの あかちゃん おんぶで おひるね",
+"scene": "こあらの読み札"
+},
+{
+"id": "KARUTA-023",
+"game": "KARUTA",
+"text": "こまった かおも かわいい こあら",
+"scene": "こあらの読み札"
+},
+{
+"id": "KARUTA-024",
+"game": "KARUTA",
+"text": "こんにちは ユーカリ たべる こあらさん",
+"scene": "こあらの読み札"
+},
+{
+"id": "KARUTA-025",
+"game": "KARUTA",
+"text": "ころんと まるまった かわいい こあら",
+"scene": "こあらの読み札"
+},
+{
+"id": "KARUTA-026",
+"game": "KARUTA",
+"text": "さるが きのうえ うききと わらう",
+"scene": "さるの読み札",
+"yomi": "さるが、きの、うえ、うききと、わらう"
+},
+{
+"id": "KARUTA-027",
+"game": "KARUTA",
+"text": "さるが だいすき きいろい ばなな",
+"scene": "さるの読み札"
+},
+{
+"id": "KARUTA-028",
+"game": "KARUTA",
+"text": "さかだち とくいな おさるさん",
+"scene": "さるの読み札"
+},
+{
+"id": "KARUTA-029",
+"game": "KARUTA",
+"text": "さあ みんなで さるの まね",
+"scene": "さるの読み札"
+},
+{
+"id": "KARUTA-030",
+"game": "KARUTA",
+"text": "さんぽに いこうよ おさるさん",
+"scene": "さるの読み札"
+},
+{
+"id": "KARUTA-031",
+"game": "KARUTA",
+"text": "ぱんだが もぐもぐ 笹を たべる",
+"scene": "ぱんだの読み札"
+},
+{
+"id": "KARUTA-032",
+"game": "KARUTA",
+"text": "ぱんだの おめめは くろまるだ",
+"scene": "ぱんだの読み札"
+},
+{
+"id": "KARUTA-033",
+"game": "KARUTA",
+"text": "ぱんだが ころんと でんぐり返し",
+"scene": "ぱんだの読み札"
+},
+{
+"id": "KARUTA-034",
+"game": "KARUTA",
+"text": "ぱんだの あかちゃん かわいいね",
+"scene": "ぱんだの読み札"
+},
+{
+"id": "KARUTA-035",
+"game": "KARUTA",
+"text": "ぱーっと あかるい ぱんだの おかお",
+"scene": "ぱんだの読み札"
+},
+{
+"id": "KARUTA-036",
+"game": "KARUTA",
+"text": "らいおん がおーと おたけび あげる",
+"scene": "らいおんの読み札"
+},
+{
+"id": "KARUTA-037",
+"game": "KARUTA",
+"text": "らいおん たてがみ かっこいい",
+"scene": "らいおんの読み札"
+},
+{
+"id": "KARUTA-038",
+"game": "KARUTA",
+"text": "らいおん おやまの 王様だ",
+"scene": "らいおんの読み札"
+},
+{
+"id": "KARUTA-039",
+"game": "KARUTA",
+"text": "らいおん おひるね おおきな あくび",
+"scene": "らいおんの読み札"
+},
+{
+"id": "KARUTA-040",
+"game": "KARUTA",
+"text": "らいおん 走れば いちばん はやい",
+"scene": "らいおんの読み札"
+},
+{
+"id": "KARUTA-041",
+"game": "KARUTA",
+"text": "ぞうさん おはなが とっても ながい",
+"scene": "ぞうの読み札"
+},
+{
+"id": "KARUTA-042",
+"game": "KARUTA",
+"text": "ぞうさんが おみずを パシャパシャ かける",
+"scene": "ぞうの読み札"
+},
+{
+"id": "KARUTA-043",
+"game": "KARUTA",
+"text": "ぞうさんの おみみは うちわ みたい",
+"scene": "ぞうの読み札"
+},
+{
+"id": "KARUTA-044",
+"game": "KARUTA",
+"text": "ぞうさん おっしり ふりふり あるく",
+"scene": "ぞうの読み札"
+},
+{
+"id": "KARUTA-045",
+"game": "KARUTA",
+"text": "ぞうさん おおきな おめめが かわいい",
+"scene": "ぞうの読み札"
+},
+{
+"id": "KARUTA-046",
+"game": "KARUTA",
+"text": "きりんさん おくびが とっても ながい",
+"scene": "きりんの読み札"
+},
+{
+"id": "KARUTA-047",
+"game": "KARUTA",
+"text": "きりんが むしゃむしゃ 葉っぱを たべる",
+"scene": "きりんの読み札"
+},
+{
+"id": "KARUTA-048",
+"game": "KARUTA",
+"text": "きいろに ちゃいろの きりんさん",
+"scene": "きりんの読み札"
+},
+{
+"id": "KARUTA-049",
+"game": "KARUTA",
+"text": "きらきら おめめの きりんさん",
+"scene": "きりんの読み札"
+},
+{
+"id": "KARUTA-050",
+"game": "KARUTA",
+"text": "きりんが のっぽで こんにちは",
+"scene": "きりんの読み札"
+},
+{
+"id": "KARUTA-051",
+"game": "KARUTA",
+"text": "ぺんぎん よちよち こおりの うえ",
+"scene": "ぺんぎんの読み札"
+},
+{
+"id": "KARUTA-052",
+"game": "KARUTA",
+"text": "ぺんぎん スイスイ およぐの とくい",
+"scene": "ぺんぎんの読み札"
+},
+{
+"id": "KARUTA-053",
+"game": "KARUTA",
+"text": "ぺんぎん おなかが まっしろだ",
+"scene": "ぺんぎんの読み札"
+},
+{
+"id": "KARUTA-054",
+"game": "KARUTA",
+"text": "ぺんぎん おやこで ぎゅっと する",
+"scene": "ぺんぎんの読み札"
+},
+{
+"id": "KARUTA-055",
+"game": "KARUTA",
+"text": "ぺたぺた あるくよ ぺんぎんさん",
+"scene": "ぺんぎんの読み札"
+},
+{
+"id": "KARUTA-056",
+"game": "KARUTA",
+"text": "とらさん しましま つよいぞ",
+"scene": "とらの読み札"
+},
+{
+"id": "KARUTA-057",
+"game": "KARUTA",
+"text": "とらが がおーと 森の なか",
+"scene": "とらの読み札"
+},
+{
+"id": "KARUTA-058",
+"game": "KARUTA",
+"text": "とらの おめめが ぴかっと ひかる",
+"scene": "とらの読み札"
+},
+{
+"id": "KARUTA-059",
+"game": "KARUTA",
+"text": "とらさん はしれば かぜの よう",
+"scene": "とらの読み札"
+},
+{
+"id": "KARUTA-060",
+"game": "KARUTA",
+"text": "とらさん こわいぞ ガブリと するぞ",
+"scene": "とらの読み札"
+},
+{
+"id": "KARUTA-061",
+"game": "KARUTA",
+"text": "うまが パカパカ はしるよ はやい",
+"scene": "うまの読み札"
+},
+{
+"id": "KARUTA-062",
+"game": "KARUTA",
+"text": "うまに のって おさんぽ いこう",
+"scene": "うまの読み札"
+},
+{
+"id": "KARUTA-063",
+"game": "KARUTA",
+"text": "うまが ヒヒーンと ないている",
+"scene": "うまの読み札"
+},
+{
+"id": "KARUTA-064",
+"game": "KARUTA",
+"text": "うまの たてがみ かっこいい",
+"scene": "うまの読み札"
+},
+{
+"id": "KARUTA-065",
+"game": "KARUTA",
+"text": "うまさん にんじん だいすきだ",
+"scene": "うまの読み札"
+},
+{
+"id": "KARUTA-066",
+"game": "KARUTA",
+"text": "うしさん モーモー おちちを だすよ",
+"scene": "うしの読み札"
+},
+{
+"id": "KARUTA-067",
+"game": "KARUTA",
+"text": "うしが のんびり くさを たべる",
+"scene": "うしの読み札"
+},
+{
+"id": "KARUTA-068",
+"game": "KARUTA",
+"text": "うしの もようは しろくろだ",
+"scene": "うしの読み札"
+},
+{
+"id": "KARUTA-069",
+"game": "KARUTA",
+"text": "うしさん のっそり あるいている",
+"scene": "うしの読み札"
+},
+{
+"id": "KARUTA-070",
+"game": "KARUTA",
+"text": "うしさんが こんにちは モーモーモー",
+"scene": "うしの読み札"
+},
+{
+"id": "KARUTA-071",
+"game": "KARUTA",
+"text": "にわとり コケコッコー 朝が きた",
+"scene": "にわとりの読み札"
+},
+{
+"id": "KARUTA-072",
+"game": "KARUTA",
+"text": "にわとり たまごを うんだよ ぽん",
+"scene": "にわとりの読み札"
+},
+{
+"id": "KARUTA-073",
+"game": "KARUTA",
+"text": "にわとり とさかが まっかっか",
+"scene": "にわとりの読み札"
+},
+{
+"id": "KARUTA-074",
+"game": "KARUTA",
+"text": "にわとり はねを パタパタ する",
+"scene": "にわとりの読み札"
+},
+{
+"id": "KARUTA-075",
+"game": "KARUTA",
+"text": "にわとり みんなで つんつん つつく",
+"scene": "にわとりの読み札"
+},
+{
+"id": "KARUTA-076",
+"game": "KARUTA",
+"text": "ねこが にゃーにゃー こたつで まるい",
+"scene": "ねこの読み札"
+},
+{
+"id": "KARUTA-077",
+"game": "KARUTA",
+"text": "ねこが しっぽを ふりふり あそぶ",
+"scene": "ねこの読み札"
+},
+{
+"id": "KARUTA-078",
+"game": "KARUTA",
+"text": "ねんねを している かわいい ねこ",
+"scene": "ねこの読み札"
+},
+{
+"id": "KARUTA-079",
+"game": "KARUTA",
+"text": "ねこが おそとに でたがっている",
+"scene": "ねこの読み札"
+},
+{
+"id": "KARUTA-080",
+"game": "KARUTA",
+"text": "ねこさん おさかな じっと みている",
+"scene": "ねこの読み札"
+},
+{
+"id": "KARUTA-081",
+"game": "KARUTA",
+"text": "しんかんせん ビューンと はやいぞ",
+"scene": "しんかんせんの読み札"
+},
+{
+"id": "KARUTA-082",
+"game": "KARUTA",
+"text": "しろい からだの しんかんせん",
+"scene": "しんかんせんの読み札"
+},
+{
+"id": "KARUTA-083",
+"game": "KARUTA",
+"text": "しゅっぱつ しんこう しんかんせん",
+"scene": "しんかんせんの読み札"
+},
+{
+"id": "KARUTA-084",
+"game": "KARUTA",
+"text": "しゅーっと はしるよ かっこいいな",
+"scene": "しんかんせんの読み札"
+},
+{
+"id": "KARUTA-085",
+"game": "KARUTA",
+"text": "しあわせ はこぶよ しんかんせん",
+"scene": "しんかんせんの読み札"
+},
+{
+"id": "KARUTA-086",
+"game": "KARUTA",
+"text": "ぱとかー ぴーぽー まちを まもる",
+"scene": "ぱとかーの読み札"
+},
+{
+"id": "KARUTA-087",
+"game": "KARUTA",
+"text": "ぱとかー ライトが ぴかぴか ひかる",
+"scene": "ぱとかーの読み札"
+},
+{
+"id": "KARUTA-088",
+"game": "KARUTA",
+"text": "ぱとかー はしるぞ どこまでも",
+"scene": "ぱとかーの読み札"
+},
+{
+"id": "KARUTA-089",
+"game": "KARUTA",
+"text": "ぱとかー かっこいい みんなの ヒーロー",
+"scene": "ぱとかーの読み札"
+},
+{
+"id": "KARUTA-090",
+"game": "KARUTA",
+"text": "ぱっと 出動 ぱとかーだ",
+"scene": "ぱとかーの読み札"
+},
+{
+"id": "KARUTA-091",
+"game": "KARUTA",
+"text": "きゅうきゅうしゃ ぴーぽー 急いで いこう",
+"scene": "きゅうきゅうしゃの読み札"
+},
+{
+"id": "KARUTA-092",
+"game": "KARUTA",
+"text": "きゅうきゅうしゃ 白い からだに 赤い 線",
+"scene": "きゅうきゅうしゃの読み札"
+},
+{
+"id": "KARUTA-093",
+"game": "KARUTA",
+"text": "きゅうきゅうしゃ びょういんまで おねがい",
+"scene": "きゅうきゅうしゃの読み札"
+},
+{
+"id": "KARUTA-094",
+"game": "KARUTA",
+"text": "きんきゅう しゅつどう きゅうきゅうしゃ",
+"scene": "きゅうきゅうしゃの読み札"
+},
+{
+"id": "KARUTA-095",
+"game": "KARUTA",
+"text": "きゅうきゅうしゃ みんなが みちを ゆずる",
+"scene": "きゅうきゅうしゃの読み札"
+},
+{
+"id": "KARUTA-096",
+"game": "KARUTA",
+"text": "しょうぼうしゃ ウーカンカン 火を 消すぞ",
+"scene": "しょうぼうしゃの読み札"
+},
+{
+"id": "KARUTA-097",
+"game": "KARUTA",
+"text": "しょうぼうしゃ 赤い 体が かっこいい",
+"scene": "しょうぼうしゃの読み札"
+},
+{
+"id": "KARUTA-098",
+"game": "KARUTA",
+"text": "しょうぼうしゃ はしごを ぐんぐん のばす",
+"scene": "しょうぼうしゃの読み札"
+},
+{
+"id": "KARUTA-099",
+"game": "KARUTA",
+"text": "しゅつどうだ しょうぼうしゃが いくぞ",
+"scene": "しょうぼうしゃの読み札"
+},
+{
+"id": "KARUTA-100",
+"game": "KARUTA",
+"text": "しゅーっと おみずだ しょうぼうしゃ",
+"scene": "しょうぼうしゃの読み札"
+},
+{
+"id": "KARUTA-101",
+"game": "KARUTA",
+"text": "でんしゃ ガタンゴトン 線路を いく",
+"scene": "でんしゃの読み札"
+},
+{
+"id": "KARUTA-102",
+"game": "KARUTA",
+"text": "でんしゃに のって おでかけ しよう",
+"scene": "でんしゃの読み札"
+},
+{
+"id": "KARUTA-103",
+"game": "KARUTA",
+"text": "でんしゃが 駅に はいってきた",
+"scene": "でんしゃの読み札"
+},
+{
+"id": "KARUTA-104",
+"game": "KARUTA",
+"text": "でんしゃの 窓から 手を ふろう",
+"scene": "でんしゃの読み札"
+},
+{
+"id": "KARUTA-105",
+"game": "KARUTA",
+"text": "でんしゃが 鉄橋 わたるよ ゴー",
+"scene": "でんしゃの読み札"
+},
+{
+"id": "KARUTA-106",
+"game": "KARUTA",
+"text": "ばすが ぶーぶー バス停に きた",
+"scene": "ばすの読み札"
+},
+{
+"id": "KARUTA-107",
+"game": "KARUTA",
+"text": "ばすに のってみんなで 出発",
+"scene": "ばすの読み札"
+},
+{
+"id": "KARUTA-108",
+"game": "KARUTA",
+"text": "ばすの 運転手さん こんにちは",
+"scene": "ばすの読み札"
+},
+{
+"id": "KARUTA-109",
+"game": "KARUTA",
+"text": "ばすの ボタンを ぴんぽん おそう",
+"scene": "ばすの読み札"
+},
+{
+"id": "KARUTA-110",
+"game": "KARUTA",
+"text": "ばすが まちじゅう はしるよ ぶー",
+"scene": "ばすの読み札"
+},
+{
+"id": "KARUTA-111",
+"game": "KARUTA",
+"text": "たくしー お客さんを のせて はしる",
+"scene": "たくしーの読み札"
+},
+{
+"id": "KARUTA-112",
+"game": "KARUTA",
+"text": "たくしー 黄色い 体が 目印",
+"scene": "たくしーの読み札"
+},
+{
+"id": "KARUTA-113",
+"game": "KARUTA",
+"text": "たくしー どこでも つれてって",
+"scene": "たくしーの読み札"
+},
+{
+"id": "KARUTA-114",
+"game": "KARUTA",
+"text": "たくしー 窓が 自動で ひらく",
+"scene": "たくしーの読み札"
+},
+{
+"id": "KARUTA-115",
+"game": "KARUTA",
+"text": "たくしー おねがいします こんにちは",
+"scene": "たくしーの読み札"
+},
+{
+"id": "KARUTA-116",
+"game": "KARUTA",
+"text": "とらっく 荷物を たくさん はこぶ",
+"scene": "とらっくの読み札"
+},
+{
+"id": "KARUTA-117",
+"game": "KARUTA",
+"text": "とらっく おおきな タイヤが まわる",
+"scene": "とらっくの読み札"
+},
+{
+"id": "KARUTA-118",
+"game": "KARUTA",
+"text": "とらっく ブーンと 力持ち",
+"scene": "とらっくの読み札"
+},
+{
+"id": "KARUTA-119",
+"game": "KARUTA",
+"text": "とらっく どこまで はこぶのかな",
+"scene": "とらっくの読み札"
+},
+{
+"id": "KARUTA-120",
+"game": "KARUTA",
+"text": "とらっく かっこいい はたらく 車",
+"scene": "とらっくの読み札"
+},
+{
+"id": "KARUTA-121",
+"game": "KARUTA",
+"text": "ふねが ぷーっと 海を いく",
+"scene": "ふねの読み札"
+},
+{
+"id": "KARUTA-122",
+"game": "KARUTA",
+"text": "ふねの 窓から 魚が みえる",
+"scene": "ふねの読み札"
+},
+{
+"id": "KARUTA-123",
+"game": "KARUTA",
+"text": "ふねに ゆられて ゆらゆらり",
+"scene": "ふねの読み札"
+},
+{
+"id": "KARUTA-124",
+"game": "KARUTA",
+"text": "ふねが 港に かえってきた",
+"scene": "ふねの読み札"
+},
+{
+"id": "KARUTA-125",
+"game": "KARUTA",
+"text": "ふねの 煙突 けむりが もくもく",
+"scene": "ふねの読み札"
+},
+{
+"id": "KARUTA-126",
+"game": "KARUTA",
+"text": "ひこうき おそらを きーんと とぶよ",
+"scene": "ひこうきの読み札"
+},
+{
+"id": "KARUTA-127",
+"game": "KARUTA",
+"text": "ひろい おそらを ひこうきが いく",
+"scene": "ひこうきの読み札"
+},
+{
+"id": "KARUTA-128",
+"game": "KARUTA",
+"text": "ひかる つばさの ひこうきだ",
+"scene": "ひこうきの読み札"
+},
+{
+"id": "KARUTA-129",
+"game": "KARUTA",
+"text": "ひこうき ぐんぐん くもを ぬける",
+"scene": "ひこうきの読み札"
+},
+{
+"id": "KARUTA-130",
+"game": "KARUTA",
+"text": "ひかりの なかを ひこうきが 飛ぶ",
+"scene": "ひこうきの読み札"
+},
+{
+"id": "KARUTA-131",
+"game": "KARUTA",
+"text": "ろけっと はっしゃ 宇宙へ ゴー",
+"scene": "ろけっとの読み札"
+},
+{
+"id": "KARUTA-132",
+"game": "KARUTA",
+"text": "ろけっと びゅーんと 雲を ぬける",
+"scene": "ろけっとの読み札"
+},
+{
+"id": "KARUTA-133",
+"game": "KARUTA",
+"text": "ろけっと どこまで いくのかな",
+"scene": "ろけっとの読み札"
+},
+{
+"id": "KARUTA-134",
+"game": "KARUTA",
+"text": "ろけっと キラキラ 星の そば",
+"scene": "ろけっとの読み札"
+},
+{
+"id": "KARUTA-135",
+"game": "KARUTA",
+"text": "ろけっと かっこいい 宇宙船",
+"scene": "ろけっとの読み札"
+},
+{
+"id": "KARUTA-136",
+"game": "KARUTA",
+"text": "じてんしゃ チリンチリン 風を きる",
+"scene": "じてんしゃの読み札"
+},
+{
+"id": "KARUTA-137",
+"game": "KARUTA",
+"text": "じてんしゃ ペダルを ぐんぐん こごう",
+"scene": "じてんしゃの読み札"
+},
+{
+"id": "KARUTA-138",
+"game": "KARUTA",
+"text": "じてんしゃ ヘルメット かぶって 出発",
+"scene": "じてんしゃの読み札"
+},
+{
+"id": "KARUTA-139",
+"game": "KARUTA",
+"text": "じぶんで こげるよ じてんしゃだ",
+"scene": "じてんしゃの読み札"
+},
+{
+"id": "KARUTA-140",
+"game": "KARUTA",
+"text": "じゅんびは OK じてんしゃで いこう",
+"scene": "じてんしゃの読み札"
+},
+{
+"id": "KARUTA-141",
+"game": "KARUTA",
+"text": "とまとが ころんと まっかっか",
+"scene": "とまとの読み札"
+},
+{
+"id": "KARUTA-142",
+"game": "KARUTA",
+"text": "とまとを たべて げんき いっぱい",
+"scene": "とまとの読み札"
+},
+{
+"id": "KARUTA-143",
+"game": "KARUTA",
+"text": "とっても あかいよ まるい とまと",
+"scene": "とまとの読み札"
+},
+{
+"id": "KARUTA-144",
+"game": "KARUTA",
+"text": "とまとが ならんだ おさらこえ",
+"scene": "とまとの読み札"
+},
+{
+"id": "KARUTA-145",
+"game": "KARUTA",
+"text": "とんとん お料理 とまとの サラダ",
+"scene": "とまとの読み札"
+},
+{
+"id": "KARUTA-146",
+"game": "KARUTA",
+"text": "にんじん ぽりぽり うさぎが たべる",
+"scene": "にんじんの読み札"
+},
+{
+"id": "KARUTA-147",
+"game": "KARUTA",
+"text": "にんじん たべたら おめめが きらり",
+"scene": "にんじんの読み札"
+},
+{
+"id": "KARUTA-148",
+"game": "KARUTA",
+"text": "にっこり わらった にんじんさん",
+"scene": "にんじんの読み札"
+},
+{
+"id": "KARUTA-149",
+"game": "KARUTA",
+"text": "にんじん だいすき 栄養 いっぱい",
+"scene": "にんじんの読み札"
+},
+{
+"id": "KARUTA-150",
+"game": "KARUTA",
+"text": "にんじん おなべで ぐつぐつ によう",
+"scene": "にんじんの読み札"
+},
+{
+"id": "KARUTA-151",
+"game": "KARUTA",
+"text": "なすが つやつや 紫色",
+"scene": "なすの読み札"
+},
+{
+"id": "KARUTA-152",
+"game": "KARUTA",
+"text": "なすの お料理 おいしいな",
+"scene": "なすの読み札"
+},
+{
+"id": "KARUTA-153",
+"game": "KARUTA",
+"text": "なすびが 畑で なっている",
+"scene": "なすの読み札"
+},
+{
+"id": "KARUTA-154",
+"game": "KARUTA",
+"text": "なすの お山が できたかな",
+"scene": "なすの読み札"
+},
+{
+"id": "KARUTA-155",
+"game": "KARUTA",
+"text": "なすを たべて にっこにこ",
+"scene": "なすの読み札"
+},
+{
+"id": "KARUTA-156",
+"game": "KARUTA",
+"text": "きゅうり ぽりぽり 緑色",
+"scene": "きゅうりの読み札"
+},
+{
+"id": "KARUTA-157",
+"game": "KARUTA",
+"text": "きゅうり とげとげ 痛くない",
+"scene": "きゅうりの読み札"
+},
+{
+"id": "KARUTA-158",
+"game": "KARUTA",
+"text": "きゅうりが シャキシャキ サラダだよ",
+"scene": "きゅうりの読み札"
+},
+{
+"id": "KARUTA-159",
+"game": "KARUTA",
+"text": "きんきん 冷やした きゅうりさん",
+"scene": "きゅうりの読み札"
+},
+{
+"id": "KARUTA-160",
+"game": "KARUTA",
+"text": "きゅうりを たべて げんきな 子",
+"scene": "きゅうりの読み札"
+},
+{
+"id": "KARUTA-161",
+"game": "KARUTA",
+"text": "とうもろこし つぶつぶ 黄色いな",
+"scene": "とうもろこしの読み札"
+},
+{
+"id": "KARUTA-162",
+"game": "KARUTA",
+"text": "とうもろこし おひげが たくさんだ",
+"scene": "とうもろこしの読み札"
+},
+{
+"id": "KARUTA-163",
+"game": "KARUTA",
+"text": "とうもろこし 焼いたら いい 匂い",
+"scene": "とうもろこしの読み札"
+},
+{
+"id": "KARUTA-164",
+"game": "KARUTA",
+"text": "とるとる 収穫 とうもろこし",
+"scene": "とうもろこしの読み札"
+},
+{
+"id": "KARUTA-165",
+"game": "KARUTA",
+"text": "とっても あまいよ とうもろこし",
+"scene": "とうもろこしの読み札"
+},
+{
+"id": "KARUTA-166",
+"game": "KARUTA",
+"text": "かぼちゃ ごろごろ 重たいな",
+"scene": "かぼちゃの読み札"
+},
+{
+"id": "KARUTA-167",
+"game": "KARUTA",
+"text": "かぼちゃを たべて 風邪 ひかない",
+"scene": "かぼちゃの読み札"
+},
+{
+"id": "KARUTA-168",
+"game": "KARUTA",
+"text": "かたい お肌の かぼちゃさん",
+"scene": "かぼちゃの読み札"
+},
+{
+"id": "KARUTA-169",
+"game": "KARUTA",
+"text": "からだに いいよ かぼちゃだよ",
+"scene": "かぼちゃの読み札"
+},
+{
+"id": "KARUTA-170",
+"game": "KARUTA",
+"text": "かぼちゃの スープが あったかい",
+"scene": "かぼちゃの読み札"
+},
+{
+"id": "KARUTA-171",
+"game": "KARUTA",
+"text": "さつまいも ほかほか やきいもだ",
+"scene": "さつまいもの読み札"
+},
+{
+"id": "KARUTA-172",
+"game": "KARUTA",
+"text": "さつまいも 土の なかから こんばんは",
+"scene": "さつまいもの読み札"
+},
+{
+"id": "KARUTA-173",
+"game": "KARUTA",
+"text": "さあ 掘るぞ おっきな さつまいも",
+"scene": "さつまいもの読み札"
+},
+{
+"id": "KARUTA-174",
+"game": "KARUTA",
+"text": "さつまいも 甘くて ほっぺが おちる",
+"scene": "さつまいもの読み札"
+},
+{
+"id": "KARUTA-175",
+"game": "KARUTA",
+"text": "さつまいも むらさきいろの 皮だよ",
+"scene": "さつまいもの読み札"
+},
+{
+"id": "KARUTA-176",
+"game": "KARUTA",
+"text": "ぴーまん 緑で 元気な 野菜",
+"scene": "ぴーまんの読み札"
+},
+{
+"id": "KARUTA-177",
+"game": "KARUTA",
+"text": "ぴーまん たべたら ヒーローだ",
+"scene": "ぴーまんの読み札"
+},
+{
+"id": "KARUTA-178",
+"game": "KARUTA",
+"text": "ぴかぴか 光る ぴーまんさん",
+"scene": "ぴーまんの読み札"
+},
+{
+"id": "KARUTA-179",
+"game": "KARUTA",
+"text": "ぴーまん 中は 空っぽだ",
+"scene": "ぴーまんの読み札",
+"yomi": "ぴーまん なかは からっぽだ"
+},
+{
+"id": "KARUTA-180",
+"game": "KARUTA",
+"text": "ぴーっと 笛吹く ぴーまんさん",
+"scene": "ぴーまんの読み札"
+},
+{
+"id": "KARUTA-181",
+"game": "KARUTA",
+"text": "ぶろっこりー もこもこ 木の みたい",
+"scene": "ぶろっこりーの読み札"
+},
+{
+"id": "KARUTA-182",
+"game": "KARUTA",
+"text": "ぶろっこりー マヨネーズ つけて たべよう",
+"scene": "ぶろっこりーの読み札"
+},
+{
+"id": "KARUTA-183",
+"game": "KARUTA",
+"text": "ぶんぶん 栄養 ぶろっこりー",
+"scene": "ぶろっこりーの読み札"
+},
+{
+"id": "KARUTA-184",
+"game": "KARUTA",
+"text": "ぶろっこりー 緑の 小さな 森",
+"scene": "ぶろっこりーの読み札"
+},
+{
+"id": "KARUTA-185",
+"game": "KARUTA",
+"text": "ぶーんと 元気だ ぶろっこりー",
+"scene": "ぶろっこりーの読み札"
+},
+{
+"id": "KARUTA-186",
+"game": "KARUTA",
+"text": "たまねぎ 皮を むいたら まっしろ",
+"scene": "たまねぎの読み札"
+},
+{
+"id": "KARUTA-187",
+"game": "KARUTA",
+"text": "たまねぎ 切ったら 涙が 出ちゃう",
+"scene": "たまねぎの読み札"
+},
+{
+"id": "KARUTA-188",
+"game": "KARUTA",
+"text": "たくさん 入った たまねぎ スープ",
+"scene": "たまねぎの読み札"
+},
+{
+"id": "KARUTA-189",
+"game": "KARUTA",
+"text": "たまねぎ まあるい お月様",
+"scene": "たまねぎの読み札"
+},
+{
+"id": "KARUTA-190",
+"game": "KARUTA",
+"text": "たまねぎ 甘いよ 焼いたらね",
+"scene": "たまねぎの読み札"
+},
+{
+"id": "KARUTA-191",
+"game": "KARUTA",
+"text": "じゃがいも ゴロゴロ 土の なか",
+"scene": "じゃがいもの読み札"
+},
+{
+"id": "KARUTA-192",
+"game": "KARUTA",
+"text": "じゃがいも ほくほく ポテトサラダ",
+"scene": "じゃがいもの読み札"
+},
+{
+"id": "KARUTA-193",
+"game": "KARUTA",
+"text": "じっくり 煮ようね じゃがいもを",
+"scene": "じゃがいもの読み札"
+},
+{
+"id": "KARUTA-194",
+"game": "KARUTA",
+"text": "じゃがいも お顔が たくさんだ",
+"scene": "じゃがいもの読み札"
+},
+{
+"id": "KARUTA-195",
+"game": "KARUTA",
+"text": "じゅわっと 揚げたよ フライドポテト",
+"scene": "じゃがいもの読み札"
+},
+{
+"id": "KARUTA-196",
+"game": "KARUTA",
+"text": "りんごが まっかっか まあるいな",
+"scene": "りんごの読み札"
+},
+{
+"id": "KARUTA-197",
+"game": "KARUTA",
+"text": "りんごを たべて ほっぺが おちる",
+"scene": "りんごの読み札"
+},
+{
+"id": "KARUTA-198",
+"game": "KARUTA",
+"text": "りんごの 皮を くるくる むこう",
+"scene": "りんごの読み札"
+},
+{
+"id": "KARUTA-199",
+"game": "KARUTA",
+"text": "りっぱな りんごが きに なっている",
+"scene": "りんごの読み札"
+},
+{
+"id": "KARUTA-200",
+"game": "KARUTA",
+"text": "りぼんを つけた りんごちゃん",
+"scene": "りんごの読み札"
+},
+{
+"id": "KARUTA-201",
+"game": "KARUTA",
+"text": "ばななが きいろで 三日月みたい",
+"scene": "ばななの読み札"
+},
+{
+"id": "KARUTA-202",
+"game": "KARUTA",
+"text": "ばななを むいたら 白い 実",
+"scene": "ばななの読み札"
+},
+{
+"id": "KARUTA-203",
+"game": "KARUTA",
+"text": "ばななを たべて げんきに 遊ぼう",
+"scene": "ばななの読み札"
+},
+{
+"id": "KARUTA-204",
+"game": "KARUTA",
+"text": "ばななを むしむし お猿さん",
+"scene": "ばななの読み札"
+},
+{
+"id": "KARUTA-205",
+"game": "KARUTA",
+"text": "ばなな おやつに もっていこう",
+"scene": "ばななの読み札"
+},
+{
+"id": "KARUTA-206",
+"game": "KARUTA",
+"text": "ぶどうが 紫 つぶつぶだ",
+"scene": "ぶどうの読み札"
+},
+{
+"id": "KARUTA-207",
+"game": "KARUTA",
+"text": "ぶどうを ひとつつ ぱくりと たべる",
+"scene": "ぶどうの読み札"
+},
+{
+"id": "KARUTA-208",
+"game": "KARUTA",
+"text": "ぶんぶん ぶどうが たくさんだ",
+"scene": "ぶどうの読み札"
+},
+{
+"id": "KARUTA-209",
+"game": "KARUTA",
+"text": "ぶどうの 房が 重たいな",
+"scene": "ぶどうの読み札",
+"yomi": "ぶどうの ふさが おもたいな"
+},
+{
+"id": "KARUTA-210",
+"game": "KARUTA",
+"text": "ぶるーべりー じゃないよ ぶどうだよ",
+"scene": "ぶどうの読み札"
+},
+{
+"id": "KARUTA-211",
+"game": "KARUTA",
+"text": "いちごが まっかで 甘いな",
+"scene": "いちごの読み札"
+},
+{
+"id": "KARUTA-212",
+"game": "KARUTA",
+"text": "いちごの つぶつぶ 種が いっぱい",
+"scene": "いちごの読み札"
+},
+{
+"id": "KARUTA-213",
+"game": "KARUTA",
+"text": "いちごが 乗ったよ ケーキの 上",
+"scene": "いちごの読み札"
+},
+{
+"id": "KARUTA-214",
+"game": "KARUTA",
+"text": "いちばんに たべたい いちごさん",
+"scene": "いちごの読み札"
+},
+{
+"id": "KARUTA-215",
+"game": "KARUTA",
+"text": "いつも 人気の いちごだよ",
+"scene": "いちごの読み札"
+},
+{
+"id": "KARUTA-216",
+"game": "KARUTA",
+"text": "ももが ぴんくで ふわふわだ",
+"scene": "ももの読み札"
+},
+{
+"id": "KARUTA-217",
+"game": "KARUTA",
+"text": "ももを むいたら ジュースが でるよ",
+"scene": "ももの読み札"
+},
+{
+"id": "KARUTA-218",
+"game": "KARUTA",
+"text": "ももさん おしり みたいだね",
+"scene": "ももの読み札"
+},
+{
+"id": "KARUTA-219",
+"game": "KARUTA",
+"text": "もりもり たべよう 甘い もも",
+"scene": "ももの読み札"
+},
+{
+"id": "KARUTA-220",
+"game": "KARUTA",
+"text": "ももが どんぶらこ 川から きた",
+"scene": "ももの読み札"
+},
+{
+"id": "KARUTA-221",
+"game": "KARUTA",
+"text": "めろんが あみあみ かっこいい",
+"scene": "めろんの読み札"
+},
+{
+"id": "KARUTA-222",
+"game": "KARUTA",
+"text": "めろんを たべたら 王様 気分",
+"scene": "めろんの読み札"
+},
+{
+"id": "KARUTA-223",
+"game": "KARUTA",
+"text": "めずらしい 野菜の 王様 めろん",
+"scene": "めろんの読み札"
+},
+{
+"id": "KARUTA-224",
+"game": "KARUTA",
+"text": "めろんの 香りが 甘いな",
+"scene": "めろんの読み札"
+},
+{
+"id": "KARUTA-225",
+"game": "KARUTA",
+"text": "めいっぱいたべよう 緑の めろん",
+"scene": "めろんの読み札"
+},
+{
+"id": "KARUTA-226",
+"game": "KARUTA",
+"text": "すいかが しましま 緑と 黒",
+"scene": "すいかの読み札"
+},
+{
+"id": "KARUTA-227",
+"game": "KARUTA",
+"text": "すいか 割ったら 赤い 実",
+"scene": "すいかの読み札"
+},
+{
+"id": "KARUTA-228",
+"game": "KARUTA",
+"text": "すいかを たべて 夏が きた",
+"scene": "すいかの読み札"
+},
+{
+"id": "KARUTA-229",
+"game": "KARUTA",
+"text": "すいかの 種を ぷっぷっぷ",
+"scene": "すいかの読み札"
+},
+{
+"id": "KARUTA-230",
+"game": "KARUTA",
+"text": "すずしい 顔した すいかさん",
+"scene": "すいかの読み札"
+},
+{
+"id": "KARUTA-231",
+"game": "KARUTA",
+"text": "みかんが オレンジ まるいな",
+"scene": "みかんの読み札"
+},
+{
+"id": "KARUTA-232",
+"game": "KARUTA",
+"text": "みかんを むいたら 良い 香り",
+"scene": "みかんの読み札"
+},
+{
+"id": "KARUTA-233",
+"game": "KARUTA",
+"text": "みんなで たべよう こたつで みかん",
+"scene": "みかんの読み札"
+},
+{
+"id": "KARUTA-234",
+"game": "KARUTA",
+"text": "みかんの 粒が たくさんだ",
+"scene": "みかんの読み札"
+},
+{
+"id": "KARUTA-235",
+"game": "KARUTA",
+"text": "みかんを たべて かぜ予防",
+"scene": "みかんの読み札"
+},
+{
+"id": "KARUTA-236",
+"game": "KARUTA",
+"text": "ぱいなっぷる 頭が ツンツン",
+"scene": "ぱいなっぷるの読み札"
+},
+{
+"id": "KARUTA-237",
+"game": "KARUTA",
+"text": "ぱいなっぷる お肌は トゲトゲ",
+"scene": "ぱいなっぷるの読み札"
+},
+{
+"id": "KARUTA-238",
+"game": "KARUTA",
+"text": "ぱきっと 甘いよ ぱいなっぷる",
+"scene": "ぱいなっぷるの読み札"
+},
+{
+"id": "KARUTA-239",
+"game": "KARUTA",
+"text": "ぱいなっぷる 黄色の くだもの",
+"scene": "ぱいなっぷるの読み札",
+"yomi": "ぱいなっぷる きいろの くだもの"
+},
+{
+"id": "KARUTA-240",
+"game": "KARUTA",
+"text": "ぱーっと 明るい 南の 国",
+"scene": "ぱいなっぷるの読み札"
+},
+{
+"id": "KARUTA-241",
+"game": "KARUTA",
+"text": "さくらんぼ ふたつで なかよしだ",
+"scene": "さくらんぼの読み札"
+},
+{
+"id": "KARUTA-242",
+"game": "KARUTA",
+"text": "さくらんぼ 赤い 宝石 みたい",
+"scene": "さくらんぼの読み札"
+},
+{
+"id": "KARUTA-243",
+"game": "KARUTA",
+"text": "さあ どっちを たべようかな",
+"scene": "さくらんぼの読み札"
+},
+{
+"id": "KARUTA-244",
+"game": "KARUTA",
+"text": "さくらんぼ お耳に かけようか",
+"scene": "さくらんぼの読み札"
+},
+{
+"id": "KARUTA-245",
+"game": "KARUTA",
+"text": "さくらんぼ 甘くて 可愛いな",
+"scene": "さくらんぼの読み札"
+},
+{
+"id": "KARUTA-246",
+"game": "KARUTA",
+"text": "れもんが きいろで すっぱいな",
+"scene": "れもんの読み札"
+},
+{
+"id": "KARUTA-247",
+"game": "KARUTA",
+"text": "れもんを たべたら お顔が くしゅ",
+"scene": "れもんの読み札"
+},
+{
+"id": "KARUTA-248",
+"game": "KARUTA",
+"text": "れもんの ジュースは さっぱりだ",
+"scene": "れもんの読み札"
+},
+{
+"id": "KARUTA-249",
+"game": "KARUTA",
+"text": "れもんが ならんで こんにちは",
+"scene": "れもんの読み札"
+},
+{
+"id": "KARUTA-250",
+"game": "KARUTA",
+"text": "れっつ ごー たべよう れもんさん",
+"scene": "れもんの読み札"
+},
+{
+"id": "KARUTA-251",
+"game": "KARUTA",
+"text": "かさを さして あめふり おさんぽ",
+"scene": "かさの読み札"
+},
+{
+"id": "KARUTA-252",
+"game": "KARUTA",
+"text": "かさが ひらいた まあるい おはな",
+"scene": "かさの読み札"
+},
+{
+"id": "KARUTA-253",
+"game": "KARUTA",
+"text": "かぜに ふかれて かさが パタパタ",
+"scene": "かさの読み札"
+},
+{
+"id": "KARUTA-254",
+"game": "KARUTA",
+"text": "からふるな かさが ならんでいるよ",
+"scene": "かさの読み札"
+},
+{
+"id": "KARUTA-255",
+"game": "KARUTA",
+"text": "かっこいい かさを 買ってもらった",
+"scene": "かさの読み札"
+},
+{
+"id": "KARUTA-256",
+"game": "KARUTA",
+"text": "くつを はいて おそとに いこう",
+"scene": "くつの読み札"
+},
+{
+"id": "KARUTA-257",
+"game": "KARUTA",
+"text": "くつを そろえて こんにちは",
+"scene": "くつの読み札"
+},
+{
+"id": "KARUTA-258",
+"game": "KARUTA",
+"text": "くるくると まわる くつの ひも",
+"scene": "くつの読み札"
+},
+{
+"id": "KARUTA-259",
+"game": "KARUTA",
+"text": "くつが ぴかぴか うれしいな",
+"scene": "くつの読み札"
+},
+{
+"id": "KARUTA-260",
+"game": "KARUTA",
+"text": "くつした はいて くつを はこう",
+"scene": "くつの読み札"
+},
+{
+"id": "KARUTA-261",
+"game": "KARUTA",
+"text": "とけいが ちくたく お昼の じかん",
+"scene": "とけいの読み札"
+},
+{
+"id": "KARUTA-262",
+"game": "KARUTA",
+"text": "とけいの はりが ぐるぐる まわる",
+"scene": "とけいの読み札"
+},
+{
+"id": "KARUTA-263",
+"game": "KARUTA",
+"text": "とまらない とけい ずっと うごく",
+"scene": "とけいの読み札"
+},
+{
+"id": "KARUTA-264",
+"game": "KARUTA",
+"text": "とけいを みてね あさの あいさつ",
+"scene": "とけいの読み札"
+},
+{
+"id": "KARUTA-265",
+"game": "KARUTA",
+"text": "とけいさん おはよう チクタクチクタク",
+"scene": "とけいの読み札"
+},
+{
+"id": "KARUTA-266",
+"game": "KARUTA",
+"text": "ぼうしを かぶって おでかけ しよう",
+"scene": "ぼうしの読み札"
+},
+{
+"id": "KARUTA-267",
+"game": "KARUTA",
+"text": "ぼうしが かぜで とばされた",
+"scene": "ぼうしの読み札"
+},
+{
+"id": "KARUTA-268",
+"game": "KARUTA",
+"text": "ぼくの ぼうしは かっこいい あお",
+"scene": "ぼうしの読み札"
+},
+{
+"id": "KARUTA-269",
+"game": "KARUTA",
+"text": "ぼうしを ぬいで ごあいさつ",
+"scene": "ぼうしの読み札"
+},
+{
+"id": "KARUTA-270",
+"game": "KARUTA",
+"text": "ぼうしを ポンと あたまに のせる",
+"scene": "ぼうしの読み札"
+},
+{
+"id": "KARUTA-271",
+"game": "KARUTA",
+"text": "めがねを かけたら よく みえる",
+"scene": "めがねの読み札"
+},
+{
+"id": "KARUTA-272",
+"game": "KARUTA",
+"text": "めがねが ぴかぴか かっこいい",
+"scene": "めがねの読み札"
+},
+{
+"id": "KARUTA-273",
+"game": "KARUTA",
+"text": "めいたんてい みたいだね めがねさん",
+"scene": "めがねの読み札"
+},
+{
+"id": "KARUTA-274",
+"game": "KARUTA",
+"text": "めがねを ふいて ぴっかぴか",
+"scene": "めがねの読み札"
+},
+{
+"id": "KARUTA-275",
+"game": "KARUTA",
+"text": "めがねの おじさん こんにちは",
+"scene": "めがねの読み札"
+},
+{
+"id": "KARUTA-276",
+"game": "KARUTA",
+"text": "かばんに つめて おでかけ じゅんび",
+"scene": "かばんの読み札"
+},
+{
+"id": "KARUTA-277",
+"game": "KARUTA",
+"text": "かばんを せおって いっしょに いこう",
+"scene": "かばんの読み札"
+},
+{
+"id": "KARUTA-278",
+"game": "KARUTA",
+"text": "からっぽの かばん なにを いれよう",
+"scene": "かばんの読み札"
+},
+{
+"id": "KARUTA-279",
+"game": "KARUTA",
+"text": "かばんの なかに 宝物",
+"scene": "かばんの読み札",
+"yomi": "かばんの なかに たからもの"
+},
+{
+"id": "KARUTA-280",
+"game": "KARUTA",
+"text": "かわいい かばん お気に入り",
+"scene": "かばんの読み札"
+},
+{
+"id": "KARUTA-281",
+"game": "KARUTA",
+"text": "たいよう ぴかぴか あつい 夏",
+"scene": "たいようの読み札"
+},
+{
+"id": "KARUTA-282",
+"game": "KARUTA",
+"text": "たいようさん おはよう おそらで 笑う",
+"scene": "たいようの読み札"
+},
+{
+"id": "KARUTA-283",
+"game": "KARUTA",
+"text": "たかい おそらに たいようが ある",
+"scene": "たいようの読み札"
+},
+{
+"id": "KARUTA-284",
+"game": "KARUTA",
+"text": "たっぷり ひかりを くれる たいよう",
+"scene": "たいようの読み札"
+},
+{
+"id": "KARUTA-285",
+"game": "KARUTA",
+"text": "たのしく あそぼう たいようの 下",
+"scene": "たいようの読み札"
+},
+{
+"id": "KARUTA-286",
+"game": "KARUTA",
+"text": "おつきさま きいろい おふね みたい",
+"scene": "おつきさまの読み札"
+},
+{
+"id": "KARUTA-287",
+"game": "KARUTA",
+"text": "おつきさまが おそらで 見守る",
+"scene": "おつきさまの読み札"
+},
+{
+"id": "KARUTA-288",
+"game": "KARUTA",
+"text": "おおきな まるい おつきさま",
+"scene": "おつきさまの読み札"
+},
+{
+"id": "KARUTA-289",
+"game": "KARUTA",
+"text": "おやすみなさい おつきさまと いっしょ",
+"scene": "おつきさまの読み札"
+},
+{
+"id": "KARUTA-290",
+"game": "KARUTA",
+"text": "おつきさま 雲に かくれんぼ",
+"scene": "おつきさまの読み札"
+},
+{
+"id": "KARUTA-291",
+"game": "KARUTA",
+"text": "おほしさま きらきら 夜の おそら",
+"scene": "おほしさまの読み札"
+},
+{
+"id": "KARUTA-292",
+"game": "KARUTA",
+"text": "おねがい ごとする おほしさま",
+"scene": "おほしさまの読み札"
+},
+{
+"id": "KARUTA-293",
+"game": "KARUTA",
+"text": "おほしさまが ぴかっと ひかった",
+"scene": "おほしさまの読み札"
+},
+{
+"id": "KARUTA-294",
+"game": "KARUTA",
+"text": "おそら一面 おほしさま",
+"scene": "おほしさまの読み札"
+},
+{
+"id": "KARUTA-295",
+"game": "KARUTA",
+"text": "おほしさまを つなげて あそぼう",
+"scene": "おほしさまの読み札"
+},
+{
+"id": "KARUTA-296",
+"game": "KARUTA",
+"text": "にじが おそらに 七色だ",
+"scene": "にじの読み札"
+},
+{
+"id": "KARUTA-297",
+"game": "KARUTA",
+"text": "にじの 橋を わたって みたい",
+"scene": "にじの読み札"
+},
+{
+"id": "KARUTA-298",
+"game": "KARUTA",
+"text": "にっこり わらった にじの 橋",
+"scene": "にじの読み札"
+},
+{
+"id": "KARUTA-299",
+"game": "KARUTA",
+"text": "にじが きれいに でているよ",
+"scene": "にじの読み札"
+},
+{
+"id": "KARUTA-300",
+"game": "KARUTA",
+"text": "にじを 見つけて うれしいな",
+"scene": "にじの読み札"
+},
+{
+"id": "KARUTA-301",
+"game": "KARUTA",
+"text": "はなが さいたよ きれいな 色",
+"scene": "はなの読み札"
+},
+{
+"id": "KARUTA-302",
+"game": "KARUTA",
+"text": "はなを みつけて ちょうちょが きた",
+"scene": "はなの読み札"
+},
+{
+"id": "KARUTA-303",
+"game": "KARUTA",
+"text": "はなびらが ひらひら まっている",
+"scene": "はなの読み札"
+},
+{
+"id": "KARUTA-304",
+"game": "KARUTA",
+"text": "はなを お水で 育てよう",
+"scene": "はなの読み札"
+},
+{
+"id": "KARUTA-305",
+"game": "KARUTA",
+"text": "はなやかだね お庭の おはな",
+"scene": "はなの読み札"
+},
+{
+"id": "KARUTA-306",
+"game": "KARUTA",
+"text": "ゆきが こんこん お山に つもる",
+"scene": "ゆきの読み札"
+},
+{
+"id": "KARUTA-307",
+"game": "KARUTA",
+"text": "ゆきだるま つくって あそぼうよ",
+"scene": "ゆきの読み札"
+},
+{
+"id": "KARUTA-308",
+"game": "KARUTA",
+"text": "ゆきが ひらひら おそらから",
+"scene": "ゆきの読み札"
+},
+{
+"id": "KARUTA-309",
+"game": "KARUTA",
+"text": "ゆびが つめたい ゆき遊び",
+"scene": "ゆきの読み札"
+},
+{
+"id": "KARUTA-310",
+"game": "KARUTA",
+"text": "ゆきが とけたら 春が くる",
+"scene": "ゆきの読み札"
+},
+{
+"id": "KARUTA-311",
+"game": "KARUTA",
+"text": "かぶとむし つのが かっこいい",
+"scene": "かぶとむしの読み札"
+},
+{
+"id": "KARUTA-312",
+"game": "KARUTA",
+"text": "かぶとむし 木の うえ 見つけた",
+"scene": "かぶとむしの読み札"
+},
+{
+"id": "KARUTA-313",
+"game": "KARUTA",
+"text": "かぶとむし 力持ちの 王様だ",
+"scene": "かぶとむしの読み札"
+},
+{
+"id": "KARUTA-314",
+"game": "KARUTA",
+"text": "かぶとむし むしゃむしゃ 蜜を 吸う",
+"scene": "かぶとむしの読み札"
+},
+{
+"id": "KARUTA-315",
+"game": "KARUTA",
+"text": "かぶとを かぶった かぶとむし",
+"scene": "かぶとむしの読み札"
+},
+{
+"id": "KARUTA-316",
+"game": "KARUTA",
+"text": "ちょうちょ ひらひら 花の うえ",
+"scene": "ちょうちょの読み札"
+},
+{
+"id": "KARUTA-317",
+"game": "KARUTA",
+"text": "ちょうちょの 羽は きれいな 色",
+"scene": "ちょうちょの読み札"
+},
+{
+"id": "KARUTA-318",
+"game": "KARUTA",
+"text": "ちょうちょが どこかへ 飛んでいく",
+"scene": "ちょうちょの読み札"
+},
+{
+"id": "KARUTA-319",
+"game": "KARUTA",
+"text": "ちいさな 羽の ちょうちょさん",
+"scene": "ちょうちょの読み札"
+},
+{
+"id": "KARUTA-320",
+"game": "KARUTA",
+"text": "ちょうちょと いっしょに かくれんぼ",
+"scene": "ちょうちょの読み札"
+},
+{
+"id": "KARUTA-321",
+"game": "KARUTA",
+"text": "てんとうむし お背中に 七つの 点",
+"scene": "てんとうむしの読み札"
+},
+{
+"id": "KARUTA-322",
+"game": "KARUTA",
+"text": "てんとうむしが 枝を のぼる",
+"scene": "てんとうむしの読み札"
+},
+{
+"id": "KARUTA-323",
+"game": "KARUTA",
+"text": "てんとうむし 赤くて 丸い",
+"scene": "てんとうむしの読み札"
+},
+{
+"id": "KARUTA-324",
+"game": "KARUTA",
+"text": "てを ひろげて 飛ぶ てんとうむし",
+"scene": "てんとうむしの読み札"
+},
+{
+"id": "KARUTA-325",
+"game": "KARUTA",
+"text": "てっぺんまで いこう てんとうむし",
+"scene": "てんとうむしの読み札"
+},
+{
+"id": "KARUTA-326",
+"game": "KARUTA",
+"text": "はちが ぶんぶん お花に きたよ",
+"scene": "はちの読み札",
+"yomi": "ハチが ぶんぶん お花に きたよ"
+},
+{
+"id": "KARUTA-327",
+"game": "KARUTA",
+"text": "ハチミツ 作るよ はたらきもの",
+"scene": "はちの読み札"
+},
+{
+"id": "KARUTA-328",
+"game": "KARUTA",
+"text": "はちの お家は まあるいな",
+"scene": "はちの読み札",
+"yomi": "ハチの おうちは まあるいな"
+},
+{
+"id": "KARUTA-329",
+"game": "KARUTA",
+"text": "はなから はなへ はちが 飛ぶ",
+"scene": "はちの読み札",
+"yomi": "はなから はなへ ハチが 飛ぶ"
+},
+{
+"id": "KARUTA-330",
+"game": "KARUTA",
+"text": "はちさん こんにちは ブンブンブン",
+"scene": "はちの読み札",
+"yomi": "ハチさん こんにちは ブンブンブン"
+},
+{
+"id": "KARUTA-331",
+"game": "KARUTA",
+"text": "ありが 行列 どこまでも",
+"scene": "ありの読み札"
+},
+{
+"id": "KARUTA-332",
+"game": "KARUTA",
+"text": "ありさんが 荷物を はこんでいる",
+"scene": "ありの読み札"
+},
+{
+"id": "KARUTA-333",
+"game": "KARUTA",
+"text": "ありさんの お家は 土の なか",
+"scene": "ありの読み札",
+"yomi": "ありさんの おうちは 土の なか"
+},
+{
+"id": "KARUTA-334",
+"game": "KARUTA",
+"text": "あっちへ こっちへ ありさんが 行く",
+"scene": "ありの読み札"
+},
+{
+"id": "KARUTA-335",
+"game": "KARUTA",
+"text": "ありがとうって 言っている ありさん",
+"scene": "ありの読み札"
+},
+{
+"id": "KARUTA-336",
+"game": "KARUTA",
+"text": "くわがた はさみが かっこいい",
+"scene": "くわがたの読み札"
+},
+{
+"id": "KARUTA-337",
+"game": "KARUTA",
+"text": "くわがた どっしり 木の うえだ",
+"scene": "くわがたの読み札"
+},
+{
+"id": "KARUTA-338",
+"game": "KARUTA",
+"text": "くろい 体の くわがたさん",
+"scene": "くわがたの読み札"
+},
+{
+"id": "KARUTA-339",
+"game": "KARUTA",
+"text": "くわがた 相撲で はっけよい",
+"scene": "くわがたの読み札"
+},
+{
+"id": "KARUTA-340",
+"game": "KARUTA",
+"text": "くわがた 捕まえて うれしいな",
+"scene": "くわがたの読み札"
+},
+{
+"id": "KARUTA-341",
+"game": "KARUTA",
+"text": "ぴあのを 弾いたら たのしいな",
+"scene": "ぴあのの読み札"
+},
+{
+"id": "KARUTA-342",
+"game": "KARUTA",
+"text": "ぴかぴか 光る 黒い ぴあの",
+"scene": "ぴあのの読み札"
+},
+{
+"id": "KARUTA-343",
+"game": "KARUTA",
+"text": "ぴあのの おとが きこえるよ",
+"scene": "ぴあのの読み札"
+},
+{
+"id": "KARUTA-344",
+"game": "KARUTA",
+"text": "ぴあので うたを うたおうよ",
+"scene": "ぴあのの読み札"
+},
+{
+"id": "KARUTA-345",
+"game": "KARUTA",
+"text": "ぴっぴっと 指で ぴあのを 弾く",
+"scene": "ぴあのの読み札"
+},
+{
+"id": "KARUTA-346",
+"game": "KARUTA",
+"text": "たいこを 叩けば ドンドンドン",
+"scene": "たいこの読み札",
+"yomi": "たいこを たたけば ドンドンドン"
+},
+{
+"id": "KARUTA-347",
+"game": "KARUTA",
+"text": "たいこの リズムで 踊ろうよ",
+"scene": "たいこの読み札"
+},
+{
+"id": "KARUTA-348",
+"game": "KARUTA",
+"text": "たのしく 叩こう おっきな たいこ",
+"scene": "たいこの読み札"
+},
+{
+"id": "KARUTA-349",
+"game": "KARUTA",
+"text": "たいこが 鳴るよ お祭だ",
+"scene": "たいこの読み札"
+},
+{
+"id": "KARUTA-350",
+"game": "KARUTA",
+"text": "たたくと 響くよ たいこの おと",
+"scene": "たいこの読み札"
+},
+{
+"id": "KARUTA-351",
+"game": "KARUTA",
+"text": "らっぱを 吹いたら ぷっぷぷー",
+"scene": "らっぱの読み札"
+},
+{
+"id": "KARUTA-352",
+"game": "KARUTA",
+"text": "らんらん 楽しい らっぱの 音",
+"scene": "らっぱの読み札"
+},
+{
+"id": "KARUTA-353",
+"game": "KARUTA",
+"text": "らっぱを 鳴らして 行進だ",
+"scene": "らっぱの読み札"
+},
+{
+"id": "KARUTA-354",
+"game": "KARUTA",
+"text": "らいおん みたいだ らっぱの 音",
+"scene": "らっぱの読み札"
+},
+{
+"id": "KARUTA-355",
+"game": "KARUTA",
+"text": "らっぱの おもちゃで あそぼうよ",
+"scene": "らっぱの読み札"
+},
+{
+"id": "KARUTA-356",
+"game": "KARUTA",
+"text": "すずを 振ったら シャカシャカ リン",
+"scene": "すずの読み札"
+},
+{
+"id": "KARUTA-357",
+"game": "KARUTA",
+"text": "すずの おとが きれいだね",
+"scene": "すずの読み札"
+},
+{
+"id": "KARUTA-358",
+"game": "KARUTA",
+"text": "すずを ならして 踊ろうよ",
+"scene": "すずの読み札"
+},
+{
+"id": "KARUTA-359",
+"game": "KARUTA",
+"text": "すずを つけたよ 子猫ちゃん",
+"scene": "すずの読み札"
+},
+{
+"id": "KARUTA-360",
+"game": "KARUTA",
+"text": "すずしい 音だよ すずの おと",
+"scene": "すずの読み札"
+},
+{
+"id": "KARUTA-361",
+"game": "KARUTA",
+"text": "ふえを 吹いたら ぴーひゃらら",
+"scene": "ふえの読み札"
+},
+{
+"id": "KARUTA-362",
+"game": "KARUTA",
+"text": "ふえの おとが お空に 響く",
+"scene": "ふえの読み札"
+},
+{
+"id": "KARUTA-363",
+"game": "KARUTA",
+"text": "ふーっと 吹こうよ 小さな ふえ",
+"scene": "ふえの読み札"
+},
+{
+"id": "KARUTA-364",
+"game": "KARUTA",
+"text": "ふえを 鳴らして 合図だよ",
+"scene": "ふえの読み札"
+},
+{
+"id": "KARUTA-365",
+"game": "KARUTA",
+"text": "ふえの リズムで 行進だ",
+"scene": "ふえの読み札"
+},
+{
+"id": "KARUTA-366",
+"game": "KARUTA",
+"text": "ぱんを もぐもぐ 朝ごはん",
+"scene": "ぱんの読み札"
+},
+{
+"id": "KARUTA-367",
+"game": "KARUTA",
+"text": "ぱんの 匂いが 香ばしい",
+"scene": "ぱんの読み札"
+},
+{
+"id": "KARUTA-368",
+"game": "KARUTA",
+"text": "ぱくぱく たべよう おいしい ぱん",
+"scene": "ぱんの読み札"
+},
+{
+"id": "KARUTA-369",
+"game": "KARUTA",
+"text": "ぱんだの お顔の ぱんが ある",
+"scene": "ぱんの読み札"
+},
+{
+"id": "KARUTA-370",
+"game": "KARUTA",
+"text": "ぱんを 焼いたら ほかほかだ",
+"scene": "ぱんの読み札"
+},
+{
+"id": "KARUTA-371",
+"game": "KARUTA",
+"text": "たまごを 割ったら 黄身が でた",
+"scene": "たまごの読み札"
+},
+{
+"id": "KARUTA-372",
+"game": "KARUTA",
+"text": "たまご 料理は だいすきだ",
+"scene": "たまごの読み札"
+},
+{
+"id": "KARUTA-373",
+"game": "KARUTA",
+"text": "たいせつに もとうね たまごさん",
+"scene": "たまごの読み札"
+},
+{
+"id": "KARUTA-374",
+"game": "KARUTA",
+"text": "たまごが ころんと 転がった",
+"scene": "たまごの読み札"
+},
+{
+"id": "KARUTA-375",
+"game": "KARUTA",
+"text": "たっぷり 食べよう たまごだよ",
+"scene": "たまごの読み札"
+},
+{
+"id": "KARUTA-376",
+"game": "KARUTA",
+"text": "おにぎり むしゃむしゃ 梅干しだ",
+"scene": "おにぎりの読み札"
+},
+{
+"id": "KARUTA-377",
+"game": "KARUTA",
+"text": "おにぎり 握って お弁当",
+"scene": "おにぎりの読み札"
+},
+{
+"id": "KARUTA-378",
+"game": "KARUTA",
+"text": "おおきな 三角 おにぎりさん",
+"scene": "おにぎりの読み札"
+},
+{
+"id": "KARUTA-379",
+"game": "KARUTA",
+"text": "おいしいね 鮭の おにぎり",
+"scene": "おにぎりの読み札"
+},
+{
+"id": "KARUTA-380",
+"game": "KARUTA",
+"text": "おにぎり もって ピクニック",
+"scene": "おにぎりの読み札"
+},
+{
+"id": "KARUTA-381",
+"game": "KARUTA",
+"text": "けーきに いちごが 乗っている",
+"scene": "けーきの読み札"
+},
+{
+"id": "KARUTA-382",
+"game": "KARUTA",
+"text": "けーきを たべて お祝いだ",
+"scene": "けーきの読み札"
+},
+{
+"id": "KARUTA-383",
+"game": "KARUTA",
+"text": "けーきが 甘くて おいしいな",
+"scene": "けーきの読み札"
+},
+{
+"id": "KARUTA-384",
+"game": "KARUTA",
+"text": "けずった チョコの けーきだよ",
+"scene": "けーきの読み札"
+},
+{
+"id": "KARUTA-385",
+"game": "KARUTA",
+"text": "けーきを みんなで 分けようよ",
+"scene": "けーきの読み札"
+},
+{
+"id": "KARUTA-386",
+"game": "KARUTA",
+"text": "あめが 甘くて カラフルだ",
+"scene": "あめの読み札"
+},
+{
+"id": "KARUTA-387",
+"game": "KARUTA",
+"text": "あめを なめたら 元気だね",
+"scene": "あめの読み札"
+},
+{
+"id": "KARUTA-388",
+"game": "KARUTA",
+"text": "あかい りんごの あめがある",
+"scene": "あめの読み札"
+},
+{
+"id": "KARUTA-389",
+"game": "KARUTA",
+"text": "あめを お口で ころがそう",
+"scene": "あめの読み札"
+},
+{
+"id": "KARUTA-390",
+"game": "KARUTA",
+"text": "あめを もらって にっこにこ",
+"scene": "あめの読み札"
+},
+{
+"id": "KARUTA-391",
+"game": "KARUTA",
+"text": "あいす 冷たくて おいしいな",
+"scene": "あいすの読み札"
+},
+{
+"id": "KARUTA-392",
+"game": "KARUTA",
+"text": "あいすの コーンが サクサクだ",
+"scene": "あいすの読み札"
+},
+{
+"id": "KARUTA-393",
+"game": "KARUTA",
+"text": "あまい バニラの あいすだよ",
+"scene": "あいすの読み札"
+},
+{
+"id": "KARUTA-394",
+"game": "KARUTA",
+"text": "あつい 夏には あいすだね",
+"scene": "あいすの読み札"
+},
+{
+"id": "KARUTA-395",
+"game": "KARUTA",
+"text": "あいすが とけるよ 急いで たべよう",
+"scene": "あいすの読み札"
+},
+{
+"id": "SHOP-001",
+"game": "SHOP",
+"text": "どこのおみせにいく？",
+"scene": "店選択画面"
+},
+{
+"id": "SHOP-002",
+"game": "SHOP",
+"text": "やおやさん！",
+"scene": "店へ入ったとき"
+},
+{
+"id": "SHOP-003",
+"game": "SHOP",
+"text": "おさかなや！",
+"scene": "店へ入ったとき"
+},
+{
+"id": "SHOP-004",
+"game": "SHOP",
+"text": "おかしや！",
+"scene": "店へ入ったとき"
+},
+{
+"id": "SHOP-005",
+"game": "SHOP",
+"text": "パンやさん！",
+"scene": "店へ入ったとき"
+},
+{
+"id": "SHOP-006",
+"game": "SHOP",
+"text": "おもちゃや！",
+"scene": "店へ入ったとき"
+},
+{
+"id": "SHOP-007",
+"game": "SHOP",
+"text": "おはなや！",
+"scene": "店へ入ったとき"
+},
+{
+"id": "SHOP-008",
+"game": "SHOP",
+"text": "コンビニ！",
+"scene": "店へ入ったとき"
+},
+{
+"id": "SHOP-009",
+"game": "SHOP",
+"text": "それはもうかったよ！",
+"scene": "購入済み商品を選んだとき"
+},
+{
+"id": "SHOP-010",
+"game": "SHOP",
+"text": "にんじん、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-011",
+"game": "SHOP",
+"text": "じゃがいも、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-012",
+"game": "SHOP",
+"text": "コーン、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-013",
+"game": "SHOP",
+"text": "トマト、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-014",
+"game": "SHOP",
+"text": "なす、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-015",
+"game": "SHOP",
+"text": "きゅうり、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-016",
+"game": "SHOP",
+"text": "たまねぎ、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-017",
+"game": "SHOP",
+"text": "ブロッコリー、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-018",
+"game": "SHOP",
+"text": "かぼちゃ、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-019",
+"game": "SHOP",
+"text": "さつまいも、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-020",
+"game": "SHOP",
+"text": "ぶどう、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-021",
+"game": "SHOP",
+"text": "メロン、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-022",
+"game": "SHOP",
+"text": "すいか、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-023",
+"game": "SHOP",
+"text": "いちご、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-024",
+"game": "SHOP",
+"text": "もも、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-025",
+"game": "SHOP",
+"text": "りんご、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-026",
+"game": "SHOP",
+"text": "キノコ、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-027",
+"game": "SHOP",
+"text": "さくらんぼ、オッケー！",
+"scene": "やおやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-028",
+"game": "SHOP",
+"text": "さかな、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-029",
+"game": "SHOP",
+"text": "たこ、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-030",
+"game": "SHOP",
+"text": "いか、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-031",
+"game": "SHOP",
+"text": "えび、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-032",
+"game": "SHOP",
+"text": "かに、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-033",
+"game": "SHOP",
+"text": "ふぐ、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-034",
+"game": "SHOP",
+"text": "かい、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-035",
+"game": "SHOP",
+"text": "さめ、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-036",
+"game": "SHOP",
+"text": "くじら、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-037",
+"game": "SHOP",
+"text": "いるか、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-038",
+"game": "SHOP",
+"text": "ねったいぎょ、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-039",
+"game": "SHOP",
+"text": "ロブスター、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-040",
+"game": "SHOP",
+"text": "ペンギン、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-041",
+"game": "SHOP",
+"text": "かめ、オッケー！",
+"scene": "おさかなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-042",
+"game": "SHOP",
+"text": "あめ、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-043",
+"game": "SHOP",
+"text": "クッキー、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-044",
+"game": "SHOP",
+"text": "チョコ、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-045",
+"game": "SHOP",
+"text": "ドーナツ、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-046",
+"game": "SHOP",
+"text": "ケーキ、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-047",
+"game": "SHOP",
+"text": "プリン、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-048",
+"game": "SHOP",
+"text": "アイス、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-049",
+"game": "SHOP",
+"text": "だんご、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-050",
+"game": "SHOP",
+"text": "ペロペロキャンディ、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-051",
+"game": "SHOP",
+"text": "かきごおり、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-052",
+"game": "SHOP",
+"text": "はちみつ、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-053",
+"game": "SHOP",
+"text": "ポップコーン、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-054",
+"game": "SHOP",
+"text": "バースデーケーキ、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-055",
+"game": "SHOP",
+"text": "クロワッサン、オッケー！",
+"scene": "おかしやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-056",
+"game": "SHOP",
+"text": "しょくパン、オッケー！",
+"scene": "パンやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-057",
+"game": "SHOP",
+"text": "クロワッサン、オッケー！",
+"scene": "パンやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-058",
+"game": "SHOP",
+"text": "フランスパン、オッケー！",
+"scene": "パンやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-059",
+"game": "SHOP",
+"text": "ベーグル、オッケー！",
+"scene": "パンやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-060",
+"game": "SHOP",
+"text": "パンケーキ、オッケー！",
+"scene": "パンやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-061",
+"game": "SHOP",
+"text": "ワッフル、オッケー！",
+"scene": "パンやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-062",
+"game": "SHOP",
+"text": "サンドイッチ、オッケー！",
+"scene": "パンやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-063",
+"game": "SHOP",
+"text": "ホットドッグ、オッケー！",
+"scene": "パンやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-064",
+"game": "SHOP",
+"text": "ピザ、オッケー！",
+"scene": "パンやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-065",
+"game": "SHOP",
+"text": "プレッツェル、オッケー！",
+"scene": "パンやさんで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-066",
+"game": "SHOP",
+"text": "くまさん、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-067",
+"game": "SHOP",
+"text": "ロボット、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-068",
+"game": "SHOP",
+"text": "くるま、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-069",
+"game": "SHOP",
+"text": "きしゃ、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-070",
+"game": "SHOP",
+"text": "ボール、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-071",
+"game": "SHOP",
+"text": "ゲーム、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-072",
+"game": "SHOP",
+"text": "パズル、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-073",
+"game": "SHOP",
+"text": "たいこ、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-074",
+"game": "SHOP",
+"text": "きょうりゅう、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-075",
+"game": "SHOP",
+"text": "UFO、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-076",
+"game": "SHOP",
+"text": "しょうぼうしゃ、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-077",
+"game": "SHOP",
+"text": "パトカー、オッケー！",
+"scene": "おもちゃやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-078",
+"game": "SHOP",
+"text": "はなたば、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-079",
+"game": "SHOP",
+"text": "バラ、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-080",
+"game": "SHOP",
+"text": "ひまわり、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-081",
+"game": "SHOP",
+"text": "チューリップ、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-082",
+"game": "SHOP",
+"text": "ハイビスカス、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-083",
+"game": "SHOP",
+"text": "サクラ、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-084",
+"game": "SHOP",
+"text": "マーガレット、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-085",
+"game": "SHOP",
+"text": "サボテン、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-086",
+"game": "SHOP",
+"text": "ツリー、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-087",
+"game": "SHOP",
+"text": "クローバー、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-088",
+"game": "SHOP",
+"text": "もみじ、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-089",
+"game": "SHOP",
+"text": "おちば、オッケー！",
+"scene": "おはなやで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-090",
+"game": "SHOP",
+"text": "おにぎり、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-091",
+"game": "SHOP",
+"text": "ハンバーガー、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-092",
+"game": "SHOP",
+"text": "ポテト、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-093",
+"game": "SHOP",
+"text": "ぎゅうにゅう、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-094",
+"game": "SHOP",
+"text": "おべんとう、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-095",
+"game": "SHOP",
+"text": "おちゃ、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-096",
+"game": "SHOP",
+"text": "バナナ、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-097",
+"game": "SHOP",
+"text": "ジュース、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-098",
+"game": "SHOP",
+"text": "たまご、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-099",
+"game": "SHOP",
+"text": "コーヒー、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-100",
+"game": "SHOP",
+"text": "かさ、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-101",
+"game": "SHOP",
+"text": "しんぶん、オッケー！",
+"scene": "コンビニで正しい商品を選んだとき"
+},
+{
+"id": "SHOP-102",
+"game": "SHOP",
+"text": "やったー！ レジで おかねを わたしてね！",
+"scene": "買う物をすべて集めたとき"
+},
+{
+"id": "SHOP-103",
+"game": "SHOP",
+"text": "ちがうよ〜",
+"scene": "違う商品を選んだとき"
+},
+{
+"id": "SHOP-104",
+"game": "SHOP",
+"text": "オッケー！ ありがとう！ またきてね！",
+"scene": "会計成功時"
+},
+{
+"id": "SHOP-105",
+"game": "SHOP",
+"text": "レジの ひかるところに わたしてね！",
+"scene": "会計開始時"
+},
+{
+"id": "CARE-001",
+"game": "CARE",
+"text": "ピンクの おさつと おなじものを えらんでね",
+"scene": "レジの見本がピンクのお札"
+},
+{
+"id": "CARE-002",
+"game": "CARE",
+"text": "あおい コインと おなじものを えらんでね",
+"scene": "レジの見本が青いコイン"
+},
+{
+"id": "CARE-003",
+"game": "CARE",
+"text": "みどりの おさつと おなじものを えらんでね",
+"scene": "レジの見本が緑のお札"
+},
+{
+"id": "CARE-004",
+"game": "CARE",
+"text": "おしい！ ひかっている おかねと おなじものを さがしてね",
+"scene": "違うお金を選んだとき"
+},
+{
+"id": "CARE-005",
+"game": "CARE",
+"text": "せいかい！ ありがとう！",
+"scene": "正しいお金を選んだとき"
+},
+{
+"id": "CARE-006",
+"game": "CARE",
+"text": "かごが いっぱい！ レジへ いこう！",
+"scene": "店の商品をすべてかごへ入れたとき"
+},
+{
+"id": "TOY-001",
+"game": "TOY",
+"text": "たからばこへ すすもう。うしろむきの あいだに うごこう",
+"scene": "ステージ1開始"
+},
+{
+"id": "TOY-002",
+"game": "TOY",
+"text": "なかまの ところへ すすんで、みんなで ひかりへ いこう。うしろむきの あいだに うごこう",
+"scene": "ステージ2開始"
+},
+{
+"id": "TOY-003",
+"game": "TOY",
+"text": "なかまを それぞれの ひかる ばしょへ つれていこう。うしろむきの あいだに うごこう",
+"scene": "ステージ3開始"
+},
+{
+"id": "TOY-004",
+"game": "TOY",
+"text": "もうすぐ ふりむくよ",
+"scene": "振り向く直前"
+},
+{
+"id": "TOY-005",
+"game": "TOY",
+"text": "ぴたっ。とまって",
+"scene": "女の子が振り向いたとき"
+},
+{
+"id": "TOY-006",
+"game": "TOY",
+"text": "みつかっちゃった。だいじょうぶ",
+"scene": "動いているところを見つかったとき"
+},
+{
+"id": "TOY-007",
+"game": "TOY",
+"text": "なかまになったよ",
+"scene": "1人目・2人目の仲間を助けたとき"
+},
+{
+"id": "TOY-008",
+"game": "TOY",
+"text": "みんな なかまになったよ。ひかりへ いこう",
+"scene": "3人目の仲間を助けたとき"
+},
+{
+"id": "TOY-009",
+"game": "TOY",
+"text": "おうちに ついたよ",
+"scene": "仲間が個別ゴールへ着いたとき"
+},
+{
+"id": "TOY-010",
+"game": "TOY",
+"text": "みんな おうちに ついたよ",
+"scene": "全員が個別ゴールへ着いた瞬間"
+},
+{
+"id": "TOY-011",
+"game": "TOY",
+"text": "たからばこに ついた！ つぎへ いこう",
+"scene": "ステージ1クリア"
+},
+{
+"id": "TOY-012",
+"game": "TOY",
+"text": "みんなで ゴールした！ つぎへ いこう",
+"scene": "ステージ2クリア"
+},
+{
+"id": "TOY-013",
+"game": "TOY",
+"text": "やったね。みんな それぞれの ばしょへ かえれたよ",
+"scene": "最終クリア"
+},
+{
+"id": "FOREST-001",
+"game": "FOREST",
+"text": "そらへ、しゅっぱつ！",
+"scene": "旧インライン処理・場面1開始"
+},
+{
+"id": "FOREST-002",
+"game": "FOREST",
+"text": "よるの そらを とぼう！",
+"scene": "旧インライン処理・場面2開始"
+},
+{
+"id": "FOREST-003",
+"game": "FOREST",
+"text": "ひかる わを くぐろう！",
+"scene": "旧インライン処理・場面3開始"
+},
+{
+"id": "FOREST-004",
+"game": "FOREST",
+"text": "ついた！ もりの なかまが まっていたよ！",
+"scene": "ゴール"
+},
+{
+"id": "FOREST-005",
+"game": "FOREST",
+"text": "ひかる ところで タッチ！",
+"scene": "コマ回し・着地のタイミング案内"
+},
+{
+"id": "FOREST-006",
+"game": "FOREST",
+"text": "いい かいてん！",
+"scene": "コマ回し成功"
+},
+{
+"id": "FOREST-007",
+"game": "FOREST",
+"text": "もう いっかい！",
+"scene": "コマの回転が弱い"
+},
+{
+"id": "FOREST-008",
+"game": "FOREST",
+"text": "おしい！ もう いっかい！",
+"scene": "コマが強すぎる・着地失敗"
+},
+{
+"id": "FOREST-009",
+"game": "FOREST",
+"text": "そらへ しゅっぱつ！",
+"scene": "飛行開始（現行処理）"
+},
+{
+"id": "FOREST-010",
+"game": "FOREST",
+"text": "ぴったり！",
+"scene": "着地成功"
+},
+{
+"id": "FOREST-011",
+"game": "FOREST",
+"text": "りすさん",
+"scene": "リスをタップ・ゴール画面で選択"
+},
+{
+"id": "FOREST-012",
+"game": "FOREST",
+"text": "とりさん",
+"scene": "鳥をタップ・ゴール画面で選択"
+},
+{
+"id": "FOREST-013",
+"game": "FOREST",
+"text": "うさぎさん",
+"scene": "ウサギをタップ・ゴール画面で選択"
+},
+{
+"id": "YURA-001",
+"game": "YURA",
+"text": "ゆらゆらするよ。ゆびで まんなかに ささえてね",
+"scene": "バランスゲーム開始"
+},
+{
+"id": "YURA-002",
+"game": "YURA",
+"text": "だいじょうぶ。もういっかい ささえてみよう",
+"scene": "バランス失敗"
+},
+{
+"id": "YURA-003",
+"game": "YURA",
+"text": "ひかる ところへ うごいて、おもちゃを うけとめよう",
+"scene": "キャッチゲーム開始"
+},
+{
+"id": "YURA-004",
+"game": "YURA",
+"text": "キャッチできたね",
+"scene": "キャッチ成功"
+},
+{
+"id": "YURA-005",
+"game": "YURA",
+"text": "おちる ところへ いって、もういっかい",
+"scene": "取り逃し"
+},
+{
+"id": "YURA-006",
+"game": "YURA",
+"text": "ちょっと こわいね。ゆびで つくえのしたへ いこう",
+"scene": "安全な場所へ移動開始"
+},
+{
+"id": "YURA-007",
+"game": "YURA",
+"text": "あんぜんな ところに ついたよ",
+"scene": "机の下へ到着"
+},
+{
+"id": "YURA-008",
+"game": "YURA",
+"text": "あたまを まもれたね。よかったね",
+"scene": "頭を守る姿勢になったとき"
+},
+{
+"id": "YURA-009",
+"game": "YURA",
+"text": "じょうずに あたまを まもれたね",
+"scene": "最終成功"
+},
+{
+"id": "YURA-010",
+"game": "YURA",
+"text": "すきな おへやを えらんでね",
+"scene": "部屋選択画面"
+},
+{
+"id": "YURA-011",
+"game": "YURA",
+"text": "つづきから あそべるよ",
+"scene": "途中データがある状態で開始"
+}
+]

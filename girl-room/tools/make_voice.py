@@ -25,9 +25,11 @@ def call(path, body=None):
         return response.read()
 
 
-def speak(text, speaker, speed=0.95, pitch=0.0, intonation=1.15):
+def speak(text, speaker, speed=0.95, pitch=0.0, intonation=1.15, kana_log=None):
     """文を読み上げて、mp3 のバイト列を返す。"""
     query = json.loads(call('/audio_query?speaker=%d&text=%s' % (speaker, urllib.parse.quote(text)), {}))
+    if kana_log is not None:
+        kana_log.append(query.get('kana', ''))
     query['speedScale'] = speed
     query['pitchScale'] = pitch
     query['intonationScale'] = intonation
@@ -69,6 +71,30 @@ def main():
             table[line['text']] = name
             print(name, len(data) // 1024, 'KB')
         json.dump(table, open(os.path.join(folder, 'voices.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    elif mode == 'all':
+        # 全ゲーム分：make_voice.py all <lines.json> <voiceフォルダ> <版の名前> <番号> <読みの記録.txt>
+        lines = json.load(open(sys.argv[2], encoding='utf-8'))
+        folder, version, speaker, log_path = sys.argv[3], sys.argv[4], int(sys.argv[5]), sys.argv[6]
+        os.makedirs(os.path.join(folder, version), exist_ok=True)
+        table, log = {}, []
+        for line in lines:
+            text = line['text']
+            if text in table:
+                continue
+            name = '%s/%s.mp3' % (version, line['id'])
+            path = os.path.join(folder, name)
+            kana = []
+            if not os.path.exists(path):
+                # ひらがな1文字は、ゆっくりはっきり読む。
+                data = speak(line.get('yomi') or text, speaker, 0.85 if line['game'] == 'HIRA' else 0.95, kana_log=kana)
+                open(path, 'wb').write(data)
+            table[text] = name
+            log.append('%s\t%s\t%s' % (line['id'], text, kana[0] if kana else '(作成済み)'))
+            if len(table) % 50 == 0:
+                print(len(table), flush=True)
+        json.dump(table, open(os.path.join(folder, 'voices.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        open(log_path, 'w', encoding='utf-8').write('\n'.join(log) + '\n')
+        print('できた', len(table))
 
 
 main()
