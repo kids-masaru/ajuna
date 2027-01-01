@@ -8,9 +8,10 @@
   <title>いっしょにあそぼ！ わたしのおへや</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icons/icon-girl-room-256-v1.png">
-  <link rel="stylesheet" href="styles/app.css?v=16">
-  <link rel="stylesheet" href="styles/adventure.css?v=16">
-  <link rel="stylesheet" href="styles/care.css?v=16">
+  <link rel="stylesheet" href="styles/app.css?v=17">
+  <link rel="stylesheet" href="styles/adventure.css?v=17">
+  <link rel="stylesheet" href="styles/care.css?v=17">
+  <link rel="stylesheet" href="styles/cooking.css?v=17">
 </head>
 <body>
   <main id="game" aria-live="polite">
@@ -41,6 +42,10 @@
         <button class="place-card place-card--store" type="button" data-menu="shopkeeper" aria-label="おかいもの">
           <span class="place-picture place-picture--store" aria-hidden="true"></span>
           <span>おかいもの</span>
+        </button>
+        <button class="place-card place-card--cook" type="button" data-menu="cooking" aria-label="おりょうり">
+          <span class="place-picture place-picture--cook" aria-hidden="true"></span>
+          <span>おりょうり</span>
         </button>
       </nav>
 
@@ -163,6 +168,35 @@
       </header>
       <div id="adventure-stage" class="adventure-stage"></div>
     </section>
+    <section id="cooking-screen" class="screen cooking-screen" aria-label="おりょうり">
+      <header class="top-controls">
+        <button id="cooking-back" class="round-button back-mark" type="button" aria-label="ひとつまえにもどる"></button>
+      </header>
+      <section id="cook-picker" class="cook-picker" aria-label="つくるりょうりをえらぶ"></section>
+      <section id="cook-gather" class="cook-gather" hidden aria-label="ざいりょうをえらぶ">
+        <div class="cook-sample" aria-label="みほん">
+          <div id="cook-needs" class="cook-needs"></div>
+          <span class="cook-arrow" aria-hidden="true"></span>
+          <img id="cook-sample-dish" alt="" draggable="false">
+        </div>
+        <div id="cook-shelf" class="cook-shelf"></div>
+      </section>
+      <section id="cook-make" class="cook-make" hidden aria-label="つくる">
+        <div id="cook-steps" class="cook-steps" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div id="cook-stage" class="cook-stage">
+          <div id="cook-target" class="cook-target">
+            <img id="cook-base" alt="" draggable="false">
+            <img id="cook-next" alt="" draggable="false">
+          </div>
+          <div id="cook-source" class="cook-source" hidden></div>
+          <div id="cook-tool" class="cook-tool" hidden aria-hidden="true"></div>
+          <div id="cook-hint" class="cook-hint" hidden aria-hidden="true"></div>
+        </div>
+      </section>
+      <section id="cook-done" class="cook-done" hidden aria-label="できあがり">
+        <img id="cook-dish" alt="" draggable="false">
+      </section>
+    </section>
   </main>
 
   <template id="choice-template">
@@ -172,7 +206,8 @@
     </button>
   </template>
 
-  <script src="scripts/adventure.js?v=16" defer></script>
-  <script src="scripts/app.js?v=16" defer></script>
+  <script src="scripts/adventure.js?v=17" defer></script>
+  <script src="scripts/cooking.js?v=17" defer></script>
+  <script src="scripts/app.js?v=17" defer></script>
 </body>
 </html>

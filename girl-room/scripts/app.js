@@ -108,6 +108,9 @@
     ],
     shopkeeper: [
       { id: 'shopping', label: 'おかいもの', color: '#fff0c6', picture: '#e8aa58' }
+    ],
+    cooking: [
+      { id: 'cooking', label: 'おりょうり', color: '#ffe3d2', picture: '#e0805a' }
     ]
   };
 
@@ -157,6 +160,18 @@
       roomScreen.classList.add('is-active');
       state.currentScreen = 'room';
     }
+  });
+
+  // おりょうり：作り終わったら、そのままメルちゃんが食べる場面へつなぐ。
+  var cooking = window.createRoomCooking({
+    say: say,
+    playTone: playTone,
+    playPop: playPop,
+    onExit: function () {
+      roomScreen.classList.add('is-active');
+      state.currentScreen = 'room';
+    },
+    onServe: serveCooked
   });
 
   function later(list, callback, delay) {
@@ -329,6 +344,8 @@
       openActivity(choice);
     } else if (choice === 'shopping') {
       openShopping();
+    } else if (choice === 'cooking') {
+      openCooking();
     } else {
       openAdventure(choice);
     }
@@ -340,6 +357,26 @@
     roomScreen.classList.remove('is-active');
     state.currentScreen = 'adventure';
     playPop();
+  }
+
+  function openCooking() {
+    closeChoicePanel();
+    roomScreen.classList.remove('is-active');
+    state.currentScreen = 'cooking';
+    cooking.open();
+    playPop();
+  }
+
+  // 作った料理（0＝カレー、1＝おにぎり、2＝パンケーキ）を「いただきます」と食べて、部屋へ戻る。
+  function serveCooked(index) {
+    openActivity('food');
+    activityOptions.replaceChildren();
+    careProgress.hidden = true;
+    activityBusy = true;
+    say('いただきます');
+    later(activityTimers, function () {
+      eatFood({ eatArt: './assets/character/care/eat-' + EAT_NAMES[index] + '-v1.webp' }, true);
+    }, 1300);
   }
 
   function openShopping() {
@@ -859,7 +896,8 @@
   }
 
   // 渡した食べ物を食べる絵に切り替え、「あーん」と「もぐもぐ」を3回くり返す。
-  function eatFood(food) {
+  // whole＝料理を作ったあとの食事。1回食べたら「ごちそうさま」で終わる。
+  function eatFood(food, whole) {
     setCharacterImage(food.eatArt, 'is-care', 'care-eat');
     [0, 1, 2].forEach(function (step) {
       later(activityTimers, function () {
@@ -872,6 +910,7 @@
       }, step * 620 + 300);
     });
     later(activityTimers, function () {
+      if (whole) { playPop(); finishActivity('ごちそうさまでした'); return; }
       setProgress(state.careCount + 1);
       playPop();
       activityBusy = false;

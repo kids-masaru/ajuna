@@ -1,0 +1,160 @@
+/* おりょうり：料理をえらぶ → 材料をあつめる → 指でまねをして作る → できあがり。 */
+.cooking-screen { background: #fbead9 url("../assets/cooking/kitchen-v1.webp") center / cover no-repeat; }
+.place-picture--cook { background-image: url("../assets/cooking/curry-v1-5.webp"); }
+.place-card--cook { color: #d1653f; }
+
+/* ---- 1. 料理をえらぶ ---- */
+.cook-picker {
+  position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; justify-items: center; align-content: center;
+  gap: 2.2vh; padding: calc(var(--safe-top) + 84px) 14px calc(var(--safe-bottom) + 10px);
+}
+.cook-card {
+  width: min(58vw, 23vh); aspect-ratio: 1; padding: 9%; border: 4px solid #fff; border-radius: 30px;
+  background: #fffaf0; box-shadow: 0 6px 0 rgba(140,90,60,.16), 0 10px 18px rgba(106,70,72,.16);
+  animation: cook-pop .4s ease-out both;
+}
+.cook-card:nth-child(2) { animation-delay: .07s; }
+.cook-card:nth-child(3) { animation-delay: .14s; }
+.cook-card:active { transform: translateY(4px) scale(.97); }
+.cook-card img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+/* ---- 2. 見本と同じ材料をあつめる ---- */
+.cook-gather {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3.4vh; padding: calc(var(--safe-top) + 84px) 14px calc(var(--safe-bottom) + 12px);
+}
+.cook-sample {
+  display: flex; align-items: center; gap: 9px; padding: 10px 14px; border: 4px solid #fff; border-radius: 28px;
+  background: rgba(255,255,255,.93); box-shadow: 0 5px 14px rgba(106,70,72,.16);
+}
+.cook-needs { display: flex; gap: 7px; }
+.cook-need {
+  position: relative; width: clamp(56px, 17vw, 96px); aspect-ratio: 1; padding: 8%; border: 3px dashed #e8a98a; border-radius: 18px;
+  background: #fff8ef center / contain no-repeat content-box;
+}
+/* 見つけた材料は、みどりのわくと丸じるしで「できた」を伝える。 */
+.cook-need.is-found { border-style: solid; border-color: #53c9a4; background-color: #eafff5; animation: cook-pop .36s ease-out; }
+.cook-need.is-found::after {
+  content: ""; position: absolute; right: -7px; top: -7px; width: 22px; height: 22px; border: 3px solid #fff; border-radius: 50%;
+  background: #53c9a4; box-shadow: 0 2px 4px rgba(60,120,100,.3);
+}
+.cook-arrow {
+  flex: none; width: 0; height: 0; border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 18px solid #f0a35e;
+}
+#cook-sample-dish { flex: none; width: clamp(62px, 19vw, 108px); aspect-ratio: 1; object-fit: contain; }
+.cook-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(92vw, 44vh, 470px); }
+.cook-item {
+  aspect-ratio: 1; padding: 13%; border: 4px solid #fff; border-radius: 26px;
+  background: #fffaf0 center / contain no-repeat content-box;
+  box-shadow: 0 5px 0 rgba(140,90,60,.16), 0 8px 14px rgba(106,70,72,.14); transition: opacity .25s, transform .25s;
+}
+.cook-item:active { transform: translateY(3px) scale(.96); }
+.cook-item.is-taken { opacity: .22; transform: scale(.86); box-shadow: none; }
+.cook-item.is-wrong { animation: cook-shake .4s ease-in-out; }
+
+/* ---- 3. 指でまねをして作る ---- */
+.cook-make { position: absolute; inset: 0; }
+.cook-steps {
+  position: absolute; z-index: 5; top: calc(var(--safe-top) + 20px); left: 50%; display: flex; gap: 11px; padding: 8px 14px;
+  border: 3px solid #fff; border-radius: 999px; background: rgba(255,255,255,.88); transform: translateX(-50%);
+}
+.cook-steps span { width: 20px; height: 20px; border: 3px solid #e9c9b2; border-radius: 50%; background: #fff; transition: background .2s, transform .2s; }
+.cook-steps span.is-now { border-color: #f0a35e; background: #ffd56b; transform: scale(1.2); }
+.cook-steps span.is-filled { border-color: #3fb48e; background: #53c9a4; transform: none; }
+.cook-stage { position: absolute; inset: calc(var(--safe-top) + 84px) 0 0 0; touch-action: none; }
+.cook-target {
+  position: absolute; left: 50%; top: 44%; width: min(78vw, 50vh); aspect-ratio: 1.2; translate: -50% -50%;
+}
+.cook-target img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+  filter: drop-shadow(0 12px 9px rgba(90,60,40,.26));
+}
+#cook-next { opacity: 0; transition: opacity .16s linear; }
+.cook-target.is-enter { animation: cook-pop .36s ease-out; }
+.cook-target.is-bump { animation: cook-bump .16s ease-out; }
+.cook-target.is-squeeze { animation: cook-squeeze .24s ease-out; }
+.cook-target.is-sizzling { animation: cook-sizzle .14s linear infinite; }
+.cook-target.is-flipping { animation: cook-flip .56s ease-in-out; }
+.cook-target.is-done { animation: cook-done .6s ease-out; }
+.cook-target.is-waiting::after {
+  content: ""; position: absolute; inset: 6%; border: 6px dashed rgba(255,214,64,.95); border-radius: 50%;
+  animation: cook-pulse .6s ease-in-out infinite alternate;
+}
+.cook-source, .cook-drag {
+  position: absolute; width: min(36vw, 22vh); aspect-ratio: 1.25; background: center / contain no-repeat;
+  filter: drop-shadow(0 8px 6px rgba(90,60,40,.26));
+}
+.cook-source { left: 5%; bottom: calc(var(--safe-bottom) + 20px); animation: cook-call .7s ease-in-out infinite alternate; }
+.cook-source.is-empty { opacity: .18; animation: none; }
+.cook-drag { z-index: 8; translate: -50% -50%; pointer-events: none; scale: 1.08; }
+.cook-drag.is-dropped { opacity: 0; scale: .5; transition: opacity .24s, scale .24s; }
+.cook-drag.is-returning { transition: left .26s ease-out, top .26s ease-out; }
+.cook-tool {
+  position: absolute; z-index: 9; right: 5%; bottom: calc(var(--safe-bottom) + 20px); width: min(30vw, 19vh); aspect-ratio: .86;
+  background: center / contain no-repeat; pointer-events: none; transform-origin: 82% 82%;
+  filter: drop-shadow(0 8px 6px rgba(70,50,40,.28));
+}
+.cook-tool.is-hit { animation: cook-chop .16s ease-out; }
+.cook-tool.is-ready { animation: cook-call .5s ease-in-out infinite alternate; }
+.cook-hint {
+  position: absolute; z-index: 10; left: 50%; top: 44%; width: 56px; height: 56px; border: 5px solid #fff; border-radius: 50%;
+  background: rgba(255,214,64,.66); box-shadow: 0 0 0 7px rgba(255,214,64,.32); translate: -50% -50%; pointer-events: none;
+}
+.cook-hint.hint-tap { animation: cook-pulse .55s ease-in-out infinite alternate; }
+.cook-hint.hint-stir { animation: cook-orbit 1.5s linear infinite; }
+.cook-hint.hint-drag { animation: cook-carry 1.5s ease-in-out infinite; }
+.cook-spark {
+  position: absolute; z-index: 7; width: 44px; height: 44px; translate: -50% -50%; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 18%, #ffe27a 19% 42%, transparent 44%); animation: cook-spark .5s ease-out both;
+}
+
+/* ---- 4. できあがり ---- */
+.cook-done { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(255,246,230,.62); backdrop-filter: blur(2px); }
+.cook-done::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: min(120vw, 120vh); aspect-ratio: 1; translate: -50% -50%;
+  background: repeating-conic-gradient(rgba(255,214,64,.34) 0 12deg, transparent 12deg 30deg); border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 68%); mask-image: radial-gradient(circle, #000 20%, transparent 68%);
+  animation: cook-rays 9s linear infinite;
+}
+#cook-dish { position: relative; width: min(72vw, 48vh); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 14px 12px rgba(90,60,40,.3)); animation: cook-serve .7s cubic-bezier(.2,1.4,.4,1) both; }
+
+@keyframes cook-pop { from { opacity: 0; scale: .7; } 70% { scale: 1.06; } to { opacity: 1; scale: 1; } }
+@keyframes cook-shake { 20% { transform: translateX(-7px) rotate(-4deg); } 50% { transform: translateX(7px) rotate(4deg); } 80% { transform: translateX(-4px); } }
+@keyframes cook-bump { 40% { transform: translateY(5px) scale(1.02, .97); } }
+@keyframes cook-squeeze { 40% { transform: scale(1.1, .86); } 75% { transform: scale(.96, 1.05); } }
+@keyframes cook-sizzle { 50% { transform: translate(1.5px, -1px); } }
+@keyframes cook-flip { 0% { transform: translateY(0) scaleY(1); } 46% { transform: translateY(-22%) scaleY(.06); } 100% { transform: translateY(0) scaleY(1); } }
+@keyframes cook-done { 35% { transform: scale(1.1); filter: brightness(1.18) drop-shadow(0 0 18px #ffe27a); } }
+@keyframes cook-pulse { from { scale: .78; opacity: .7; } to { scale: 1.12; opacity: 1; } }
+@keyframes cook-call { to { transform: translateY(-7px) scale(1.05); } }
+@keyframes cook-chop { 45% { transform: rotate(-26deg) translateY(6px); } }
+@keyframes cook-orbit { from { transform: rotate(0deg) translateX(11vmin) rotate(0deg); } to { transform: rotate(360deg) translateX(11vmin) rotate(-360deg); } }
+@keyframes cook-carry { 0%, 12% { left: 22%; top: 84%; opacity: 0; } 24% { opacity: 1; } 80% { left: 50%; top: 44%; opacity: 1; } 100% { left: 50%; top: 44%; opacity: 0; } }
+@keyframes cook-spark { from { scale: .3; opacity: 1; } to { scale: 1.5; opacity: 0; } }
+@keyframes cook-rays { to { rotate: 360deg; } }
+@keyframes cook-serve { from { scale: .3; rotate: -14deg; opacity: 0; } to { scale: 1; rotate: 0deg; opacity: 1; } }
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .cook-picker { grid-template-columns: repeat(3, auto); justify-content: center; gap: 4vw; padding: 12px 90px; }
+  .cook-card { width: min(24vw, 62vh); }
+  .cook-gather { flex-direction: row; gap: 3vw; padding: 12px 90px; }
+  .cook-sample { flex-direction: column; padding: 10px; }
+  .cook-needs { flex-direction: row; }
+  .cook-need { width: clamp(46px, 15vh, 74px); }
+  .cook-arrow { border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 16px solid #f0a35e; border-bottom: 0; }
+  #cook-sample-dish { width: clamp(56px, 22vh, 96px); }
+  .cook-shelf { width: min(52vw, 112vh); }
+  .cook-steps { top: calc(var(--safe-top) + 6px); }
+  .cook-stage { inset: 0; }
+  .cook-target { top: 54%; width: min(46vw, 84vh); }
+  .cook-hint { top: 54%; }
+  .cook-source, .cook-drag { width: min(21vw, 40vh); }
+  .cook-source { left: 9%; bottom: 12%; }
+  .cook-tool { right: 9%; bottom: 12%; width: min(16vw, 36vh); }
+  @keyframes cook-carry { 0%, 12% { left: 19%; top: 72%; opacity: 0; } 24% { opacity: 1; } 80% { left: 50%; top: 54%; opacity: 1; } 100% { left: 50%; top: 54%; opacity: 0; } }
+  #cook-dish { width: min(44vw, 74vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cook-done::before, .cook-hint, .cook-source, .cook-tool { animation: none; }
+}

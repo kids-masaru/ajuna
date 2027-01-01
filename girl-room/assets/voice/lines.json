@@ -1,7 +1,19 @@
 [
-  { "file": "gochisousama-v1", "who": "girl", "text": "ごちそうさまでした", "yomi": "ごちそうさまでした！" },
-  { "file": "pikapika-v1", "who": "girl", "text": "ぴかぴか", "yomi": "ぴっかぴか！" },
-  { "file": "oyasumi-v1", "who": "girl", "text": "おやすみなさい", "yomi": "おやすみなさい。" },
-  { "file": "ohayou-v1", "who": "girl", "text": "おはよう", "yomi": "おはよう！" },
-  { "file": "arigatou-v1", "who": "clerk", "text": "ありがとうございました", "yomi": "ありがとうございました！" }
+  {"file": "gochisousama-v1", "who": "girl", "text": "ごちそうさまでした", "yomi": "ごちそうさまでした！"},
+  {"file": "pikapika-v1", "who": "girl", "text": "ぴかぴか", "yomi": "ぴっかぴか！"},
+  {"file": "oyasumi-v1", "who": "girl", "text": "おやすみなさい", "yomi": "おやすみなさい。"},
+  {"file": "ohayou-v1", "who": "girl", "text": "おはよう", "yomi": "おはよう！"},
+  {"file": "arigatou-v1", "who": "clerk", "text": "ありがとうございました", "yomi": "ありがとうございました！"},
+  {"file": "cook-nani-v1", "who": "girl", "text": "なにを つくる？", "yomi": "なにをつくる？"},
+  {"file": "cook-onaji-v1", "who": "girl", "text": "おなじ ざいりょうを えらんでね", "yomi": "おなじざいりょうを、えらんでね。"},
+  {"file": "cook-tonton-v1", "who": "girl", "text": "トントン きろう", "yomi": "トントン、きろう！"},
+  {"file": "cook-onabe-v1", "who": "girl", "text": "おなべに いれよう", "yomi": "おなべに、いれよう！"},
+  {"file": "cook-guruguru-v1", "who": "girl", "text": "ぐるぐる まぜよう", "yomi": "ぐるぐる、まぜよう！"},
+  {"file": "cook-shake-v1", "who": "girl", "text": "しゃけを のせよう", "yomi": "しゃけを、のせよう！"},
+  {"file": "cook-nigiru-v1", "who": "girl", "text": "ぎゅっぎゅっ にぎろう", "yomi": "ぎゅっぎゅっ、にぎろう！"},
+  {"file": "cook-nori-v1", "who": "girl", "text": "のりを まこう", "yomi": "のりを、まこう！"},
+  {"file": "cook-pan-v1", "who": "girl", "text": "フライパンに いれよう", "yomi": "フライパンに、いれよう！"},
+  {"file": "cook-flip-v1", "who": "girl", "text": "ひっくりかえそう", "yomi": "ひっくりかえそう！"},
+  {"file": "cook-dekiagari-v1", "who": "girl", "text": "できあがり", "yomi": "できあがりー！"},
+  {"file": "itadakimasu-v1", "who": "girl", "text": "いただきます", "yomi": "いただきます！"}
 ]
