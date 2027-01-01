@@ -122,30 +122,50 @@
 .register-scene { position: absolute; z-index: 15; inset: 0; background: #f5d4aa; animation: register-in .35s ease-out; }
 @keyframes register-in { from { opacity: 0; transform: translateX(6%); } to { opacity: 1; transform: none; } }
 .register-picture-area {
-  position: absolute; inset: 0 0 24% 0; overflow: hidden;
-  background: #f8ddad url("../assets/backgrounds/register-v1.webp") 63% center / cover no-repeat;
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  height: min(75%, 150vw); aspect-ratio: 2 / 3; overflow: hidden;
+  border-radius: 0 0 22px 22px; box-shadow: 0 5px 14px #70483033;
 }
-.register-girl { position: absolute; left: 4%; bottom: 0; width: min(46%, 230px); height: 52%; object-fit: contain; object-position: bottom; }
-.register-items { position: absolute; z-index: 3; left: 40%; right: 3%; bottom: 3%; display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: 2px; }
-.register-item { width: clamp(38px, 12.5vw, 60px); animation: item-pop .3s cubic-bezier(.2,.9,.3,1.4); transition: transform .6s ease-in, opacity .6s ease-in; }
+/* 絵と同じ縦横比の台紙。上に重ねる物は、すべて絵の中の位置（%）で置く。 */
+.register-canvas { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 2 / 3; background: #f8ddad url("../assets/backgrounds/register-v2.webp") center / 100% 100% no-repeat; }
+/* かごの中：商品は口の奥から入り、手前のふちの後ろに下が隠れる。 */
+.register-items { position: absolute; z-index: 3; left: 33.5%; width: 24%; top: 40%; height: 14.8%; display: flex; flex-wrap: wrap-reverse; justify-content: center; align-content: flex-start; }
+.register-item { width: 40%; margin: -9% -5% 0; animation: item-pop .3s cubic-bezier(.2,.9,.3,1.4); transition: transform .6s ease-in, opacity .6s ease-in; }
 @keyframes item-pop { from { transform: translateY(-18px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
-.register-items.is-packing .register-item { transform: translateY(-34px) scale(.2); opacity: 0; }
+.register-items.is-packing .register-item { transform: translateY(-40px) scale(.2); opacity: 0; }
+.register-basket-front {
+  position: absolute; z-index: 4; left: 30.27%; top: 53.39%; width: 29.3%; height: 7.16%;
+  background: url("../assets/backgrounds/register-v2.webp") 42.82% 57.5% / 341.3% auto no-repeat;
+  pointer-events: none;
+}
+.pay-tray { position: absolute; z-index: 4; left: 60.5%; top: 52.6%; width: 16.5%; height: 6.6%; display: grid; place-items: center; border-radius: 40%; pointer-events: none; }
+.pay-tray::before { content: ""; position: absolute; inset: -14%; border: 4px dashed rgba(255,255,255,.96); border-radius: 40%; background: rgba(255,226,122,.3); box-shadow: 0 0 16px rgba(248,190,80,.6); animation: tray-pulse .8s ease-in-out infinite alternate; }
+.pay-tray.is-waiting::before { background: rgba(255,226,122,.55); }
+.pay-tray.is-paid::before { display: none; }
+.pay-tray .payment-token { width: 62%; height: auto; margin: 0; border-width: 3px; animation: item-pop .3s cubic-bezier(.2,.9,.3,1.4); }
+@keyframes tray-pulse { from { transform: scale(.94); } to { transform: scale(1.08); } }
 .register-bubble {
-  position: absolute; z-index: 4; right: 7%; bottom: 34%; width: 92px; height: 84px;
+  position: absolute; z-index: 5; left: 40%; top: 24%; width: 23%; aspect-ratio: 1.1;
   display: grid; place-items: center;
   border: 3px solid #fff; border-radius: 18px; background: #fff6e2; box-shadow: 0 4px 12px #70483044;
   animation: item-pop .3s cubic-bezier(.2,.9,.3,1.4);
 }
-.register-bubble::after { content: ""; position: absolute; top: -9px; left: 42%; width: 16px; height: 16px; transform: rotate(45deg); background: #fff6e2; border-left: 3px solid #fff; border-top: 3px solid #fff; }
-.register-bubble .payment-token { margin: 0; }
+.register-bubble::after { content: ""; position: absolute; right: -9px; top: 52%; width: 16px; height: 16px; transform: rotate(45deg); background: #fff6e2; border-right: 3px solid #fff; border-top: 3px solid #fff; }
+.register-bubble .payment-token { margin: 0; width: 62%; height: auto; }
 .register-bag {
-  position: absolute; z-index: 5; right: 20%; bottom: 4%; width: min(30%, 130px); aspect-ratio: 1;
+  position: absolute; z-index: 6; left: 33%; top: 42%; width: 26%; aspect-ratio: 1;
   background: url("../assets/icons/shop-props-v2.webp") 50% center / 300% 100% no-repeat;
   animation: checkout-pop .5s cubic-bezier(.2,.9,.2,1.25);
-  transition: transform .85s ease-in-out;
+  transition: left .85s ease-in-out, top .85s ease-in-out;
 }
-.register-bag.is-handed { transform: translate(-135%, -6%) scale(.82); }
-.register-heart { position: absolute; z-index: 6; left: 20%; top: 30%; width: 70px; height: 70px; background: url("../../ui_mood_heart_128.png") center / contain no-repeat; animation: pop-mark .7s ease both; }
+.register-bag.is-handed { left: 26%; top: 66%; }
+.register-heart { position: absolute; z-index: 7; left: 12%; top: 36%; width: 17%; aspect-ratio: 1; background: url("../../ui_mood_heart_128.png") center / contain no-repeat; animation: pop-mark .7s ease both; }
+/* お金は、おさいふから指でつまんでトレーへ運ぶ。 */
+.payment-options button { touch-action: none; }
+.payment-options button.is-empty .payment-token { opacity: .25; }
+.pay-drag-item { position: absolute; z-index: 30; margin: 0; width: 64px; height: auto; transform: translate(-50%, -50%) scale(1.15) rotate(-6deg); pointer-events: none; filter: drop-shadow(0 8px 6px rgba(70,40,30,.3)); }
+.pay-drag-item.payment-token--star { height: 64px; }
+.pay-drag-item.is-returning { transition: left .26s ease-out, top .26s ease-out, opacity .26s ease-out; opacity: .4; }
 .register-scene .payment-options { background-color: transparent; bottom: max(2%, var(--safe-bottom)); }
 
 @media (orientation: landscape) and (max-height: 540px) {
@@ -156,8 +176,10 @@
   .care-shortcuts { width: min(58vw, 460px); }
   .park-girl { left: 5%; right: auto; top: auto; bottom: 5%; margin: 0; width: min(20vw, 46vh); }
   .park-tiles { left: auto; right: 3%; transform: none; width: min(64%, 560px); }
-  .register-picture-area { inset: 0 33% 0 0; background-position: 62% center; }
-  .register-girl { height: 62%; }
+  /* 横画面は、絵のカウンターのあたり（上から21%〜67%）だけを大きく見せる。 */
+  .register-picture-area { left: 33.5%; height: 100%; width: auto; aspect-ratio: 1.45; max-width: 66%; border-radius: 0; }
+  .register-canvas { top: -46.7%; }
+  .register-bag.is-handed { left: 13%; top: 50%; }
   .register-scene .payment-options { top: 16%; bottom: auto; }
   .finish-banner__card { width: min(60vw, 430px); padding: 18px; }
   .finish-banner__sparkle { width: 74px; height: 74px; }

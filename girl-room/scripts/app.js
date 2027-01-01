@@ -44,6 +44,8 @@
   var registerHeart = document.getElementById('register-heart');
   var paymentSample = document.getElementById('payment-sample');
   var paymentOptions = document.getElementById('payment-options');
+  var payTray = document.getElementById('pay-tray');
+  var payDrag = null;
   var checkoutExit = document.getElementById('checkout-exit');
   var audioContext = null;
   var reactionTimer = 0;
@@ -341,6 +343,10 @@
     registerBag.className = 'register-bag';
     registerHeart.hidden = true;
     paymentOptions.hidden = true;
+    payTray.hidden = true;
+    payTray.className = 'pay-tray';
+    payTray.replaceChildren();
+    if (payDrag) { payDrag.item.remove(); payDrag = null; }
   }
 
   // 横スワイプを使わず、6個の商品を固定棚へ毎回同じ位置で並べる。
@@ -487,29 +493,86 @@
     later(shopTimers, function () {
       registerBubble.hidden = false;
       paymentOptions.hidden = false;
+      payTray.hidden = false;
       checkoutBusy = false;
       playPop();
     }, 650 + state.basket.length * 380);
   }
 
-  // 数字の計算ではなく、店員さんが見せたお金と同じ絵を選べば会計できる。
-  function choosePayment(event) {
-    if (checkoutBusy || checkoutPanel.hidden) return;
+  // 数字の計算ではなく、店員さんが見せたお金と同じ絵を、おさいふからトレーへ運べば会計できる。
+  function startPayDrag(event) {
+    if (checkoutBusy || checkoutPanel.hidden || payDrag || !event.isPrimary) return;
+    event.preventDefault();
     var button = event.currentTarget;
-    if (button.dataset.token !== state.paymentToken) {
-      button.classList.remove('is-wrong');
-      void button.offsetWidth;
-      button.classList.add('is-wrong');
-      playTone(330, 0.14, 0);
+    var item = document.createElement('span');
+    item.className = 'payment-token payment-token--' + button.dataset.token + ' pay-drag-item';
+    checkoutPanel.appendChild(item);
+    payDrag = { item: item, button: button, pointerId: event.pointerId, token: button.dataset.token };
+    button.classList.add('is-empty');
+    payTray.classList.add('is-waiting');
+    positionPayDrag(event.clientX, event.clientY);
+    playTone(620, 0.08, 0);
+  }
+
+  function positionPayDrag(x, y) {
+    var panel = checkoutPanel.getBoundingClientRect();
+    payDrag.item.style.left = (x - panel.left) + 'px';
+    payDrag.item.style.top = (y - panel.top - 18) + 'px';
+  }
+
+  function movePayDrag(event) {
+    if (!payDrag || event.pointerId !== payDrag.pointerId) return;
+    event.preventDefault();
+    positionPayDrag(event.clientX, event.clientY);
+  }
+
+  function stopPayDrag(event) {
+    if (!payDrag || event.pointerId !== payDrag.pointerId) return;
+    var drag = payDrag;
+    var tray = payTray.getBoundingClientRect();
+    var margin = 26;
+    var onTray = event.type !== 'pointercancel' && event.clientX >= tray.left - margin && event.clientX <= tray.right + margin && event.clientY >= tray.top - margin && event.clientY <= tray.bottom + margin;
+    payDrag = null;
+    payTray.classList.remove('is-waiting');
+    if (onTray && drag.token === state.paymentToken) {
+      drag.item.remove();
+      finishPayment(drag.token);
       return;
     }
+    // ちがうお金・トレーの外は、おさいふへ戻る。
+    var home = drag.button.getBoundingClientRect();
+    var panel = checkoutPanel.getBoundingClientRect();
+    drag.item.classList.add('is-returning');
+    drag.item.style.left = (home.left + home.width / 2 - panel.left) + 'px';
+    drag.item.style.top = (home.top + home.height / 2 - panel.top) + 'px';
+    if (onTray) {
+      drag.button.classList.remove('is-wrong');
+      void drag.button.offsetWidth;
+      drag.button.classList.add('is-wrong');
+    }
+    playTone(onTray ? 330 : 400, 0.14, 0);
+    window.setTimeout(function () {
+      drag.item.remove();
+      drag.button.classList.remove('is-empty');
+    }, 280);
+  }
+
+  // お金がトレーにのったら、店員さんが袋に入れて渡してくれる。
+  function finishPayment(token) {
+    var coin = document.createElement('span');
+    coin.className = 'payment-token payment-token--' + token;
     checkoutBusy = true;
-    paymentOptions.hidden = true;
+    payTray.replaceChildren(coin);
+    payTray.classList.add('is-paid');
     registerBubble.hidden = true;
-    registerBag.hidden = false;
-    registerItems.classList.add('is-packing');
     playTone(660, 0.12, 0);
     playTone(850, 0.16, 0.1);
+    later(shopTimers, function () {
+      paymentOptions.hidden = true;
+      registerBag.hidden = false;
+      registerItems.classList.add('is-packing');
+      playTone(1180, 0.07, 0);
+    }, 700);
     later(shopTimers, function () {
       registerItems.replaceChildren();
       registerItems.classList.remove('is-packing');
@@ -517,14 +580,14 @@
       registerHeart.hidden = false;
       playTone(1040, 0.22, 0);
       say('ありがとうございました');
-    }, 750);
+    }, 1500);
     later(shopTimers, function () {
       hideRegister();
       shopScene.classList.add('is-leaving');
       checkoutExit.hidden = false;
       checkoutExit.className = 'checkout-exit is-walking';
-    }, 2300);
-    later(shopTimers, showRoomFromShopping, 3750);
+    }, 3200);
+    later(shopTimers, showRoomFromShopping, 4650);
   }
 
   function setCharacterImage(asset, kind, frame) {
@@ -1073,8 +1136,11 @@
   });
 
   paymentOptions.querySelectorAll('[data-token]').forEach(function (button) {
-    button.addEventListener('click', choosePayment);
+    button.addEventListener('pointerdown', startPayDrag);
   });
+  document.addEventListener('pointermove', movePayDrag, { passive: false });
+  document.addEventListener('pointerup', stopPayDrag);
+  document.addEventListener('pointercancel', stopPayDrag);
 
   document.addEventListener('contextmenu', function (event) { event.preventDefault(); });
   document.addEventListener('visibilitychange', function () {

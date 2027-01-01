@@ -8,9 +8,9 @@
   <title>いっしょにあそぼ！ わたしのおへや</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icons/icon-girl-room-256-v1.png">
-  <link rel="stylesheet" href="styles/app.css?v=12">
-  <link rel="stylesheet" href="styles/adventure.css?v=12">
-  <link rel="stylesheet" href="styles/care.css?v=12">
+  <link rel="stylesheet" href="styles/app.css?v=13">
+  <link rel="stylesheet" href="styles/adventure.css?v=13">
+  <link rel="stylesheet" href="styles/care.css?v=13">
 </head>
 <body>
   <main id="game" aria-live="polite">
@@ -138,15 +138,18 @@
 
       <section id="checkout-panel" class="register-scene" hidden aria-label="レジ">
         <div class="register-picture-area">
-          <img class="register-girl" src="../osewa_checkout_girl_back_v1.png" alt="" loading="lazy" draggable="false">
-          <div id="register-items" class="register-items" aria-hidden="true"></div>
-          <div id="register-bubble" class="register-bubble" hidden aria-hidden="true">
-            <span id="payment-sample" class="payment-token payment-token--circle"></span>
+          <div class="register-canvas">
+            <div id="register-items" class="register-items" aria-hidden="true"></div>
+            <div class="register-basket-front" aria-hidden="true"></div>
+            <div id="pay-tray" class="pay-tray" hidden aria-hidden="true"></div>
+            <div id="register-bubble" class="register-bubble" hidden aria-hidden="true">
+              <span id="payment-sample" class="payment-token payment-token--circle"></span>
+            </div>
+            <div id="register-bag" class="register-bag" hidden aria-hidden="true"></div>
+            <div id="register-heart" class="register-heart" hidden aria-hidden="true"></div>
           </div>
-          <div id="register-bag" class="register-bag" hidden aria-hidden="true"></div>
-          <div id="register-heart" class="register-heart" hidden aria-hidden="true"></div>
         </div>
-        <div id="payment-options" class="payment-options" hidden aria-label="おなじおかねをえらぶ">
+        <div id="payment-options" class="payment-options" hidden aria-label="おなじおかねをトレーへはこぶ">
           <button type="button" data-token="circle" aria-label="みどりのおさつ"><span class="payment-token payment-token--circle" aria-hidden="true"></span></button>
           <button type="button" data-token="star" aria-label="ほしのコイン"><span class="payment-token payment-token--star" aria-hidden="true"></span></button>
           <button type="button" data-token="heart" aria-label="ピンクのおさつ"><span class="payment-token payment-token--heart" aria-hidden="true"></span></button>
@@ -168,7 +171,7 @@
     </button>
   </template>
 
-  <script src="scripts/adventure.js?v=12" defer></script>
-  <script src="scripts/app.js?v=12" defer></script>
+  <script src="scripts/adventure.js?v=13" defer></script>
+  <script src="scripts/app.js?v=13" defer></script>
 </body>
 </html>
