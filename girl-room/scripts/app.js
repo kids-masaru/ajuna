@@ -165,7 +165,36 @@
   }
 
   // 文字が読めなくても伝わるよう、短いことばを声でも伝える。使えない端末では絵と音だけで進む。
+  // 録音した声（assets/voice/voices.json に「せりふ → ファイル名」の表がある）を優先して流す。
+  // 表やファイルが無いせりふは、端末の読み上げで代わりに話す。
+  var voiceFiles = {};
+  var voicePlayer = null;
+  fetch('./assets/voice/voices.json').then(function (response) {
+    return response.ok ? response.json() : {};
+  }).then(function (table) {
+    voiceFiles = table || {};
+    // 先に読んでおき、せりふの出だしが遅れないようにする。
+    Object.keys(voiceFiles).forEach(function (text) { new Audio('./assets/voice/' + voiceFiles[text]).preload = 'auto'; });
+  }).catch(function () {
+    voiceFiles = {};
+  });
+
+  function stopVoice() {
+    if (voicePlayer) { voicePlayer.pause(); voicePlayer = null; }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
   function say(text) {
+    stopVoice();
+    if (voiceFiles[text]) {
+      voicePlayer = new Audio('./assets/voice/' + voiceFiles[text]);
+      voicePlayer.play().catch(function () { speakWithDevice(text); });
+      return;
+    }
+    speakWithDevice(text);
+  }
+
+  function speakWithDevice(text) {
     if (!('speechSynthesis' in window)) return;
     try {
       window.speechSynthesis.cancel();
@@ -993,7 +1022,7 @@
     activityStage.classList.remove('is-sparkling');
     activityCharacter.classList.remove('eat-chew', 'is-tucked', 'is-celebrating');
     activityStage.querySelectorAll('.wash-bubble').forEach(function (bubble) { bubble.remove(); });
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    stopVoice();
   }
 
   function spongePoint(event) {

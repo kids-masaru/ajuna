@@ -1,0 +1,7 @@
+[
+  { "file": "gochisousama-v1", "who": "girl", "text": "ごちそうさまでした", "yomi": "ごちそうさまでした！" },
+  { "file": "pikapika-v1", "who": "girl", "text": "ぴかぴか", "yomi": "ぴっかぴか！" },
+  { "file": "oyasumi-v1", "who": "girl", "text": "おやすみなさい", "yomi": "おやすみなさい。" },
+  { "file": "ohayou-v1", "who": "girl", "text": "おはよう", "yomi": "おはよう！" },
+  { "file": "arigatou-v1", "who": "clerk", "text": "ありがとうございました", "yomi": "ありがとうございました！" }
+]
