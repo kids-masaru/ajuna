@@ -48,20 +48,40 @@ async function run() {
     await send('browsingContext.navigate', { context, url: BASE + '/' + PAGES[game], wait: 'complete' });
     await sleep(1200);
     const before = served.length;
-    // 録音のあるせりふ：Audio が作られ、機械の声は呼ばれないはず。無いせりふ：機械の声へ回るはず。
-    const result = await ev('(() => { var made=[]; var A=window.Audio; window.Audio=function(s){ made.push(s); return new A(s); };'
-      + ' if(!("speechSynthesis" in window)) return {none:true};'
-      + ' var ended=false; var u=new SpeechSynthesisUtterance(' + JSON.stringify(line.text) + '); u.onend=function(){ended=true;};'
-      + ' window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);'
-      + ' var n=made.length; window.speechSynthesis.speak(new SpeechSynthesisUtterance("このせりふは ろくおんに ありません"));'
-      + ' window.speechSynthesis.cancel();'
-      + ' return {recorded:n, afterUnknown:made.length, src:made[0]||""}; })()');
-    await sleep(600);
     const want = table[line.text];
-    if (result.none) logs.push(game + ' この確認用ブラウザには読み上げの機能が無く、確かめられない');
-    else if (result.recorded !== 1 || result.src.indexOf('/voice/' + want) < 0) logs.push(game + ' 録音に切り替わらない ' + JSON.stringify(result));
-    else if (result.afterUnknown !== 1) logs.push(game + ' 録音に無いせりふまで録音扱いになった');
-    else console.log(game + ' OK 「' + line.text + '」→ ' + want + (served.slice(before).some(s => s.endsWith(want)) ? '（ファイルも届いた）' : '（ファイルの読み込みは未確認）'));
+    if (!await ev('"speechSynthesis" in window')) { logs.push(game + ' この確認用ブラウザには読み上げの機能が無く、確かめられない'); continue; }
+    // 録音の声は AudioContext から流れる。流し始めた回数を数える。
+    await ev('(() => { window.__started = 0; window.__ended = 0; var start = AudioBufferSourceNode.prototype.start;'
+      + ' AudioBufferSourceNode.prototype.start = function () { window.__started += 1; return start.apply(this, arguments); };'
+      + ' window.__say = function (text) { var u = new SpeechSynthesisUtterance(text); u.onend = function () { window.__ended += 1; }; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); }; return 1; })()');
+    const started = () => ev('window.__started');
+    // 1) さわる前に頼まれたせりふは、さわった瞬間に流れる。
+    await ev('(window.__say(' + JSON.stringify(line.text) + '), 1)');
+    await sleep(700);
+    const early = await started();
+    await send('input.performActions', { context, actions: [{ type: 'pointer', id: 'finger', parameters: { pointerType: 'touch' }, actions: [{ type: 'pointerMove', x: 3, y: 3 }, { type: 'pointerDown', button: 0 }, { type: 'pointerUp', button: 0 }] }] });
+    await sleep(900);
+    const afterTouch = await started();
+    // 2) さわったあとは、時間がたってから自動で話すせりふ（指の操作なし）も録音で流れる。
+    await ev('(setTimeout(function () { window.__say(' + JSON.stringify(line.text) + '); }, 1500), 1)');
+    await sleep(2600);
+    const byTimer = await started();
+    for (let k = 0; k < 80 && await ev('window.__ended') < 1; k++) await sleep(100);
+    const ended = await ev('window.__ended');
+    // 3) 録音に無いせりふは、録音扱いにならない。
+    await ev('(window.__say("このせりふは ろくおんに ありません"), 1)');
+    await sleep(600);
+    const unknown = await started();
+    await ev('(window.speechSynthesis.cancel(), 1)');
+    const got = served.slice(before).some(s => s.endsWith(want));
+    const detail = JSON.stringify({ early, afterTouch, byTimer, ended, unknown, got });
+    if (early !== 0) logs.push(game + ' さわる前に流そうとした ' + detail);
+    else if (afterTouch !== 1) logs.push(game + ' さわっても待っていたせりふが流れない ' + detail);
+    else if (byTimer !== 2) logs.push(game + ' 時間がたってからのせりふが録音で流れない ' + detail);
+    else if (ended < 1) logs.push(game + ' 読み終わりの合図が来ない ' + detail);
+    else if (unknown !== 2) logs.push(game + ' 録音に無いせりふまで録音扱いになった ' + detail);
+    else if (!got) logs.push(game + ' 音声ファイルが届いていない ' + detail);
+    else console.log(game + ' OK 「' + line.text + '」→ ' + want);
   }
 }
 

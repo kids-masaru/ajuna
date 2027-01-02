@@ -199,31 +199,66 @@
   // 文字が読めなくても伝わるよう、短いことばを声でも伝える。使えない端末では絵と音だけで進む。
   // 録音した声（assets/voice/voices.json に「せりふ → ファイル名」の表がある）を優先して流す。
   // 表やファイルが無いせりふは、端末の読み上げで代わりに話す。
+  // スマホは、指でさわった瞬間以外に音を出し始めることを止める。そこで、効果音と同じ音の出口
+  // （AudioContext：最初にさわったときに開く）から流し、時間がたってから話すせりふも録音の声にする。
   var voiceFiles = {};
-  var voicePlayer = null;
+  var voiceBuffers = {};
+  var voiceSource = null;
+  var voiceTurn = 0;
   fetch('./assets/voice/voices.json').then(function (response) {
     return response.ok ? response.json() : {};
   }).then(function (table) {
     voiceFiles = table || {};
-    // 先に読んでおき、せりふの出だしが遅れないようにする。
-    Object.keys(voiceFiles).forEach(function (text) { new Audio('./assets/voice/' + voiceFiles[text]).preload = 'auto'; });
   }).catch(function () {
     voiceFiles = {};
   });
 
+  function loadVoice(context, file) {
+    if (!voiceBuffers[file]) {
+      voiceBuffers[file] = fetch('./assets/voice/' + file).then(function (response) {
+        if (!response.ok) throw new Error('音声ファイルがありません: ' + file);
+        return response.arrayBuffer();
+      }).then(function (data) {
+        return new Promise(function (resolve, reject) { context.decodeAudioData(data, resolve, reject); });
+      });
+      voiceBuffers[file].catch(function () { delete voiceBuffers[file]; });
+    }
+    return voiceBuffers[file];
+  }
+
   function stopVoice() {
-    if (voicePlayer) { voicePlayer.pause(); voicePlayer = null; }
+    voiceTurn += 1;
+    if (voiceSource) {
+      try { voiceSource.stop(); } catch (error) { /* もう終わっている */ }
+      voiceSource = null;
+    }
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   }
 
   function say(text) {
     stopVoice();
-    if (voiceFiles[text]) {
-      voicePlayer = new Audio('./assets/voice/' + voiceFiles[text]);
-      voicePlayer.play().catch(function () { speakWithDevice(text); });
-      return;
-    }
-    speakWithDevice(text);
+    var file = voiceFiles[text];
+    var context = file ? ensureAudio() : null;
+    if (!context) { speakWithDevice(text); return; }
+    var mine = voiceTurn;
+    // 音の出口が開ききるのを少しだけ待つ（さわった直後は、まだ開いている途中のことがある）。
+    var opened = context.state === 'running' ? Promise.resolve() : Promise.race([
+      context.resume().catch(function () {}),
+      new Promise(function (resolve) { setTimeout(resolve, 800); })
+    ]);
+    Promise.all([loadVoice(context, file), opened]).then(function (results) {
+      var buffer = results[0];
+      if (mine !== voiceTurn) return;
+      if (context.state !== 'running') { speakWithDevice(text); return; }
+      var source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.onended = function () { if (voiceSource === source) voiceSource = null; };
+      voiceSource = source;
+      source.start();
+    }).catch(function () {
+      if (mine === voiceTurn) speakWithDevice(text);
+    });
   }
 
   function speakWithDevice(text) {
