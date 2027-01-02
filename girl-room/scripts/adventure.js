@@ -126,9 +126,10 @@
       var frame = document.createElement('iframe');
       var url = new URL('../' + entry.file, window.location.href);
       url.searchParams.set('from', 'girl-room');
-      url.searchParams.set('v', '15');
+      url.searchParams.set('v', '19');
       // 着替えた髪型と服のまま遊べるよう、いまの姿を元のゲームへ伝える。
       if (isPark) url.searchParams.set('look', game.lookKey());
+      if (isPark) url.searchParams.set('color', String(game.lookColor()));
       frame.className = 'adventure-game-frame';
       frame.title = entry.label;
       frame.src = url.href;

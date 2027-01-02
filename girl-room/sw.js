@@ -1,16 +1,17 @@
-const CACHE_NAME = 'girl-room-v18';
+const CACHE_NAME = 'girl-room-v19';
 
 // 起動に必要な最小限だけを先に保存し、後続の場面画像は開いた時に保存する。
 const SHELL_FILES = [
   './index.html',
   './manifest.json',
-  './styles/app.css?v=18',
-  './styles/adventure.css?v=18',
-  './styles/care.css?v=18',
-  './styles/cooking.css?v=18',
-  './scripts/app.js?v=18',
-  './scripts/adventure.js?v=18',
-  './scripts/cooking.js?v=18',
+  './styles/app.css?v=19',
+  './styles/adventure.css?v=19',
+  './styles/care.css?v=19',
+  './styles/cooking.css?v=19',
+  './scripts/app.js?v=19',
+  './scripts/adventure.js?v=19',
+  './scripts/recolor.js?v=19',
+  './scripts/cooking.js?v=19',
   './assets/icons/icon-girl-room-256-v1.png',
   './assets/backgrounds/room-morning-v1.png',
   './assets/character/outfits/look-long-0-v3.webp',

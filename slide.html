@@ -120,6 +120,7 @@ body {
     </div>
   </div>
 
+<script src="girl-room/scripts/recolor.js?v=19"></script>
 <script>
 // ============================================================
 // すべりだいめいろ
@@ -154,6 +155,13 @@ if (fromGirlRoom && roomGirlSource !== roomGirlDefault) {
   girlImg.onerror = function () { girlImg.onerror = null; girlImg.src = roomGirlDefault; };
 }
 girlImg.src = fromGirlRoom ? roomGirlSource : 'slide_girl.png';
+// 「わたしのおへや」でえらんだ服の色に合わせる（色かえの絵ができたら差し替える）。
+var roomColor = parseInt(roomEntry.get('color'), 10);
+if (fromGirlRoom && window.GirlColor && /^(long|braids|halfup)-[0-4]$/.test(roomLook)) {
+  window.GirlColor.tint(roomGirlSource, Number(roomLook.slice(-1)), roomColor, false).then(function (made) {
+    if (made !== roomGirlSource) { girlImg.onerror = null; girlImg.src = made; }
+  });
+}
 
 var parkBg = new Image();
 var parkBgOK = false;

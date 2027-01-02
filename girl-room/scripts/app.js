@@ -27,6 +27,7 @@
   var sleepStars = document.getElementById('sleep-stars');
   var sleepZzz = document.getElementById('sleep-zzz');
   var sleepScene = document.getElementById('sleep-scene');
+  var colorPicker = document.getElementById('color-picker');
   var sleepBed = document.getElementById('sleep-bed');
   var sleepCover = document.getElementById('sleep-cover');
   var sleepEdgeLine = document.getElementById('sleep-edge');
@@ -90,6 +91,8 @@
   var state = {
     currentScreen: 'title',
     selectedOutfit: 0,
+    // 服の形ごとに、えらんだ色をおぼえておく（はじめは、もとの色）。
+    outfitColors: window.GirlColor.natural.slice(),
     selectedHair: 0,
     selectedShoes: 0,
     currentActivity: null,
@@ -165,6 +168,7 @@
     // いまの髪型と服（公園の遊びで同じ姿の絵を使うための名前）。
     // パジャマの公園の絵は無いので、公園ではピンクの服の絵を使う。
     lookKey: function () { return HAIR_STYLES[state.selectedHair] + '-' + (state.selectedOutfit === PAJAMA ? 0 : state.selectedOutfit); },
+    lookColor: function () { return state.selectedOutfit === PAJAMA ? 0 : state.outfitColors[state.selectedOutfit]; },
     returnToRoom: function () {
       roomScreen.classList.add('is-active');
       state.currentScreen = 'room';
@@ -686,14 +690,28 @@
     return './assets/character/outfits/look-' + HAIR_STYLES[hair] + '-' + outfit + (barefoot ? '-bare-v1.webp' : '-v3.webp');
   }
 
+  // 服の色を変えた絵を作ってから、部品に表示する。色かえの絵がまだ無い間は、前の絵のまま待つ。
+  function showTinted(element, url, outfit, color, apply) {
+    var name = url + '|' + color;
+    var ready = window.GirlColor.ready(url, outfit, color, true);
+    element.dataset.lookArt = name;
+    if (ready) { apply(ready); return; }
+    if (!element.style.backgroundImage) apply(url);
+    window.GirlColor.tint(url, outfit, color, true).then(function (made) {
+      if (element.dataset.lookArt === name) apply(made);
+    });
+  }
+
   // はだしのときは、靴の重ね絵を使わず、足を描いた別の絵に切り替える。
   function setLook(element) {
     var barefoot = state.selectedShoes === BAREFOOT || state.selectedOutfit === PAJAMA;
-    var art = 'url("' + lookAsset(state.selectedHair, state.selectedOutfit, barefoot) + '")';
     var shoes = element.querySelector('.shoe-art');
-    element.style.backgroundImage = art;
-    shoes.style.backgroundImage = barefoot ? 'none' : art;
     element.style.setProperty('--shoe-filter', SHOE_FILTERS[state.selectedShoes]);
+    showTinted(element, lookAsset(state.selectedHair, state.selectedOutfit, barefoot), state.selectedOutfit, state.outfitColors[state.selectedOutfit], function (made) {
+      var art = 'url("' + made + '")';
+      element.style.backgroundImage = art;
+      shoes.style.backgroundImage = barefoot ? 'none' : art;
+    });
   }
 
   function updateRoomAppearance() {
@@ -740,6 +758,8 @@
     outfits.forEach(function (outfit, index) {
       var button = makeOption(outfit.label, outfit.picture, outfit.color, outfit.shadow);
       setOptionPhoto(button, lookAsset(state.selectedHair, index), 'look-preview');
+      button.dataset.outfit = String(index);
+      tintOptionPhoto(button, index);
       button.classList.toggle('is-selected', index === state.selectedOutfit);
       button.addEventListener('click', function () {
         chooseOutfit(index, button);
@@ -748,8 +768,53 @@
     });
   }
 
+  // 服の形のボタンの絵を、その形でえらんである色にする。
+  function tintOptionPhoto(button, outfit) {
+    var photo = button.firstElementChild;
+    showTinted(photo, lookAsset(state.selectedHair, outfit), outfit, state.outfitColors[outfit], function (made) {
+      photo.style.backgroundImage = 'url("' + made + '")';
+    });
+  }
+
+  // 色のボタン（6色）。いま着ている服の形の色を変える。
+  function buildColorPicker() {
+    colorPicker.replaceChildren();
+    window.GirlColor.swatches.forEach(function (swatch, index) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'color-chip';
+      button.style.setProperty('--chip', swatch);
+      button.setAttribute('aria-label', window.GirlColor.names[index]);
+      button.addEventListener('click', function () { chooseColor(index); });
+      colorPicker.appendChild(button);
+    });
+    colorPicker.hidden = false;
+    markColor();
+  }
+
+  function markColor() {
+    var now = state.outfitColors[state.selectedOutfit];
+    colorPicker.querySelectorAll('.color-chip').forEach(function (chip, index) {
+      chip.classList.toggle('is-selected', index === now);
+    });
+  }
+
+  function chooseColor(index) {
+    state.outfitColors[state.selectedOutfit] = index;
+    showCurrentOutfitOnActivity();
+    updateRoomAppearance();
+    markColor();
+    var button = activityOptions.querySelector('[data-outfit="' + state.selectedOutfit + '"]');
+    if (button) tintOptionPhoto(button, state.selectedOutfit);
+    activityCharacter.classList.add('is-celebrating');
+    window.setTimeout(function () { activityCharacter.classList.remove('is-celebrating'); }, 760);
+    playTone(560 + index * 70, 0.1, 0);
+    playTone(760 + index * 70, 0.12, 0.08);
+  }
+
   function chooseOutfit(index, button) {
     state.selectedOutfit = index;
+    markColor();
     showCurrentOutfitOnActivity();
     updateRoomAppearance();
     activityOptions.querySelectorAll('.activity-option').forEach(function (option) {
@@ -1088,6 +1153,7 @@
     if (activity === 'dress') {
       showLookOnActivity();
       buildDressOptions();
+      buildColorPicker();
     } else if (activity === 'hair') {
       showLookOnActivity();
       buildHairOptions();
@@ -1169,6 +1235,7 @@
     sleepStars.hidden = true;
     sleepZzz.hidden = true;
     sleepScene.hidden = true;
+    colorPicker.hidden = true;
     sleepWalker.hidden = true;
     sleepHint.hidden = true;
     sleepEdgeLine.hidden = true;

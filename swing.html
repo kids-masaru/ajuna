@@ -385,6 +385,7 @@ body {
     </div>
   </div>
 
+<script src="girl-room/scripts/recolor.js?v=19"></script>
 <script>
 window.onerror = function(msg, src, line) {
   var d = document.createElement('div');
@@ -825,6 +826,13 @@ swingGirlElement.addEventListener('load', joinRopes);
 window.addEventListener('resize', joinRopes);
 girlImg.src = girlSource;
 swingGirlElement.src = girlSource;
+// 「わたしのおへや」でえらんだ服の色に合わせる（色かえの絵ができたら差し替える）。
+var roomColor = parseInt(roomEntry.get('color'), 10);
+if (fromGirlRoom && window.GirlColor && /^(long|braids|halfup)-[0-4]$/.test(roomLook)) {
+  window.GirlColor.tint(girlSource, Number(roomLook.slice(-1)), roomColor, false).then(function (made) {
+    if (made !== girlSource) swingGirlElement.src = made;
+  });
+}
 
 var fromOsewa = location.search.indexOf('from=osewa') !== -1;
 
